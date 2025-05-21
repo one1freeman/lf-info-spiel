@@ -1,3 +1,5 @@
+package de.gmi.lkinfo.roguelike.database;
+
 import java.sql.*;
 
 public class Database {
