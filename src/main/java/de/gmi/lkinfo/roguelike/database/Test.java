@@ -9,6 +9,7 @@ public class Test {
     }
 
     public void testHighscore() throws SQLException {
-        System.out.println(database.getHighscore("Marco", "passwort123"));
+        System.out.println(database.getHighscore("Gerry", 
+                                                 "passwort123"));
     }
 }

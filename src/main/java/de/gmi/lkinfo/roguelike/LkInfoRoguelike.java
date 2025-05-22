@@ -22,7 +22,7 @@ public class LkInfoRoguelike {
         try {
             test.testHighscore();
         } catch (SQLException e) {
-            System.out.println("Fehler");
+            System.out.println(e + "\nFehler");
         }
     }
 }

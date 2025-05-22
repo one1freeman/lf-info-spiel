@@ -9,15 +9,15 @@ public class Database {
     private String dbPassword;
 
     public Database() {
-        this.dbUrl = "jdbc:mysql://localhost/game";
-        this.dbUsername = "game";
-        this.dbPassword = "pass";
+        this.dbUrl = "jdbc:mariadb://192.168.178.62:3306/game";
+        this.dbUsername = "client";
+        this.dbPassword = "nohax123";
     }
 
     public int getHighscore(String username, String password) throws SQLException{
         try (Connection conn = DriverManager.getConnection(this.dbUrl, this.dbUsername, this.dbPassword)) {
 
-            PreparedStatement selectStatement = conn.prepareStatement("select Highscore from game where Username = '" + username + "' and Password = '" + password +"';");
+            PreparedStatement selectStatement = conn.prepareStatement("select highscore from users where username = '" + username + "' and Password = '" + password +"';");
             ResultSet rs = selectStatement.executeQuery();
 
             rs.next();

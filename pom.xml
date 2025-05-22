@@ -13,4 +13,16 @@
         <exec.mainClass>de.gmi.lkinfo.roguelike.LkInfoRoguelike</exec.mainClass>
     </properties>
     <name>LK Info Roguelike</name>
+
+
+    <dependencies>
+    
+
+        <dependency>
+            <groupId>org.mariadb.jdbc</groupId>
+            <artifactId>mariadb-java-client</artifactId>
+            <version>3.5.3</version>
+        </dependency>
+
+    </dependencies>
 </project>
