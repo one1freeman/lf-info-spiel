@@ -8,21 +8,22 @@ import de.gmi.lkinfo.roguelike.database.Test;
 
 import java.sql.SQLException;
 
-/**
- *
- * @author Roman
- */
-public class LkInfoRoguelike {
-
+public class Main
+{
     public static void main(String[] args)
     {
         System.out.println("Hello World!");
 
         Test test = new Test();
-        try {
+        try
+        {
             test.testHighscore();
-        } catch (SQLException e) {
+        }
+        catch (SQLException e)
+        {
             System.out.println(e + "\nFehler");
         }
+        
+        Game.getInstance();
     }
 }
