@@ -5,16 +5,17 @@
 
 package de.gmi.lkinfo.roguelike;
 
-import de.gmi.lkinfo.roguelike.Frame;
+import de.gmi.lkinfo.roguelike.FrameManager;
 
 public class Game
 {
     private static volatile Game game = null;
+    private FrameManager frameManager;
     
     private Game()
     {
-        Frame frame = new Frame();
-
+        frameManager = new FrameManager();
+        frameManager.renderCurrentFrame();
     }
 
     public static Game getInstance()
