@@ -14,8 +14,9 @@ public class GamePanel extends JPanel {
     {
         int originalTitleSize = 16;
         int scale = 3;
-        int maxScreenCol = 16;
-        int maxScreenRow = 12;
+        int maxScreenCol = 28;
+        int maxScreenRow = 15;
+
         int titleSize = originalTitleSize * scale;
         int screenWidth = titleSize * maxScreenCol;
         int screenHeight = titleSize * maxScreenRow;
