@@ -5,8 +5,6 @@
 
 package de.gmi.lkinfo.roguelike;
 
-import de.gmi.lkinfo.roguelike.GameWindow;
-
 public class Game implements Runnable
 {
     private static volatile Game game = null;
@@ -19,7 +17,7 @@ public class Game implements Runnable
     private Game()
     {
         gameWindow = new GameWindow();
-        this.lastFrameTime = System.currentTimeMillis();
+        lastFrameTime = System.currentTimeMillis();
         startGameThread();
     }
 
@@ -61,7 +59,8 @@ public class Game implements Runnable
     public void run() {
         while(gameThread != null) {
             long time = System.currentTimeMillis();
-            if (time - 16 > this.lastFrameTime) {
+            if (time - 16 > lastFrameTime) {   // update ever 16 ms --> 60 fps
+                lastFrameTime = time;
                 // game loop
                 checkCollision();
                 checkGameOver();
