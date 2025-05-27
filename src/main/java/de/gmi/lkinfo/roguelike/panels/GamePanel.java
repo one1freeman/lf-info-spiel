@@ -2,24 +2,22 @@ package de.gmi.lkinfo.roguelike.panels;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
-
-import de.gmi.lkinfo.roguelike.keyhandler.GameKeyListener;
-import de.gmi.lkinfo.roguelike.model.Player;
-
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 
+import de.gmi.lkinfo.roguelike.keyhandler.GameKeyListener;
+import de.gmi.lkinfo.roguelike.model.Player;
+
+
 public class GamePanel extends JPanel {
     private BufferedImage background;
-    GameKeyListener keyH;
-    Player player;
+    private GameKeyListener keyHandler;
 
     public GamePanel(Player player)
-    {   
-        this.player = player;
-        keyH = new GameKeyListener(player);
+    {
+        this.keyHandler = new GameKeyListener(player);
 
         int originalTitleSize = 16;
         int scale = 3;
@@ -37,13 +35,20 @@ public class GamePanel extends JPanel {
             e.printStackTrace();
         }
         this.setDoubleBuffered(true);
-        this.addKeyListener(keyH);
+        this.addKeyListener(this.keyHandler);
         this.setFocusable(true);
+        this.requestFocusInWindow();
     }
 
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         g.drawImage(this.background, 0, 0, null);
+    }
+
+    @Override
+    public void addNotify() {
+        super.addNotify();
+        this.requestFocusInWindow();
     }
 }

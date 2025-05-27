@@ -7,8 +7,8 @@ import de.gmi.lkinfo.roguelike.model.Player;
 
 
 public class GameKeyListener implements KeyListener{
-    public boolean upPressed, donwPressed, leftPressed, rightPressed;
-    Player player;
+    public boolean upPressed, downPressed, leftPressed, rightPressed;
+    private Player player;
 
     public GameKeyListener(Player player){
         this.player = player;
@@ -29,7 +29,7 @@ public class GameKeyListener implements KeyListener{
             leftPressed = true;
         }
         if(code == KeyEvent.VK_S){
-            donwPressed = true;
+            downPressed = true;
         }
         if(code == KeyEvent.VK_D){
             rightPressed = true;
@@ -49,7 +49,7 @@ public class GameKeyListener implements KeyListener{
             leftPressed = false;
         }
         if(code == KeyEvent.VK_S){
-            donwPressed = false;
+            downPressed = false;
         }
         if(code == KeyEvent.VK_D){
             rightPressed = false;
@@ -63,7 +63,7 @@ public class GameKeyListener implements KeyListener{
         if(leftPressed){
             player.x -= 1;
         }
-        if(donwPressed){
+        if(downPressed){
             player.y += 1;
         }
         if(rightPressed){

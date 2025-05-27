@@ -36,7 +36,7 @@ public class Game implements Runnable
     
     public void update()
     {
-        System.out.println("update");
+        this.gameWindow.update();
     }
     
     public void checkCollision()
@@ -68,7 +68,7 @@ public class Game implements Runnable
                 // game loop
                 // checkCollision();
                 // checkGameOver();
-                // update();
+                update();
             }
         }
     }
