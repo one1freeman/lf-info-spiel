@@ -5,13 +5,16 @@
 
 package de.gmi.lkinfo.roguelike;
 
+import de.gmi.lkinfo.roguelike.Frame;
+
 public class Game
 {
     private static volatile Game game = null;
     
     private Game()
     {
-        
+        Frame frame = new Frame();
+
     }
 
     public static Game getInstance()
@@ -28,7 +31,7 @@ public class Game
         
     }
     
-    public void checkKollision()
+    public void checkCollision()
     {
         
     }
