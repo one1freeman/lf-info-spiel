@@ -5,6 +5,8 @@
 
 package de.gmi.lkinfo.roguelike;
 
+import de.gmi.lkinfo.roguelike.model.Player;
+
 public class Game implements Runnable
 {
     private static volatile Game game = null;
@@ -13,10 +15,12 @@ public class Game implements Runnable
     long lastFrameTime;
 
     Thread gameThread;
+    Player player;
     
     private Game()
     {
-        gameWindow = new GameWindow();
+        player = new Player(5, 5, 10, 100);
+        gameWindow = new GameWindow(player);
         lastFrameTime = System.currentTimeMillis();
         startGameThread();
     }
@@ -62,9 +66,9 @@ public class Game implements Runnable
             if (time - 16 > lastFrameTime) {   // update ever 16 ms --> 60 fps
                 lastFrameTime = time;
                 // game loop
-                checkCollision();
-                checkGameOver();
-                update();
+                // checkCollision();
+                // checkGameOver();
+                // update();
             }
         }
     }

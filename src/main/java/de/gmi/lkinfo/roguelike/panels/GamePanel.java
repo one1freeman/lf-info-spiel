@@ -2,6 +2,10 @@ package de.gmi.lkinfo.roguelike.panels;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
+
+import de.gmi.lkinfo.roguelike.keyhandler.GameKeyListener;
+import de.gmi.lkinfo.roguelike.model.Player;
+
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.File;
@@ -9,9 +13,14 @@ import java.io.IOException;
 
 public class GamePanel extends JPanel {
     private BufferedImage background;
+    GameKeyListener keyH;
+    Player player;
 
-    public GamePanel()
-    {
+    public GamePanel(Player player)
+    {   
+        this.player = player;
+        keyH = new GameKeyListener(player);
+
         int originalTitleSize = 16;
         int scale = 3;
         int maxScreenCol = 28;
@@ -28,6 +37,8 @@ public class GamePanel extends JPanel {
             e.printStackTrace();
         }
         this.setDoubleBuffered(true);
+        this.addKeyListener(keyH);
+        this.setFocusable(true);
     }
 
     @Override
