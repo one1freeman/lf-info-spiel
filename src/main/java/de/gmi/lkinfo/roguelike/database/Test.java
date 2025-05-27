@@ -8,8 +8,7 @@ public class Test {
         this.database = new Database();
     }
 
-    public void testHighscore() throws SQLException {
-        System.out.println(database.getHighscore("Gerry", 
-                                                 "passwort123"));
+    public void testHighscore() {
+        System.out.println(database.getHighscore());
     }
 }

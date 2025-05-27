@@ -1,12 +1,20 @@
 package de.gmi.lkinfo.roguelike.database;
 
 import java.sql.*;
+import java.util.ArrayList;
 
 public class Database {
     
-    private String dbUrl;
-    private String dbUsername;
-    private String dbPassword;
+    private final String dbUrl;
+    private final String dbUsername;
+    private final String dbPassword;
+
+    private String username;
+    private String password;
+
+    private int highscore;
+    private ArrayList<String> allUsernames;
+    private ArrayList<Integer> allHighscores;
 
     public Database() {
         this.dbUrl = "jdbc:mariadb://192.168.178.62:3306/game";
@@ -14,17 +22,65 @@ public class Database {
         this.dbPassword = "nohax123";
     }
 
-    public int getHighscore(String username, String password) throws SQLException{
+    public boolean getData(String username, String password){
         try (Connection conn = DriverManager.getConnection(this.dbUrl, this.dbUsername, this.dbPassword)) {
 
-            // Befehl wird vorbereitet und asugeführt
-            PreparedStatement selectStatement = conn.prepareStatement("select highscore from users where username = '" + username + "' and Password = '" + password +"';");
+            // Check login - return false wenn falscher username oder passwort
+            // Befehl wird vorbereitet und ausgeführt
+            PreparedStatement selectStatement = conn.prepareStatement("select username from users where username = '" + this.username + "' and password = '" + this.password + "';");
             ResultSet rs = selectStatement.executeQuery();
+
+            if (!rs.next()) {
+                return false;
+            }
+
+            this.username = username;
+            this.password = password;
+
+
+            // get eigener highscore
+            // Befehl wird vorbereitet und ausgeführt
+            selectStatement = conn.prepareStatement("select highscore from users where username = '" + this.username + "';");
+            rs = selectStatement.executeQuery();
 
             // erste Zeile wird ausgewählt, wert aus der spalte "highscore" wird ausgelesen und zurückgegeben
             rs.next();
-            int highscore = rs.getInt("Highscore");
-            return highscore;
+            this.highscore = rs.getInt("highscore");
+
+
+            // get alle highscores und usernames;
+            // Befehl wird vorbereitet und ausgeführt
+            selectStatement = conn.prepareStatement("select username, highscore from users");
+            rs = selectStatement.executeQuery();
+
+            // aus allen verfügbaren zeilen werden die daten gespeichert
+            while(rs.next()) {
+                this.allUsernames.add(rs.getString("username"));
+                this.allHighscores.add(rs.getInt("highscore"));
+            }
+
+            return true;
+
+        } catch (Exception e) {
+            System.err.println(e);
+            return false;
         }
+    }
+
+    public ArrayList<String> getAllUsernames() {
+        return this.allUsernames;
+    }
+
+    public ArrayList<Integer> getAllHighscores() {
+        return this.allHighscores;
+    }
+
+    public int getHighscore() {
+        return this.highscore;
+    }
+
+    public void setHighscore(int highscore) {
+        this.highscore = highscore;
+        // set highscore on database
     }
 }
