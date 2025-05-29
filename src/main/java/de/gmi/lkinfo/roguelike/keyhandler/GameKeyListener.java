@@ -71,7 +71,7 @@ public class GameKeyListener implements KeyListener{
         }
         System.out.print("x: ");
         System.out.print(player.x);
-        System.out.print("y: ");
+        System.out.print(" y: ");
         System.out.println(player.y);
     }
 }

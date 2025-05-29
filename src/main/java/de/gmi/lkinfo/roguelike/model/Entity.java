@@ -6,10 +6,10 @@ public abstract class Entity {
     public int health;
     // insert graphics reference
 
-    public Entity(int x_, int y_, int damage_, int health_){
-        this.x = x_;
-        this.y = y_;
-        this.health = health_;
+    public Entity(int x, int y, int damage_, int health){
+        this.x = x;
+        this.y = y;
+        this.health = health;
     }
 
     private void bewegen(int xMove, int yMove){
