@@ -1,4 +1,4 @@
-package de.gmi.lkinfo.roguelike.model;
+package de.gmi.lkinfo.roguelike.model.entities;
 import java.util.List;
 import java.util.ArrayList;
 

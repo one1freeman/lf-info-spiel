@@ -1,4 +1,4 @@
-package de.gmi.lkinfo.roguelike.model;
+package de.gmi.lkinfo.roguelike.model.entities;
 
 public abstract class Entity {
     public int x;

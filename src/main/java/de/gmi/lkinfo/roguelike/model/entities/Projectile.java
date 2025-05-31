@@ -1,4 +1,4 @@
-package de.gmi.lkinfo.roguelike.model;
+package de.gmi.lkinfo.roguelike.model.entities;
 
 public class Projectile extends Entity {
     private int direction; //1 = nach oben, 2 = nach rechts, 3 = nach unten, 4 nach links

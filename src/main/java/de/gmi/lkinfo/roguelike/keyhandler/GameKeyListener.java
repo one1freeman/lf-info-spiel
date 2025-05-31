@@ -3,7 +3,7 @@ package de.gmi.lkinfo.roguelike.keyhandler;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 
-import de.gmi.lkinfo.roguelike.model.Player;
+import de.gmi.lkinfo.roguelike.model.entities.Player;
 
 
 public class GameKeyListener implements KeyListener{

@@ -1,6 +1,6 @@
 package de.gmi.lkinfo.roguelike;
 
-import de.gmi.lkinfo.roguelike.model.Player;
+import de.gmi.lkinfo.roguelike.model.entities.Player;
 import de.gmi.lkinfo.roguelike.view.GamePanel;
 
 import javax.swing.*;

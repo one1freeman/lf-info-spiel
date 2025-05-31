@@ -8,7 +8,7 @@ import java.io.File;
 import java.io.IOException;
 
 import de.gmi.lkinfo.roguelike.keyhandler.GameKeyListener;
-import de.gmi.lkinfo.roguelike.model.Player;
+import de.gmi.lkinfo.roguelike.model.entities.Player;
 
 
 public class GamePanel extends JPanel {
