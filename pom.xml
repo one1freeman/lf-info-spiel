@@ -10,7 +10,7 @@
         <maven.compiler.release>1.8</maven.compiler.release>
         <maven.compiler.target>1.8</maven.compiler.target>
         <maven.compiler.source>1.8</maven.compiler.source>
-        <exec.mainClass>de.gmi.lkinfo.roguelike.LkInfoRoguelike</exec.mainClass>
+        <exec.mainClass>de.gmi.lkinfo.roguelike.Main</exec.mainClass>
     </properties>
     <name>LK Info Roguelike</name>
 
