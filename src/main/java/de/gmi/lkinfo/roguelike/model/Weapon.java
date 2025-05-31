@@ -5,7 +5,7 @@ public class Weapon{
     public int damage;
     public int coolDown;
     public int speed;
-    public int lastshot = 0;
+    public long lastshot = 0;
 
     public Weapon(int damage, int coolDown, int speed){
         this.damage = damage;
