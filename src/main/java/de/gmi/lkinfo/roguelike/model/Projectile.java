@@ -3,8 +3,10 @@ package de.gmi.lkinfo.roguelike.model;
 public class Projectile extends Entity {
     private int direction; //1 = nach oben, 2 = nach rechts, 3 = nach unten, 4 nach links
     private int speed;
-    public Projectile(int x, int y, int damage_, int health, int direction, int speed) {
-        super(x, y, damage_, health);
+    
+    public Projectile(int x, int y, int damage, int health, int direction, int speed)
+    {
+        super(x, y, damage, health);
         this.direction = direction;
         this.speed = speed;
     }
