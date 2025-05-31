@@ -1,4 +1,4 @@
-package de.gmi.lkinfo.roguelike.panels;
+package de.gmi.lkinfo.roguelike.view;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;

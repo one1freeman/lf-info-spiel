@@ -1,11 +1,12 @@
 package de.gmi.lkinfo.roguelike;
 
 import de.gmi.lkinfo.roguelike.model.Player;
-import de.gmi.lkinfo.roguelike.panels.GamePanel;
+import de.gmi.lkinfo.roguelike.view.GamePanel;
 
 import javax.swing.*;
 
-public class GameWindow extends JFrame {
+public class GameWindow extends JFrame
+{
     private GamePanel gamePanel;
     private Player player;
 
