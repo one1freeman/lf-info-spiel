@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- */
-
 package de.gmi.lkinfo.roguelike;
 
 import de.gmi.lkinfo.roguelike.database.Test;
