@@ -17,9 +17,12 @@ public class Database {
     private ArrayList<Integer> allHighscores;
 
     public Database() {
-        this.dbUrl = "jdbc:mariadb://192.168.178.62:3306/game";
+        this.dbUrl = "jdbc:mariadb://172.17.0.2:3306/game";
         this.dbUsername = "client";
         this.dbPassword = "nohax123";
+
+        this.allUsernames = new ArrayList<>();
+        this.allHighscores = new ArrayList<>();
     }
 
     public boolean getData(String username, String password){
@@ -27,12 +30,15 @@ public class Database {
 
             // Check login - return false wenn falscher username oder passwort
             // Befehl wird vorbereitet und ausgeführt
-            PreparedStatement selectStatement = conn.prepareStatement("select username from users where username = '" + this.username + "' and password = '" + this.password + "';");
+            PreparedStatement selectStatement = conn.prepareStatement("select username from users where username = '" + username + "' and password = '" + password + "';");
             ResultSet rs = selectStatement.executeQuery();
 
             if (!rs.next()) {
+                System.out.println("Nutzer existiert nicht oder Passwort ist falsch.");
                 return false;
             }
+
+            System.out.println("Login erfolgreich!");
 
             this.username = username;
             this.password = password;
@@ -50,11 +56,11 @@ public class Database {
 
             // get alle highscores und usernames;
             // Befehl wird vorbereitet und ausgeführt
-            selectStatement = conn.prepareStatement("select username, highscore from users");
+            selectStatement = conn.prepareStatement("select username, highscore from users order by highscore desc");
             rs = selectStatement.executeQuery();
 
             // aus allen verfügbaren zeilen werden die daten gespeichert
-            while(rs.next()) {
+            for(int i = 0; i < 10 && rs.next(); i++) {
                 this.allUsernames.add(rs.getString("username"));
                 this.allHighscores.add(rs.getInt("highscore"));
             }
@@ -62,17 +68,21 @@ public class Database {
             return true;
 
         } catch (Exception e) {
-            System.err.println(e);
+            System.out.println(e);
             return false;
         }
     }
 
-    public ArrayList<String> getAllUsernames() {
-        return this.allUsernames;
+    public String getFromNames(int i) {
+        return this.allUsernames.get(i);
     }
 
-    public ArrayList<Integer> getAllHighscores() {
-        return this.allHighscores;
+    public int getFromHighscores(int i) {
+        return this.allHighscores.get(i);
+    }
+
+    public int getHighscoresLength() {
+        return this.allHighscores.size();
     }
 
     public int getHighscore() {

@@ -1,14 +1,13 @@
 package de.gmi.lkinfo.roguelike.database;
 
-import java.sql.SQLException;
-
 public class Test {
-    Database database;
-    public Test() {
-        this.database = new Database();
-    }
+    public static void main(String[] args) {
+        Database db = new Database();
+        System.out.println(db.getData("Marco", "sussus"));
+        System.out.println(db.getHighscore());
+        for (int i = 0; i < db.getHighscoresLength(); i++) {
+            System.out.println(db.getFromNames(i) + " - " + db.getFromHighscores(i));
+        }
 
-    public void testHighscore() {
-        System.out.println(database.getHighscore());
     }
 }
