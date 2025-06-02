@@ -1,14 +1,19 @@
 package de.gmi.lkinfo.roguelike;
 
 import de.gmi.lkinfo.roguelike.model.entities.Player;
+import de.gmi.lkinfo.roguelike.view.AbstractPanel;
 import de.gmi.lkinfo.roguelike.view.GamePanel;
+import de.gmi.lkinfo.roguelike.view.MenuPanel;
 
 import javax.swing.*;
+import java.awt.event.ActionEvent;
 
 public class GameWindow extends JFrame
 {
     private GamePanel gamePanel;
-    private Player player;
+    private MenuPanel menuPanel;
+    private AbstractPanel currentPanel;
+    private final Player player;
 
     public GameWindow(Player player) {
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -16,15 +21,70 @@ public class GameWindow extends JFrame
         this.setTitle("Der zerbrochene Zeigestab");
 
         this.player = player;
-        gamePanel = new GamePanel(this.player);
-        this.add(gamePanel);
+        initializePanels();
+        setupKeyBindings();
+        showGamePanel(); // Startet mit dem Spiel-Panel
 
         this.pack();
         this.setLocationRelativeTo(null);
         this.setVisible(true);
     }
 
-    public void update(){
-        gamePanel.repaint();
+    private void initializePanels() {
+        gamePanel = new GamePanel(this.player);
+        menuPanel = new MenuPanel();
+    }
+
+    private void setupKeyBindings() {
+        InputMap inputMap = getRootPane().getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW);
+        ActionMap actionMap = getRootPane().getActionMap();
+
+        inputMap.put(KeyStroke.getKeyStroke("ESCAPE"), "toggleMenu");
+        actionMap.put("toggleMenu", new AbstractAction() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if (currentPanel == gamePanel) {
+                    showMenuPanel();
+                } else {
+                    showGamePanel();
+                }
+            }
+        });
+    }
+
+    public void showGamePanel() {
+        switchToPanel(gamePanel);
+    }
+
+    public void showMenuPanel() {
+        switchToPanel(menuPanel);
+    }
+
+    private void switchToPanel(AbstractPanel newPanel) {
+        if (currentPanel != null) {
+            this.remove(currentPanel);
+        }
+
+        currentPanel = newPanel;
+        this.add(currentPanel);
+
+        this.revalidate();
+        this.repaint();
+
+        currentPanel.requestFocusInWindow();
+
+        this.pack();
+    }
+
+    public void update() {
+        currentPanel.update();
+    }
+
+    public boolean isGameActive() {
+        return currentPanel == gamePanel;
+    }
+
+    public boolean isMenuActive() {
+        return currentPanel == menuPanel;
     }
 }

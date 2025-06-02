@@ -11,4 +11,9 @@ public class Player extends Character
         super(x, y, damage, health, null);
         items = new ArrayList<>();
     }
+
+    public void move(int dx, int dy){
+        x += dx;
+        y += dy;
+    }
 }
