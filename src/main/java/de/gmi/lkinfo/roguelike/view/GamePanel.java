@@ -14,17 +14,21 @@ import de.gmi.lkinfo.roguelike.model.entities.Player;
 public class GamePanel extends JPanel {
     private BufferedImage background;
     private GameKeyListener keyHandler;
+    private Player player;
+    private int titleSize;
 
     public GamePanel(Player player)
     {
         this.keyHandler = new GameKeyListener(player);
+
+        this.player = player;
 
         int originalTitleSize = 16;
         int scale = 3;
         int maxScreenCol = 28;
         int maxScreenRow = 15;
 
-        int titleSize = originalTitleSize * scale;
+        titleSize = originalTitleSize * scale;
         int screenWidth = titleSize * maxScreenCol;
         int screenHeight = titleSize * maxScreenRow;
 
@@ -44,6 +48,12 @@ public class GamePanel extends JPanel {
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         g.drawImage(this.background, 0, 0, null);
+
+        Graphics2D g2 = (Graphics2D)g;
+
+        g2.setColor(Color.white);
+
+        g2.fillRect(player.x, player.y, titleSize, titleSize);
     }
 
     @Override

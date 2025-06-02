@@ -58,16 +58,16 @@ public class GameKeyListener implements KeyListener{
 
     private void update(){
         if(upPressed){
-            player.y -= 1;
+            player.y -= 4;
         }
         if(leftPressed){
-            player.x -= 1;
+            player.x -= 4;
         }
         if(downPressed){
-            player.y += 1;
+            player.y += 4;
         }
         if(rightPressed){
-            player.x += 1;
+            player.x += 4;
         }
         System.out.print("x: ");
         System.out.print(player.x);
