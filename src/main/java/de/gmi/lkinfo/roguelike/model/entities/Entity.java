@@ -15,7 +15,7 @@ public abstract class Entity {
         this.health = health;
     }
 
-    private void bewegen(int xMove, int yMove){
+    public void move(int xMove, int yMove){
         this.x += xMove;
         this.y += yMove;
     }
