@@ -17,6 +17,7 @@ public class MenuPanel extends JPanel {
         int titleSize = originalTitleSize * scale;
         int screenWidth = titleSize * maxScreenCol;
         int screenHeight = titleSize * maxScreenRow;
+        this.setPreferredSize(new Dimension(screenWidth, screenHeight));
 
         this.setDoubleBuffered(true);
         this.setFocusable(true);
