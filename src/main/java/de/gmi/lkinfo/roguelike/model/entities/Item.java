@@ -5,6 +5,7 @@ public class Item
     public Effect effect;
     public int uses;
 
+    //init
     public Item(int uses, Effect effect)
     {
         this.effect = effect;
