@@ -7,7 +7,7 @@ public class Game implements Runnable
     private static volatile Game game = null;
     private GameWindow gameWindow;
 
-    long lastFrameTime;
+    private long lastFrameTime;
 
     Thread gameThread;
     Player player;
@@ -56,14 +56,31 @@ public class Game implements Runnable
 
     @Override
     public void run() {
+        int FPS = 60;
+        double drawInterval = (double) 1000 / FPS;
+        double delta = 0;
+        long lastTime = System.currentTimeMillis();
+        long currentTime;
+        long timer = 0;
+        int drawCount = 0;
+
         while(gameThread != null) {
-            long time = System.currentTimeMillis();
-            if (time - 16 > lastFrameTime) {   // update ever 16 ms --> 60 fps
-                lastFrameTime = time;
-                // game loop
-                // checkCollision();
-                // checkGameOver();
+            currentTime = System.currentTimeMillis();
+
+            delta += (currentTime - lastTime) / drawInterval;
+            timer += (currentTime - lastTime);
+            lastTime = currentTime;
+
+            if(delta >= 1) {
                 update();
+                delta--;
+                drawCount++;
+            }
+
+            if(timer >= 1000){
+                System.out.println("FPS: " + drawCount);
+                drawCount = 0;
+                timer = 0;
             }
         }
     }

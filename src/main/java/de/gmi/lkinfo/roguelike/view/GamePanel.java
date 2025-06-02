@@ -12,48 +12,50 @@ import java.awt.event.ActionEvent;
 
 import de.gmi.lkinfo.roguelike.model.entities.Player;
 
-
 public class GamePanel extends AbstractPanel {
     private BufferedImage background;
-    private Set<String> pressedKeys = new HashSet<>();
-    private Player player;
-    private int titleSize;
+    private final Set<String> pressedKeys = new HashSet<>();
+    private final Player player;
+    private final int titleSize;
+    private final int screenWidth;
+    private final int screenHeight;
 
-    public GamePanel(Player player)
-    {
+    public GamePanel(Player player) {
         this.player = player;
+
+        GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
+        GraphicsDevice gd = ge.getDefaultScreenDevice();
+        screenWidth = gd.getDisplayMode().getWidth();
+        screenHeight = gd.getDisplayMode().getHeight();
 
         int originalTitleSize = 16;
         int scale = 3;
-        int maxScreenCol = 28;
-        int maxScreenRow = 15;
-
         titleSize = originalTitleSize * scale;
-        int screenWidth = titleSize * maxScreenCol;
-        int screenHeight = titleSize * maxScreenRow;
 
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
+
         try {
             this.background = ImageIO.read(new File("src/main/java/de/gmi/lkinfo/roguelike/graphics/background.png"));
         } catch(IOException e) {
             e.printStackTrace();
         }
+
         this.setDoubleBuffered(true);
         this.setFocusable(true);
         this.requestFocusInWindow();
 
         setupKeys();
     }
-    
+
     private void setupKeys() {
-        InputMap im = getInputMap(JComponent.WHEN_FOCUSED);
+        InputMap im = getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW); // Changed for better focus handling
         ActionMap am = getActionMap();
 
         String[] keys = {"W", "A", "S", "D"};
         for (String key : keys) {
             im.put(KeyStroke.getKeyStroke("pressed " + key), key + "pressed");
             im.put(KeyStroke.getKeyStroke("released " + key), key + "released");
-            
+
             am.put(key + "pressed", new AbstractAction() {
                 public void actionPerformed(ActionEvent e) {
                     pressedKeys.add(key);
@@ -70,12 +72,12 @@ public class GamePanel extends AbstractPanel {
     public void updateMovement() {
         int dx = 0, dy = 0;
         int speed = 5;
-        
+
         if (pressedKeys.contains("W")) dy -= speed;
         if (pressedKeys.contains("S")) dy += speed;
         if (pressedKeys.contains("A")) dx -= speed;
         if (pressedKeys.contains("D")) dx += speed;
-        
+
         if (dx != 0 || dy != 0) {
             player.move(dx, dy);
         }
@@ -84,12 +86,13 @@ public class GamePanel extends AbstractPanel {
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        g.drawImage(this.background, 0, 0, null);
+
+        if (background != null) {
+            g.drawImage(background, 0, 0, getPanelWidth(), getPanelHeight(), null);
+        }
 
         Graphics2D g2 = (Graphics2D)g;
-
         g2.setColor(Color.white);
-
         g2.fillRect(player.x, player.y, titleSize, titleSize);
     }
 
@@ -102,5 +105,13 @@ public class GamePanel extends AbstractPanel {
     public void update(){
         updateMovement();
         this.repaint();
+    }
+
+    public int getPanelWidth() {
+        return screenWidth;
+    }
+
+    public int getPanelHeight() {
+        return screenHeight;
     }
 }
