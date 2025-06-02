@@ -3,10 +3,7 @@ package de.gmi.lkinfo.roguelike.view;
 import javax.swing.*;
 import java.awt.*;
 
-import de.gmi.lkinfo.roguelike.model.entities.Player;
-
-
-public class MenuPanel extends JPanel {
+public class MenuPanel extends AbstractPanel {
     public MenuPanel()
     {
         int originalTitleSize = 16;
@@ -28,5 +25,9 @@ public class MenuPanel extends JPanel {
     public void addNotify() {
         super.addNotify();
         this.requestFocusInWindow();
+    }
+
+    public void update(){
+        this.repaint();
     }
 }

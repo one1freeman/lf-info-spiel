@@ -1,6 +1,7 @@
 package de.gmi.lkinfo.roguelike;
 
 import de.gmi.lkinfo.roguelike.model.entities.Player;
+import de.gmi.lkinfo.roguelike.view.AbstractPanel;
 import de.gmi.lkinfo.roguelike.view.GamePanel;
 import de.gmi.lkinfo.roguelike.view.MenuPanel;
 
@@ -11,7 +12,7 @@ public class GameWindow extends JFrame
 {
     private GamePanel gamePanel;
     private MenuPanel menuPanel;
-    private JPanel currentPanel;
+    private AbstractPanel currentPanel;
     private final Player player;
 
     public GameWindow(Player player) {
@@ -59,7 +60,7 @@ public class GameWindow extends JFrame
         switchToPanel(menuPanel);
     }
 
-    private void switchToPanel(JPanel newPanel) {
+    private void switchToPanel(AbstractPanel newPanel) {
         if (currentPanel != null) {
             this.remove(currentPanel);
         }
@@ -76,7 +77,7 @@ public class GameWindow extends JFrame
     }
 
     public void update() {
-        currentPanel.repaint();
+        currentPanel.update();
     }
 
     public boolean isGameActive() {
