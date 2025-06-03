@@ -4,7 +4,6 @@ import javax.swing.*;
 import java.awt.*;
 
 public class MenuPanel extends AbstractPanel {
-    private final int titleSize;
     private final int screenWidth;
     private final int screenHeight;
 
@@ -15,11 +14,9 @@ public class MenuPanel extends AbstractPanel {
         screenWidth = gd.getDisplayMode().getWidth();
         screenHeight = gd.getDisplayMode().getHeight();
 
-        int originalTitleSize = 16;
-        int scale = 3;
-        titleSize = originalTitleSize * scale;
-
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
+        JLabel title = new JLabel("Menü");
+        this.add(title);
 
         this.setDoubleBuffered(true);
         this.setFocusable(true);

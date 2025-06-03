@@ -88,7 +88,7 @@ public class GamePanel extends AbstractPanel {
         super.paintComponent(g);
 
         if (background != null) {
-            g.drawImage(background, 0, 0, getPanelWidth(), getPanelHeight(), null);
+            g.drawImage(background, 0, 0, screenWidth, screenHeight, null);
         }
 
         Graphics2D g2 = (Graphics2D)g;
@@ -105,13 +105,5 @@ public class GamePanel extends AbstractPanel {
     public void update(){
         updateMovement();
         this.repaint();
-    }
-
-    public int getPanelWidth() {
-        return screenWidth;
-    }
-
-    public int getPanelHeight() {
-        return screenHeight;
     }
 }
