@@ -3,8 +3,6 @@ package de.gmi.lkinfo.roguelike.database;
 import java.sql.*;
 import java.util.ArrayList;
 
-import org.mariadb.jdbc.export.ExceptionFactory.SqlExceptionFactory;
-
 public class Database {
     
     private final String dbUrl;
@@ -12,7 +10,6 @@ public class Database {
     private final String dbPassword;
 
     private String username;
-    private String password;
     private boolean loggedIn;
     private int highscore;
 
@@ -20,7 +17,7 @@ public class Database {
     private ArrayList<Integer> allHighscores;
 
     public Database() {
-        this.dbUrl = "jdbc:mariadb://172.17.0.2:3306/game";
+        this.dbUrl = "jdbc:mariadb://raspberrypi:3306/game";
         this.dbUsername = "client";
         this.dbPassword = "nohax123";
 
@@ -30,6 +27,13 @@ public class Database {
         this.allHighscores = new ArrayList<>();
     }
 
+    
+    /** 
+     * Überprüft ob die angegeben Anmeldedaten korrekt sind und setzt den "Angemeldet"-Status sowie den spezifischen Benutzernamen für die spätere Dateneinholung.
+     * @param username
+     * @param password
+     * @return int (Fehlercode)
+     */
     public int login(String username, String password) {
         try (Connection conn = DriverManager.getConnection(this.dbUrl, this.dbUsername, this.dbPassword)) {
 
@@ -45,7 +49,6 @@ public class Database {
             }
 
             this.username = username;
-            this.password = password;
 
             System.out.println("Login erfolgreich!");
             this.loggedIn = true;
@@ -57,10 +60,18 @@ public class Database {
         }
     }
 
+    /** 
+     * Setzt "Angemeldet"-Status auf falsch, um ds einholen persönlicher Daten zu verhindern.
+     */
     public void logout() {
         this.loggedIn = false;
     }
 
+    
+    /** 
+     * Verbindet sich mit dem Datennbankserver und holt die (bei erfolgter Anmeldung auch persönliche) Daten ein / aktualisiert sie.
+     * @return int (Fehlercode)
+     */
     public int updateData(){
         try (Connection conn = DriverManager.getConnection(this.dbUrl, this.dbUsername, this.dbPassword)) {
             
@@ -86,7 +97,7 @@ public class Database {
             // aus allen verfügbaren zeilen werden die daten gespeichert
             this.allUsernames.clear();
             this.allHighscores.clear();
-            for(int i = 0; i < 10 && rs.next(); i++) {
+            while (rs.next()) {
                 this.allUsernames.add(rs.getString("username"));
                 this.allHighscores.add(rs.getInt("highscore"));
             }
@@ -100,6 +111,13 @@ public class Database {
         }
     }
 
+    
+    /** 
+     * Registriert einen neuen Benutzer, insofern kein Benutzer mit diesem Benutzernamen existiert.
+     * @param username
+     * @param password
+     * @return Fehlercode
+     */
     public int createUser(String username, String password) {
         try (Connection conn = DriverManager.getConnection(this.dbUrl, this.dbUsername, this.dbPassword)) {
 
@@ -122,6 +140,12 @@ public class Database {
         }
     }
     
+    
+    /** 
+     * Schreibt einen neuen Highscore in die Datenbank, überprüft NICHT ob der neue Wert größer ist.
+     * @param highscore
+     * @return Fehlercode
+     */
     public int setHighscore(int highscore){
         if (!loggedIn) {
             return 6;
@@ -143,22 +167,44 @@ public class Database {
         }
     }
 
+    
+    /** 
+     * @param i
+     * @return jeweiligen Benutzernamen aus der absteigenden Liste der höchsten Highscores
+     */
     public String getFromNames(int i) {
         return this.allUsernames.get(i);
     }
     
+    
+    /** 
+     * @param i
+     * @return jeweiligen Highscore aus der absteigenden Liste der höchsten Highscores
+     */
     public int getFromHighscores(int i) {
         return this.allHighscores.get(i);
     }
 
-    public int getHighscoresLength() {
+    
+    /** 
+     * @return Anzahl der Einträge in die Datenbank, d.h. Anzahl der User.
+     */
+    public int getUsersAmount() {
         return this.allHighscores.size();
     }
 
+    
+    /** 
+     * @return eigener Highscore
+     */
     public int getHighscore() {
         return this.highscore;
     }
 
+    
+    /** 
+     * @return "Angemeldet"-Status
+     */
     public boolean getLoggedIn() {
         return this.loggedIn;
     }
@@ -167,6 +213,7 @@ public class Database {
         PreparedStatement statement = conn.prepareStatement("select username from users where username = '" + username + "'");
         ResultSet rs = statement.executeQuery();
     
+        // Wenn es einen Eintrag mit dem Benutzernamen gibt, wird true zurückgegeben
         if (rs.next()) {
             return true;
         }
@@ -176,7 +223,8 @@ public class Database {
     private boolean passwordCorrect(Connection conn, String username, String password) throws SQLException{
         PreparedStatement statement = conn.prepareStatement("select password from users where username = '" + username + "'");
         ResultSet rs = statement.executeQuery();
-    
+        
+        // Wenn das Passwort im diesem Eintrag mit dem angegeben Passwort übereinstimmt wird true zurückgegeben.
         rs.next();
         if(rs.getString("password").equals(password)) {
             return true;
