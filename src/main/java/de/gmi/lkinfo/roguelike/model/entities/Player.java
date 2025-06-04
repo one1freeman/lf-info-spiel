@@ -7,9 +7,9 @@ public class Player extends Character
     public List<Item> items;
     private  Weapon weapon;
     
-    public Player(int x, int y, int damage, int health)
+    public Player(int x, int y, int health, int speed)
     {
-        super(x, y, health, null);
+        super(x, y, health, null, speed);
         items = new ArrayList<>();
     }
 }

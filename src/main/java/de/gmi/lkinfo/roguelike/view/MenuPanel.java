@@ -1,7 +1,10 @@
 package de.gmi.lkinfo.roguelike.view;
 
-import javax.swing.*;
-import java.awt.*;
+import java.awt.Dimension;
+import java.awt.GraphicsDevice;
+import java.awt.GraphicsEnvironment;
+
+import javax.swing.JLabel;
 
 public class MenuPanel extends AbstractPanel {
     private final int screenWidth;

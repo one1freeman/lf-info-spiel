@@ -1,14 +1,24 @@
 package de.gmi.lkinfo.roguelike.view;
 
-import javax.imageio.ImageIO;
-import javax.swing.*;
-import java.awt.*;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.GraphicsDevice;
+import java.awt.GraphicsEnvironment;
+import java.awt.event.ActionEvent;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.util.HashSet;
 import java.util.Set;
-import java.awt.event.ActionEvent;
+
+import javax.imageio.ImageIO;
+import javax.swing.AbstractAction;
+import javax.swing.ActionMap;
+import javax.swing.InputMap;
+import javax.swing.JComponent;
+import javax.swing.KeyStroke;
 
 import de.gmi.lkinfo.roguelike.model.entities.Player;
 
@@ -71,15 +81,15 @@ public class GamePanel extends AbstractPanel {
 
     public void updateMovement() {
         int dx = 0, dy = 0;
-        int speed = 5;
 
-        if (pressedKeys.contains("W")) dy -= speed;
-        if (pressedKeys.contains("S")) dy += speed;
-        if (pressedKeys.contains("A")) dx -= speed;
-        if (pressedKeys.contains("D")) dx += speed;
+        if (pressedKeys.contains("W")) dy = -1;
+        if (pressedKeys.contains("S")) dy =  1;
+        if (pressedKeys.contains("A")) dx = -1;
+        if (pressedKeys.contains("D")) dx =  1;
 
         if (dx != 0 || dy != 0) {
-            player.move(dx, dy);
+            int[] direction = new int[]{dx, dy};
+            player.move(direction);
         }
     }
 

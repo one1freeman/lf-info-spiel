@@ -1,12 +1,18 @@
 package de.gmi.lkinfo.roguelike;
 
+import java.awt.event.ActionEvent;
+
+import javax.swing.AbstractAction;
+import javax.swing.ActionMap;
+import javax.swing.InputMap;
+import javax.swing.JComponent;
+import javax.swing.JFrame;
+import javax.swing.KeyStroke;
+
 import de.gmi.lkinfo.roguelike.model.entities.Player;
 import de.gmi.lkinfo.roguelike.view.AbstractPanel;
 import de.gmi.lkinfo.roguelike.view.GamePanel;
 import de.gmi.lkinfo.roguelike.view.MenuPanel;
-
-import javax.swing.*;
-import java.awt.event.ActionEvent;
 
 public class GameWindow extends JFrame
 {

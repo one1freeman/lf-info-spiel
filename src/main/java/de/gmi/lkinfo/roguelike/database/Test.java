@@ -2,10 +2,11 @@ package de.gmi.lkinfo.roguelike.database;
 
 public class Test {
     public static void main(String[] args) {
-        String username = "MarcoNeu";
-        String password = "etst";
+        String username = "TestUser";
+        String password = "test";
 
         Database db = new Database();
+        db.createUser(username, password);
         db.login(username, password);
         db.updateData();
         db.getHighscore();

@@ -4,16 +4,16 @@ public abstract class Character extends Entity // "Figur", aus Konsistenzgründe
 {
     public Weapon weapon;
     
-    public Character(int x, int y, int health, Weapon weapon)
+    public Character(int x, int y, int health, Weapon weapon, int speed)
     {
-        super(x, y, health);
+        super(x, y, health, speed);
         this.weapon = weapon;
     }
     
-    public void attack()
+    public void attack(int [] direction)
     {
         // Falls eine Waffe vorhanden, mit ihr schießen
         if (weapon != null)
-            weapon.shoot(x, y, 1);
+            weapon.shoot(x, y, direction);
     }
 }

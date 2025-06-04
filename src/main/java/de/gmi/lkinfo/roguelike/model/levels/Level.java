@@ -1,7 +1,5 @@
 package de.gmi.lkinfo.roguelike.model.levels;
 
-import java.util.Queue;
-
 public class Level
 {
     public String description;

@@ -14,7 +14,7 @@ public class Game implements Runnable
     
     private Game()
     {
-        player = new Player(5, 5, 10, 100);
+        player = new Player(5, 5, 100, 5);
         gameWindow = new GameWindow(player);
         lastFrameTime = System.currentTimeMillis();
         startGameThread();

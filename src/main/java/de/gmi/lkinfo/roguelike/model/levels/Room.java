@@ -1,8 +1,9 @@
 package de.gmi.lkinfo.roguelike.model.levels;
 
+import java.util.ArrayList;
+
 import de.gmi.lkinfo.roguelike.model.entities.Enemy;
 import de.gmi.lkinfo.roguelike.model.entities.Projectile;
-import java.util.ArrayList;
 
 public class Room
 {
