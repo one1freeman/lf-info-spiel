@@ -1,3 +1,7 @@
+/**
+ * @author Gerry
+ */
+
 package de.gmi.lkinfo.roguelike.database;
 
 import java.sql.*;
@@ -17,7 +21,7 @@ public class Database {
     private ArrayList<Integer> allHighscores;
 
     public Database() {
-        this.dbUrl = "jdbc:mariadb://raspberrypi:3306/game";
+        this.dbUrl = "jdbc:mariadb://megarouter3000.myfritz.link:3306/game";
         this.dbUsername = "client";
         this.dbPassword = "nohax123";
 
