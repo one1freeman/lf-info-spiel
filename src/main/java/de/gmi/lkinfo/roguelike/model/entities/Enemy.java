@@ -14,7 +14,7 @@ public class Enemy extends Character
         //Überprüfe, ob Player nah
         int diffx  = Playerx - x;
         int diffy = Playery - y;
-        double vectorlength = Math.sqrt(diffx^2 + diffy^2);
+        double vectorlength = Math.sqrt(diffx * diffx + diffy * diffy);
             if(vectorlength < radius ){
                 //Richtung rausbekommen
                 int [] direction = new int[]{diffx, diffy};
