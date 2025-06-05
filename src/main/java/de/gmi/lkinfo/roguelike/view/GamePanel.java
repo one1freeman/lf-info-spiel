@@ -82,14 +82,13 @@ public class GamePanel extends AbstractPanel {
     public void updateMovement() {
         int dx = 0, dy = 0;
 
-        if (pressedKeys.contains("W")) dy = -1;
-        if (pressedKeys.contains("S")) dy =  1;
-        if (pressedKeys.contains("A")) dx = -1;
-        if (pressedKeys.contains("D")) dx =  1;
+        if (pressedKeys.contains("W")) dy += -1;
+        if (pressedKeys.contains("S")) dy +=  1;
+        if (pressedKeys.contains("A")) dx += -1;
+        if (pressedKeys.contains("D")) dx +=  1;
 
         if (dx != 0 || dy != 0) {
-            int[] direction = new int[]{dx, dy};
-            player.move(direction);
+            player.move(new int[]{dx, dy});
         }
     }
 
