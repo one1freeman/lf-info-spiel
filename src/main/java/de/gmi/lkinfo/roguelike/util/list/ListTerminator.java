@@ -1,16 +1,32 @@
 package de.gmi.lkinfo.roguelike.util.list;
 
-public class ListTerminator extends ListElement {
+/**
+ * Abschluss einer Liste
+ * @author Daniel, Roman
+ */
+class ListTerminator extends ListElement {
 
+    /**
+     * Erzeugt ein neues Objekt der Klasse ListTerminator
+     */
     public ListTerminator() {
         super();
     }
 
+    /**
+     * Gibt die verbleibende Restänge (konst. 0) zurück
+     * @return
+     */
     @Override
     public int getRemainingLength() {
         return 0;
     }
 
+    /**
+     * Gibt das Listenende (das gegebene DataElement) zurück
+     * @param dnew das vorherige DataElement
+     * @return das letzte DataElement
+     */
     @Override
     public DataElement getEnd(DataElement dnew) {
         return dnew;
@@ -42,7 +58,7 @@ public class ListTerminator extends ListElement {
     }
 
     @Override
-    public void getInformation() {
+    public void print() {
         
     }
 }

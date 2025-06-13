@@ -1,6 +1,6 @@
 package de.gmi.lkinfo.roguelike.util.list;
 
-public class Node extends ListElement {
+class Node extends ListElement {
     private ListElement next;
     private DataElement delement;
 
@@ -70,8 +70,8 @@ public class Node extends ListElement {
     }
 
     @Override
-    public void getInformation() {
-        delement.getInformation();
-        next.getInformation();
+    public void print() {
+        delement.print();
+        next.print();
     }
 }
