@@ -17,7 +17,7 @@ public class Node extends ListElement {
 
     @Override
     public DataElement getEnd(DataElement dnew) {
-        return next.getEnd(dnew);
+        return next.getEnd(delement);
     }
 
     @Override
