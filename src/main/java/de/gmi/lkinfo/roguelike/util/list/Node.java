@@ -1,28 +1,27 @@
-package de.gmi.lkinfo.roguelike.List;
+package de.gmi.lkinfo.roguelike.util.list;
 
-//Muss man noch Übersetzten
-public class Knoten extends Listelement {
-    private Listelement next;
-    private Dataelement delement;
+public class Node extends ListElement {
+    private ListElement next;
+    private DataElement delement;
 
-    public Knoten(Listelement next, Dataelement delement){
+    public Node(ListElement next, DataElement delement) {
         super();
         this.next = next;
         this.delement = delement;
     }
 
     @Override
-    public int giveRemainingLenght(){
-        return next.giveRemainingLenght();
+    public int getRemainingLength() {
+        return next.getRemainingLength();
     }
 
     @Override
-    public Dataelement giveEnd(Dataelement dnew){
-        return next.giveEnd(dnew);
+    public DataElement getEnd(DataElement dnew) {
+        return next.getEnd(dnew);
     }
 
     @Override
-    public Listelement remove(Dataelement dnew){
+    public ListElement remove(DataElement dnew) {
         if (delement == dnew)
         {
             return next;
@@ -33,13 +32,13 @@ public class Knoten extends Listelement {
     }
 
     @Override
-    public Listelement addEnd(Dataelement dnew){
+    public ListElement addEnd(DataElement dnew) {
         next = next.addEnd(dnew);
         return this;
     }
 
     @Override
-    public Dataelement search(String comparison){
+    public DataElement search(String comparison) {
         if(delement.keyEquals(comparison))
         {
            return delement;
@@ -49,10 +48,10 @@ public class Knoten extends Listelement {
     }
 
     @Override
-    public Listelement addBefore(Dataelement dnew, Dataelement comparison){
+    public ListElement addBefore(DataElement dnew, DataElement comparison) {
         if(delement == comparison)
         {
-            return new Knoten(this, dnew);
+            return new Node(this, dnew);
         } else {
             next = next.addBefore(dnew, comparison);
             return this;
@@ -60,10 +59,10 @@ public class Knoten extends Listelement {
     }
 
     @Override
-    public Listelement addSorted(Dataelement dnew){
+    public ListElement addSorted(DataElement dnew) {
         if (delement.isSmallerThan(dnew))
         {
-            return new Knoten(this, dnew);
+            return new Node(this, dnew);
         } else {
             next.addSorted(dnew);
             return this;
@@ -71,9 +70,8 @@ public class Knoten extends Listelement {
     }
 
     @Override
-    public void giveInformation(){
-        delement.giveInformation();
-        next.giveInformation();
-
+    public void getInformation() {
+        delement.getInformation();
+        next.getInformation();
     }
 }

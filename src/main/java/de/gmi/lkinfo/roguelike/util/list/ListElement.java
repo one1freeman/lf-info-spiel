@@ -1,0 +1,20 @@
+package de.gmi.lkinfo.roguelike.util.list;
+
+public abstract class ListElement {
+    public abstract int getRemainingLength();
+
+    public abstract DataElement getEnd(DataElement dnew);
+
+    public abstract ListElement remove(DataElement dnew);
+
+    public abstract ListElement addEnd(DataElement dnew);
+
+    public abstract DataElement search(String comparison);
+
+    public abstract ListElement addBefore(DataElement dnew, DataElement comparison);
+
+    public abstract ListElement addSorted(DataElement dnew);
+
+    public abstract void getInformation();
+
+}
