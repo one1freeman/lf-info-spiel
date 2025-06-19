@@ -30,6 +30,9 @@ public class GamePanel extends AbstractPanel {
     private final int screenWidth;
     private final int screenHeight;
 
+    private SoundManager sound; 
+
+
     public GamePanel(Player player) {
         this.player = player;
 
@@ -37,6 +40,7 @@ public class GamePanel extends AbstractPanel {
         GraphicsDevice gd = ge.getDefaultScreenDevice();
         screenWidth = gd.getDisplayMode().getWidth();
         screenHeight = gd.getDisplayMode().getHeight();
+        sound = new SoundManager();
 
         int originalTitleSize = 16;
         int scale = 3;
@@ -54,7 +58,9 @@ public class GamePanel extends AbstractPanel {
         this.setFocusable(true);
         this.requestFocusInWindow();
 
+        this.playMusic(1);      //testweise abspielen einer temporären game Musik
         setupKeys();
+
     }
 
     private void setupKeys() {
@@ -114,5 +120,31 @@ public class GamePanel extends AbstractPanel {
     public void update(){
         updateMovement();
         this.repaint();
+    }
+
+    public void playMusic(int i)        //Methode um Musik abzuspielen
+    {
+        try{
+        sound.setFile(i);
+        sound.play();
+        sound.loop();
+        }catch(Exception e){
+            System.out.println(e);
+        }
+
+    }
+    public void playSoundEffect(int i)      //Methode um einen Soundeffekt abzuspielen
+    {
+        try{
+        sound.setFile(i);
+        sound.play();
+        }catch(Exception e){
+            System.out.println(e);
+        }
+
+    }
+    public void stopMusic()         // Methode um Musik wieder zu beenden
+    {
+        sound.stop();
     }
 }
