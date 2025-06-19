@@ -15,18 +15,19 @@ public class SoundManager
 
     public SoundManager()
     {
-        soundURL[0] = getClass().getResource("/sound/Kratzen.wav");     //intitialisieren der einzelnen Sounds
-        soundURL[1] = getClass().getResource("/sound/Fluffing-a-Duck(chosic.com).wav");
+        soundURL[0] = getClass().getResource("Sound/Kratzen.wav");     //intitialisieren der einzelnen Sounds
+        soundURL[1] = getClass().getResource("Sound/Fluffing-a-Duck(chosic.com).wav");
     }
 
-    public void setFile(int i) throws UnsupportedAudioFileException, IOException      //Sound aus Array laden  
+    public void setFile(int i)      //Sound aus Array laden  
     {
         try{
-        AudioInputStream ais = AudioSystem.getAudioInputStream(soundURL[i]);
-        clip = AudioSystem.getClip();
-        clip.open(ais);
+            AudioInputStream ais = AudioSystem.getAudioInputStream(soundURL[i]);
+            clip = AudioSystem.getClip();
+            clip.open(ais);
+            System.out.println("Sound "+ i + " geladen");
         }catch(Exception e){
-            System.err.println(e);
+            System.out.println(e);
         }
 
 
