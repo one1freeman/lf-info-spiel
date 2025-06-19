@@ -40,7 +40,7 @@ public class Database {
      * Überprüft ob die angegeben Anmeldedaten korrekt sind und setzt den "Angemeldet"-Status sowie den spezifischen Benutzernamen für die spätere Dateneinholung.
      * @param username
      * @param password
-     * @return int (Fehlercode)
+     * @return Fehlercode
      */
     public int login(String username, String password) {
         try (Connection conn = DriverManager.getConnection(this.dbUrl, this.dbUsername, this.dbPassword)) {
@@ -78,7 +78,7 @@ public class Database {
     
     /** 
      * Verbindet sich mit dem Datennbankserver und holt die (bei erfolgter Anmeldung auch persönliche) Daten ein / aktualisiert sie.
-     * @return int (Fehlercode)
+     * @return Fehlercode
      */
     public int updateData(){
         try (Connection conn = DriverManager.getConnection(this.dbUrl, this.dbUsername, this.dbPassword)) {
