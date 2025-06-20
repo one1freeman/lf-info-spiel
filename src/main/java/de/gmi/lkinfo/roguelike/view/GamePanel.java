@@ -38,8 +38,10 @@ public class GamePanel extends AbstractPanel {
 
         GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
         GraphicsDevice gd = ge.getDefaultScreenDevice();
-        screenWidth = gd.getDisplayMode().getWidth();
-        screenHeight = gd.getDisplayMode().getHeight();
+        // screenWidth = gd.getDisplayMode().getWidth();
+        // screenHeight = gd.getDisplayMode().getHeight();
+        screenWidth = 1280;     // standartisierte screen größe bis window scaling implementiert
+        screenHeight = 720;
         sound = new SoundManager();
 
         int originalTitleSize = 16;
@@ -85,7 +87,7 @@ public class GamePanel extends AbstractPanel {
         }
     }
 
-    public void updateMovement() {
+    public void updateKeys() {
         int dx = 0, dy = 0;
 
         if (pressedKeys.contains("W")) dy += -1;
@@ -118,17 +120,17 @@ public class GamePanel extends AbstractPanel {
     }
 
     public void update(){
-        updateMovement();
+        updateKeys();
         this.repaint();
     }
 
     public void playMusic(int i)        //Methode um Musik abzuspielen
     {
         try{
-        sound.setFile(i);
-        sound.play();
-        sound.loop();
-        }catch(Exception e){
+            sound.setFile(i);
+            sound.play();
+            sound.loop();
+        } catch(Exception e){
             System.out.println(e);
         }
 
@@ -136,9 +138,9 @@ public class GamePanel extends AbstractPanel {
     public void playSoundEffect(int i)      //Methode um einen Soundeffekt abzuspielen
     {
         try{
-        sound.setFile(i);
-        sound.play();
-        }catch(Exception e){
+            sound.setFile(i);
+            sound.play();
+        } catch(Exception e){
             System.out.println(e);
         }
 

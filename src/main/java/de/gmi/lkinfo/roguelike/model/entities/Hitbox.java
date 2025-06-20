@@ -13,11 +13,11 @@ public class Hitbox {
         this.radius = radius_;
     }
 
-    public int getXPos() {
+    public int getX() {
         return this.xPos;
     }
 
-    public int getYPos() {
+    public int getY() {
         return this.yPos;
     }
 
@@ -28,8 +28,8 @@ public class Hitbox {
     public boolean collision(Hitbox target) {
         //Kollision zwischen zwei Hitboxen wird untersucht
 
-        int targetX = target.getXPos();
-        int targetY = target.getYPos();
+        int targetX = target.getX();
+        int targetY = target.getY();
         int targetRadius = target.getRadius();
 
         //Kollision findet statt, wenn nach Satz des Pythagoras:

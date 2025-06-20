@@ -15,7 +15,7 @@ public abstract class Entity {
         this.speed = speed;
     }
 
-    public void move(int [] direction){
+    public void move(int[] direction){
         //mitgegebener vektor auf einheitslänge 1 reduzieren
         direction = reducevector(direction);
 
@@ -23,21 +23,21 @@ public abstract class Entity {
         this.y += direction[1] * speed;
     }
 
-private int [] reducevector(int[] direction) {
-    // vektorlänge
-    double vecval = Math.sqrt(direction[0] * direction[0] + direction[1] * direction[1]);
-    
-    // problem mit 0 umgehen(teilen durch 0)
-    if (vecval == 0) {
-        return new int[]{0, 0};
+    private int [] reducevector(int[] direction) {
+        // vektorlänge
+        double vecval = Math.sqrt(direction[0] * direction[0] + direction[1] * direction[1]);
+        
+        // problem mit 0 umgehen(teilen durch 0)
+        if (vecval == 0) {
+            return new int[]{0, 0};
+        }
+        
+        // Create new array for normalized vector (double precision)
+        double[] normalizedraw = new double[2];
+        for (int i = 0; i < 2; i++) {
+            normalizedraw[i] = direction[i] / vecval;  // Proper division
+        }
+        int[] normalized = new int[]{(int)Math.round(normalizedraw[0]), (int)Math.round(normalizedraw[1])};
+        return normalized;
     }
-    
-    // Create new array for normalized vector (double precision)
-    double[] normalizedraw = new double[2];
-    for (int i = 0; i < 2; i++) {
-        normalizedraw[i] = direction[i] / vecval;  // Proper division
-    }
-    int[] normalized = new int[]{(int)Math.round(normalizedraw[0]), (int)Math.round(normalizedraw[1])};
-    return normalized;
-}
 }

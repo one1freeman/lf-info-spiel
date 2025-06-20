@@ -15,16 +15,14 @@ public class Enemy extends Character
         int diffx  = Playerx - x;
         int diffy = Playery - y;
         double vectorlength = Math.sqrt(diffx * diffx + diffy * diffy);
-            if(vectorlength < radius ){
-                //Richtung rausbekommen
-                int [] direction = new int[]{diffx, diffy};
-                //in richtige richtung laufen
-                this.move(direction);
-                //in richtige richtung schießen
-                this.attack(direction);
-            }
-
+        
+        if(vectorlength < radius ){
+            //Richtung rausbekommen
+            int [] direction = new int[]{diffx, diffy};
+            //in richtige richtung laufen
+            this.move(direction);
+            //in richtige richtung schießen
+            this.attack(direction);
+        }
     }
-
-
 }

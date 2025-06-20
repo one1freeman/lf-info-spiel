@@ -34,7 +34,7 @@ public class GameWindow extends JFrame
         this.pack();
         this.setLocationRelativeTo(null);
         this.setVisible(true);
-        this.setExtendedState(this.getExtendedState()|JFrame.MAXIMIZED_BOTH);
+        this.setExtendedState(this.getExtendedState()/*|JFrame.MAXIMIZED_BOTH*/);
     }
 
     private void initializePanels() {

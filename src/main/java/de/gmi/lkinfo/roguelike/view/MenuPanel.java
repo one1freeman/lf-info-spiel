@@ -14,8 +14,10 @@ public class MenuPanel extends AbstractPanel {
     {
         GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
         GraphicsDevice gd = ge.getDefaultScreenDevice();
-        screenWidth = gd.getDisplayMode().getWidth();
-        screenHeight = gd.getDisplayMode().getHeight();
+        // screenWidth = gd.getDisplayMode().getWidth();
+        // screenHeight = gd.getDisplayMode().getHeight();
+        screenWidth = 1280;     // standartisierte screen größe bis window scaling implementiert
+        screenHeight = 720;
 
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
         JLabel title = new JLabel("Menü");

@@ -63,7 +63,7 @@ public class Database {
             conn.close();
             return 0;
         } catch (Exception e) {
-            System.out.println(e);
+            e.printStackTrace();
             return 1;
         }
     }
@@ -114,7 +114,7 @@ public class Database {
             return 0;
 
         } catch (Exception e) {
-            System.out.println(e);
+            e.printStackTrace();
             return 1;
         }
     }
@@ -143,7 +143,7 @@ public class Database {
             return 0;
             
         } catch (Exception e) {
-            System.out.println(e);
+            e.printStackTrace();
             return 1;
         }
     }
@@ -170,7 +170,7 @@ public class Database {
             conn.close();
             return 0;
         } catch (Exception e) {
-            System.out.println(e);
+            e.printStackTrace();
             return 1;
         }
     }
