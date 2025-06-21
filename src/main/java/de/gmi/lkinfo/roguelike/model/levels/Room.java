@@ -4,27 +4,29 @@ import java.util.ArrayList;
 
 import de.gmi.lkinfo.roguelike.model.entities.Enemy;
 import de.gmi.lkinfo.roguelike.model.entities.Projectile;
+import de.gmi.lkinfo.roguelike.util.list.List;
 
 public class Room
 {
-    private ArrayList<Enemy> enemies;
-    public ArrayList<Projectile> projectiles;
+    private List enemies;
+    public List projectiles;
     
     public Room()
     {
-        enemies = new ArrayList<>();
+        enemies = new List();
     }
     
     public void insertEnemy(Enemy enemy)
     {
-        enemies.add(enemy);
+        enemies.addEnd(enemy);
     }
-    
-    public void removeEnemy()
+
+    //String als temporärer placeholder
+    public void removeEnemy(String enemy)
     {
-        if (enemies.size() > 0)
+        if (enemies.getLength() > 0)
         {
-            enemies.remove(0);
+            enemies.remove(enemy);
         }
     }
 
@@ -34,6 +36,6 @@ public class Room
     
     public int getEnemyCount()
     {
-        return enemies.size();
+        return enemies.getLength();
     }
 }

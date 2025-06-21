@@ -7,10 +7,10 @@ public class Hitbox {
     private int radius;
 
 
-    public Hitbox(int xPos_, int yPos_, int radius_) {
-        this.xPos = xPos_;
-        this.yPos = yPos_;
-        this.radius = radius_;
+    public Hitbox(int xPos, int yPos, int radius) {
+        this.xPos = xPos;
+        this.yPos = yPos;
+        this.radius = radius;
     }
 
     public int getX() {

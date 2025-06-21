@@ -1,6 +1,6 @@
 package de.gmi.lkinfo.roguelike.util.list;
 
-interface DataElement
+public interface DataElement
 { 
     public abstract void print();
     public abstract boolean isSmallerThan(DataElement delement);
