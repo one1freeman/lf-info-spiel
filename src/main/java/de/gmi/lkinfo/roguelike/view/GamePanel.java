@@ -132,10 +132,12 @@ public class GamePanel extends AbstractPanel {
 
     public void update(){
         updateKeys();
-        for (Enemy e : room.getEnemies()) {
-            e.update(player);
-            //detect collision with player here
-        }
+        /** muss noch auf neue Liste angepasst werden
+         * for (Enemy e : room.getEnemies()) {
+         *  e.update(player);
+         *      detect collision with player here
+         *   }
+         */
         this.repaint();
     }
 

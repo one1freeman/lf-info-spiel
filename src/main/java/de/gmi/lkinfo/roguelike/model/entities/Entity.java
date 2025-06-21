@@ -5,7 +5,10 @@ import java.awt.Graphics;
 import de.gmi.lkinfo.roguelike.view.GraphicsEntity;
 
 
-public abstract class Entity {
+import de.gmi.lkinfo.roguelike.util.list.DataElement;
+        
+
+public abstract class Entity implements DataElement{
     public int x;
     public int y;
     public int health;
@@ -81,4 +84,10 @@ public abstract class Entity {
         en = null;
         System.gc();
     }
+
+    //folgende Methoden müssen nach gebrauch angepasst werden
+    public void print(){}
+    public boolean isSmallerThan(DataElement delement) {return true;}
+    public boolean keyEquals(String comparison) {return true;}
+    public String getKey(){return null;}
 }

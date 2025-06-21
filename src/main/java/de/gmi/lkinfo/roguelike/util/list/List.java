@@ -27,8 +27,8 @@ public class List
      * Entfernt ein DataElement aus der List
      * @return das entfernte DataElement
      */
-    public DataElement removeEnd () {
-        DataElement tmp = start.getEnd(null);
+    public DataElement remove (String dnew) {
+        DataElement tmp = start.search(dnew);
         start = start.remove(tmp);
         return tmp;
     }
