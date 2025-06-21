@@ -27,6 +27,10 @@ public class Room
             enemies.remove(0);
         }
     }
+
+    public ArrayList<Enemy> getEnemies() {
+        return enemies;
+    }
     
     public int getEnemyCount()
     {

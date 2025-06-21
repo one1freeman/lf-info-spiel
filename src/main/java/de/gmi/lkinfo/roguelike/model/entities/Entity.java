@@ -1,10 +1,13 @@
 package de.gmi.lkinfo.roguelike.model.entities;
 
+import java.awt.image.BufferedImage;
+
 public abstract class Entity {
     public int x;
     public int y;
     public int health;
     public int speed;
+    protected BufferedImage sprite;
     // insert graphics reference
 
     public Entity(int x, int y, int health, int speed)
@@ -39,5 +42,13 @@ public abstract class Entity {
         }
         int[] normalized = new int[]{(int)Math.round(normalizedraw[0]), (int)Math.round(normalizedraw[1])};
         return normalized;
+    }
+
+    public BufferedImage getSprite() {
+        return sprite;
+    }
+
+    public void setSprite(BufferedImage sprite) {
+        this.sprite = sprite;
     }
 }

@@ -1,6 +1,8 @@
 package de.gmi.lkinfo.roguelike;
 
+import de.gmi.lkinfo.roguelike.model.entities.Enemy;
 import de.gmi.lkinfo.roguelike.model.entities.Player;
+import de.gmi.lkinfo.roguelike.model.levels.Room;
 
 public class Game implements Runnable
 {
@@ -11,11 +13,16 @@ public class Game implements Runnable
 
     Thread gameThread;
     Player player;
+    Room room;
+    Enemy enemy;
     
     private Game()
     {
-        player = new Player(5, 5, 100, 5);
-        gameWindow = new GameWindow(player);
+        room = new Room();
+        enemy = new Enemy(200, 200, 10, 100, null, 30, 1);
+        room.insertEnemy(enemy);
+        player = new Player(100, 250, 100, 5);
+        gameWindow = new GameWindow(player, room);
         lastFrameTime = System.currentTimeMillis();
         startGameThread();
     }
