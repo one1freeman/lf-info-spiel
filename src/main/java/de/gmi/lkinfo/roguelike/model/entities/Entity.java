@@ -9,6 +9,7 @@ public abstract class Entity {
     public int y;
     public int health;
     public int speed;
+    protected BufferedImage sprite;
     
     public GraphicsEntity graphics;
 
@@ -48,5 +49,13 @@ public abstract class Entity {
         }
         int[] normalized = new int[]{(int)Math.round(normalizedraw[0]), (int)Math.round(normalizedraw[1])};
         return normalized;
+    }
+
+    public BufferedImage getSprite() {
+        return sprite;
+    }
+
+    public void setSprite(BufferedImage sprite) {
+        this.sprite = sprite;
     }
 }

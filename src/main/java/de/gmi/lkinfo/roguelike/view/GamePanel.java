@@ -1,6 +1,5 @@
 package de.gmi.lkinfo.roguelike.view;
 
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
@@ -20,12 +19,15 @@ import javax.swing.InputMap;
 import javax.swing.JComponent;
 import javax.swing.KeyStroke;
 
+import de.gmi.lkinfo.roguelike.model.entities.Enemy;
 import de.gmi.lkinfo.roguelike.model.entities.Player;
+import de.gmi.lkinfo.roguelike.model.levels.Room;
 
 public class GamePanel extends AbstractPanel {
     private BufferedImage background;
     private final Set<String> pressedKeys = new HashSet<>();
     private final Player player;
+    private Room room;
     private final int titleSize;
     private final int screenWidth;
     private final int screenHeight;
@@ -33,8 +35,9 @@ public class GamePanel extends AbstractPanel {
     private SoundManager sound; 
 
 
-    public GamePanel(Player player) {
+    public GamePanel(Player player, Room room) {
         this.player = player;
+        this.room = room;
 
         GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
         GraphicsDevice gd = ge.getDefaultScreenDevice();
@@ -45,7 +48,7 @@ public class GamePanel extends AbstractPanel {
         sound = new SoundManager();
 
         int originalTitleSize = 16;
-        int scale = 3;
+        int scale = 6;
         titleSize = originalTitleSize * scale;
 
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
@@ -96,7 +99,15 @@ public class GamePanel extends AbstractPanel {
         if (pressedKeys.contains("D")) dx +=  1;
 
         if (dx != 0 || dy != 0) {
-            player.move(new int[]{dx, dy});
+            int newX = player.x + dx * player.speed;
+            int newY = player.y + dy * player.speed;
+
+            // Clamp to screen boundaries
+            newX = Math.max(50, Math.min(screenWidth - titleSize - 40, newX));
+            newY = Math.max(50, Math.min(screenHeight - titleSize - 60, newY));
+
+            player.x = newX;
+            player.y = newY;
         }
     }
 
@@ -122,15 +133,19 @@ public class GamePanel extends AbstractPanel {
 
     public void update(){
         updateKeys();
+        for (Enemy e : room.getEnemies()) {
+            e.update(player);
+            //detect collision with player here
+        }
         this.repaint();
     }
 
     public void playMusic(int i)        //Methode um Musik abzuspielen
     {
         try{
-            sound.setFile(i);
-            sound.play();
-            sound.loop();
+            // sound.setFile(i);
+            // sound.play();
+            // sound.loop();
         } catch(Exception e){
             System.out.println(e);
         }
