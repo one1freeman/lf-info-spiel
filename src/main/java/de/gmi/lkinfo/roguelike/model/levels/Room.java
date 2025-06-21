@@ -30,7 +30,7 @@ public class Room
         }
     }
 
-    public ArrayList<Enemy> getEnemies() {
+    public List getEnemies() {
         return enemies;
     }
     
