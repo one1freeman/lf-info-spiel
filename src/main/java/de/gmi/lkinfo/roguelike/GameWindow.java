@@ -4,6 +4,7 @@ import java.awt.event.ActionEvent;
 
 import javax.swing.AbstractAction;
 import javax.swing.ActionMap;
+import javax.swing.ImageIcon;
 import javax.swing.InputMap;
 import javax.swing.JComponent;
 import javax.swing.JFrame;
@@ -35,6 +36,9 @@ public class GameWindow extends JFrame
         this.setLocationRelativeTo(null);
         this.setVisible(true);
         this.setExtendedState(this.getExtendedState()/*|JFrame.MAXIMIZED_BOTH*/);
+
+        ImageIcon img = new ImageIcon("src/main/java/de/gmi/lkinfo/roguelike/graphics/icon.png");
+        setIconImage(img.getImage());
     }
 
     private void initializePanels() {

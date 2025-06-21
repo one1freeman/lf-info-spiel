@@ -1,11 +1,16 @@
 package de.gmi.lkinfo.roguelike.model.entities;
 
+import java.awt.Graphics;
+
+import de.gmi.lkinfo.roguelike.view.GraphicsEntity;
+
 public abstract class Entity {
     public int x;
     public int y;
     public int health;
     public int speed;
-    // insert graphics reference
+    
+    public GraphicsEntity graphics;
 
     public Entity(int x, int y, int health, int speed)
     {
@@ -21,6 +26,10 @@ public abstract class Entity {
 
         this.x += direction[0] * speed;
         this.y += direction[1] * speed;
+    }
+
+    public void paint(Graphics g) {
+        graphics.paint(x, y, g);
     }
 
     private int [] reducevector(int[] direction) {

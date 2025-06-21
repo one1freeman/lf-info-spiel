@@ -108,9 +108,10 @@ public class GamePanel extends AbstractPanel {
             g.drawImage(background, 0, 0, screenWidth, screenHeight, null);
         }
 
-        Graphics2D g2 = (Graphics2D)g;
-        g2.setColor(Color.white);
-        g2.fillRect(player.x, player.y, titleSize, titleSize);
+        // Graphics2D g2 = (Graphics2D)g;
+        // g2.setColor(Color.white);
+        // g2.fillRect(player.x, player.y, titleSize, titleSize);
+        player.paint(g);
     }
 
     @Override
