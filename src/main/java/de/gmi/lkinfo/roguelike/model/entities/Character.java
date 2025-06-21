@@ -4,9 +4,9 @@ public abstract class Character extends Entity // "Figur", aus Konsistenzgründe
 {
     public Weapon weapon;
     
-    public Character(int x, int y, int health, Weapon weapon, int speed)
+    public Character(int x, int y, int health, Weapon weapon, int speed, int width)
     {
-        super(x, y, health, speed);
+        super(x, y, health, speed, width);
         this.weapon = weapon;
     }
     

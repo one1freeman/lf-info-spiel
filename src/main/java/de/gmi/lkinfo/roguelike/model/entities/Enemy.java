@@ -11,9 +11,9 @@ public class Enemy extends Character
     private int radius;
     private final ImageIcon gif;
 
-    public Enemy(int x, int y, int damage, int health, Weapon weapon, int radius, int speed)
+    public Enemy(int x, int y, int damage, int health, Weapon weapon, int radius, int speed, int width)
     {
-        super(x, y, health, weapon, speed);
+        super(x, y, health, weapon, speed, width);
         this.radius = radius;
 
         gif = new ImageIcon("src/main/java/de/gmi/lkinfo/roguelike/graphics/lama-killerhase.gif");

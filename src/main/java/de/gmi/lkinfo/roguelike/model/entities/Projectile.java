@@ -4,15 +4,21 @@ public class Projectile extends Entity {
     private int [] direction; //direction als vector, 1.platz = dx; 2.platz = dy
     private int damage;
     
-    public Projectile(int x, int y, int damage, int health, int[] direction, int speed)
+    public Projectile(int x, int y, int damage, int health, int[] direction, int speed, int width)
     {
-        super(x, y, health, speed);
+        super(x, y, health, speed, width);
         this.direction = direction;
         this.damage = damage;
     }
 
-    public void update() {
+    public void update(Entity en) {
         this.move(direction);
+        //gehe alle entities durch und üperprüfe, ob du mit einem kollidierst (dazu brauchen wir noch ne Liste die alle aktuellen Entities trackt)
+           //for(Entity in entities){
+           //   if(hitbox.collision(Entity.hitbox)){
+           //     en.getdamage(damage);
+           //     die(this);
+           //   } 
     }
 
 }

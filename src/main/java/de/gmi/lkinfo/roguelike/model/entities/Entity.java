@@ -4,29 +4,37 @@ import java.awt.Graphics;
 
 import de.gmi.lkinfo.roguelike.view.GraphicsEntity;
 
+
 public abstract class Entity {
     public int x;
     public int y;
     public int health;
     public int speed;
+
+    public Hitbox hitbox;
+
     protected BufferedImage sprite;
     
     public GraphicsEntity graphics;
 
-    public Entity(int x, int y, int health, int speed)
+    public Entity(int x, int y, int health, int speed, int width)
     {
         this.x = x;
         this.y = y;
         this.health = health;
         this.speed = speed;
+        hitbox = new Hitbox(x, y, width);
     }
 
     public void move(int[] direction){
         //mitgegebener vektor auf einheitslänge 1 reduzieren
         direction = reducevector(direction);
-
+        //entitiy bewegen
         this.x += direction[0] * speed;
         this.y += direction[1] * speed;
+        //hitbox nachziehen
+        hitbox.updateX(direction[0] * speed);
+        hitbox.updateY(direction[1] * speed);
     }
 
     public void paint(Graphics g) {
@@ -57,5 +65,20 @@ public abstract class Entity {
 
     public void setSprite(BufferedImage sprite) {
         this.sprite = sprite;
+    }
+
+    public void getdamage(int damage){
+        this.health -= damage;
+    }
+
+    public void update(){
+        if(this.health <= 0){
+            die(this);
+        }
+    }
+
+    public void die(Entity en){
+        en = null;
+        System.gc();
     }
 }
