@@ -1,11 +1,10 @@
 package de.gmi.lkinfo.roguelike.model.entities;
 
 import java.awt.Graphics;
-
-import de.gmi.lkinfo.roguelike.view.GraphicsEntity;
-
+import java.awt.image.BufferedImage;
 
 import de.gmi.lkinfo.roguelike.util.list.DataElement;
+import de.gmi.lkinfo.roguelike.view.GraphicsEntity;
         
 
 public abstract class Entity implements DataElement{

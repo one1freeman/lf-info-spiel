@@ -1,11 +1,5 @@
 package de.gmi.lkinfo.roguelike.model.entities;
-import java.awt.image.BufferedImage;
-import java.io.File;
-import java.io.IOException;
-
-
 import de.gmi.lkinfo.roguelike.util.list.List;
-
 import de.gmi.lkinfo.roguelike.view.GraphicsEntity;
 
 public class Player extends Character
