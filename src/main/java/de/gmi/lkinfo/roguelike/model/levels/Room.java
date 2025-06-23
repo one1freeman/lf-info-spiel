@@ -12,6 +12,7 @@ public class Room
     public Room()
     {
         enemies = new List();
+        entites = new List();
     }
     
     
