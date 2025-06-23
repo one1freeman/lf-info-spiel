@@ -18,6 +18,7 @@ import javax.swing.InputMap;
 import javax.swing.JComponent;
 import javax.swing.KeyStroke;
 
+import de.gmi.lkinfo.roguelike.model.entities.Enemy;
 import de.gmi.lkinfo.roguelike.model.entities.Player;
 import de.gmi.lkinfo.roguelike.model.levels.Room;
 
@@ -31,11 +32,12 @@ public class GamePanel extends AbstractPanel {
     private final int screenHeight;
 
     private SoundManager sound; 
+    private Enemy enemy;
 
-
-    public GamePanel(Player player, Room room) {
+    public GamePanel(Player player, Room room, Enemy enemy) {
         this.player = player;
         this.room = room;
+        this.enemy = enemy;
 
         GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
         GraphicsDevice gd = ge.getDefaultScreenDevice();
@@ -119,6 +121,7 @@ public class GamePanel extends AbstractPanel {
         // g2.setColor(Color.white);
         // g2.fillRect(player.x, player.y, titleSize, titleSize);
         player.paint(g);
+        enemy.paint(g);
     }
 
     @Override
