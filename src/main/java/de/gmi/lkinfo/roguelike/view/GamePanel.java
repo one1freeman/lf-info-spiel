@@ -62,7 +62,7 @@ public class GamePanel extends AbstractPanel {
         this.setFocusable(true);
         this.requestFocusInWindow();
 
-        this.playMusic(1);      //testweise abspielen einer temporären game Musik
+        sound.playMusic(1);      //testweise abspielen einer temporären game Musik
         setupKeys();
 
     }
@@ -139,31 +139,5 @@ public class GamePanel extends AbstractPanel {
          *   }
          */
         this.repaint();
-    }
-
-    public void playMusic(int i)        //Methode um Musik abzuspielen
-    {
-        try{
-            sound.setFile(i);
-            sound.play();
-            sound.loop();
-        } catch(Exception e){
-            System.out.println(e);
-        }
-
-    }
-    public void playSoundEffect(int i)      //Methode um einen Soundeffekt abzuspielen
-    {
-        try{
-            sound.setFile(i);
-            sound.play();
-        } catch(Exception e){
-            System.out.println(e);
-        }
-
-    }
-    public void stopMusic()         // Methode um Musik wieder zu beenden
-    {
-        sound.stop();
     }
 }
