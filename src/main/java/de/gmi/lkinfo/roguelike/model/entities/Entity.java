@@ -66,7 +66,8 @@ public abstract class Entity implements DataElement{
         return new int[]{(int)Math.round(normalizedraw[0]), (int)Math.round(normalizedraw[1])};
     }
 
-    public void getdamage(int damage){
+
+    public void receiveDamage(int damage){
         this.health -= damage;
     }
 
@@ -79,6 +80,14 @@ public abstract class Entity implements DataElement{
     public void die(Entity en){
         en = null;
         System.gc();
+    }
+    
+    public int getX() {
+        return x;
+    }
+
+    public int getY() {
+        return y;
     }
 
     //folgende Methoden müssen nach gebrauch angepasst werden
