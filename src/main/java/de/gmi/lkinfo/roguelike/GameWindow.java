@@ -10,6 +10,7 @@ import javax.swing.JComponent;
 import javax.swing.JFrame;
 import javax.swing.KeyStroke;
 
+import de.gmi.lkinfo.roguelike.model.entities.Enemy;
 import de.gmi.lkinfo.roguelike.model.entities.Player;
 import de.gmi.lkinfo.roguelike.model.levels.Room;
 import de.gmi.lkinfo.roguelike.view.AbstractPanel;
@@ -23,14 +24,17 @@ public class GameWindow extends JFrame
     private AbstractPanel currentPanel;
     private final Player player;
     private Room room;
+    private Enemy enemy;
 
-    public GameWindow(Player player, Room room) {
+
+    public GameWindow(Player player, Room room, Enemy enemy) {
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setResizable(false);
         this.setTitle("Der zerbrochene Zeigestab");
 
         this.player = player;
         this.room = room;
+        this.enemy = enemy;
         initializePanels();
         setupKeyBindings();
         showGamePanel();
@@ -45,7 +49,7 @@ public class GameWindow extends JFrame
     }
 
     private void initializePanels() {
-        gamePanel = new GamePanel(this.player, this.room);
+        gamePanel = new GamePanel(this.player, this.room, this.enemy);
         menuPanel = new MenuPanel();
     }
 

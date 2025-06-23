@@ -79,5 +79,7 @@ public class List
     public void print() {
         start.print();
     }
+
+
 }
 //wir brauchen Wahrscheinlich noch andere Methoden für andere Zwecke

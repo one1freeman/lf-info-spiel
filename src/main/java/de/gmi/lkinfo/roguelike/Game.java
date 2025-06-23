@@ -19,10 +19,10 @@ public class Game implements Runnable
     private Game()
     {
         room = new Room();
-        enemy = new Enemy(200, 200, 10, 100, null, 30, 1, 20);
+        enemy = new Enemy(200, 200, 10, 100, null, 400, 1, 20);
         room.insertEnemy(enemy);
         player = new Player(100, 250, 100, 5);
-        gameWindow = new GameWindow(player, room);
+        gameWindow = new GameWindow(player, room, enemy);
         lastFrameTime = System.currentTimeMillis();
         startGameThread();
     }
@@ -39,6 +39,7 @@ public class Game implements Runnable
     public void update()
     {
         this.gameWindow.update();
+        enemy.update(player);
     }
     
     public void checkCollision()
