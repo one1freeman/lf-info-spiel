@@ -13,13 +13,13 @@ public class GraphicsEntity {
 
     private BufferedImage image;
 
-    public GraphicsEntity(int width, int height, int image) {
+    public GraphicsEntity(int width, int height, String image) {
         this.width = width;
         this.height = height;
         this.visible = false;
 
         try {
-            this.image = ImageIO.read(new File("src/main/java/de/gmi/lkinfo/roguelike/graphics/"+ image + ".png"));
+            this.image = ImageIO.read(new File("src/main/java/de/gmi/lkinfo/roguelike/graphics/"+ image));
         } catch (Exception e) {
             e.printStackTrace();
         }

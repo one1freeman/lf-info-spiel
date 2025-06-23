@@ -144,9 +144,9 @@ public class GamePanel extends AbstractPanel {
     public void playMusic(int i)        //Methode um Musik abzuspielen
     {
         try{
-            // sound.setFile(i);
-            // sound.play();
-            // sound.loop();
+            sound.setFile(i);
+            sound.play();
+            sound.loop();
         } catch(Exception e){
             System.out.println(e);
         }
