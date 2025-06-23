@@ -4,8 +4,7 @@ import java.awt.Graphics;
 import java.awt.image.BufferedImage;
 
 import de.gmi.lkinfo.roguelike.util.list.DataElement;
-import de.gmi.lkinfo.roguelike.view.GraphicsEntity;
-        
+import de.gmi.lkinfo.roguelike.view.GraphicsEntity;        
 
 public abstract class Entity implements DataElement{
     public int x;
@@ -35,8 +34,17 @@ public abstract class Entity implements DataElement{
         this.x += direction[0] * speed;
         this.y += direction[1] * speed;
         //hitbox nachziehen
-        hitbox.updateX(direction[0] * speed);
-        hitbox.updateY(direction[1] * speed);
+        hitbox.updateX(x + (direction[0] * speed));
+        hitbox.updateY(y + (direction[1] * speed));
+    }
+
+    public void absoluteMove(int x, int y){
+        //entitiy bewegen
+        this.x = x;
+        this.y = y;
+        //hitbox nachziehen
+        hitbox.updateX(x);
+        hitbox.updateY(y);
     }
 
     public void paint(Graphics g) {

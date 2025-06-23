@@ -14,11 +14,11 @@ public class Hitbox {
     }
 
     public void updateX(int x){
-        this.xPos += x;
+        this.xPos = x;
     }
 
     public void updateY(int y){
-        this.yPos += y;
+        this.yPos = y;
     }
 
     public int getX() {

@@ -11,7 +11,7 @@ public class Projectile extends Entity {
         this.damage = damage;
     }
 
-    public void update(Entity en) {
+    public void update() {
         this.move(direction);
         //gehe alle entities durch und üperprüfe, ob du mit einem kollidierst (dazu brauchen wir noch ne Liste die alle aktuellen Entities trackt)
            //for(Entity in entities){

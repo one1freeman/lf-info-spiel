@@ -1,14 +1,12 @@
 package de.gmi.lkinfo.roguelike.model.levels;
 
-import java.util.ArrayList;
-
 import de.gmi.lkinfo.roguelike.model.entities.Enemy;
-import de.gmi.lkinfo.roguelike.model.entities.Projectile;
 import de.gmi.lkinfo.roguelike.util.list.List;
 
 public class Room
 {
     private List enemies;
+    private List entities;
     public List projectiles;
     
     public Room()
@@ -16,9 +14,11 @@ public class Room
         enemies = new List();
     }
     
+    
     public void insertEnemy(Enemy enemy)
     {
         enemies.addEnd(enemy);
+        entities.addEnd(enemy);
     }
 
     //String als temporärer placeholder
@@ -34,6 +34,7 @@ public class Room
         return enemies;
     }
     
+
     public int getEnemyCount()
     {
         return enemies.getLength();

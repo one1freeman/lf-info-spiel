@@ -49,6 +49,18 @@ public class GameWindow extends JFrame
         menuPanel = new MenuPanel();
     }
 
+    public int getWidth(){
+        return gamePanel.getWidth();
+    }
+
+    public int getHeight(){
+        return gamePanel.getHeight();
+    }
+
+    public int getTitleSize(){
+        return gamePanel.getTitleSize();
+    }
+
     private void setupKeyBindings() {
         InputMap inputMap = getRootPane().getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW);
         ActionMap actionMap = getRootPane().getActionMap();

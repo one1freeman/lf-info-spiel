@@ -18,7 +18,6 @@ import javax.swing.InputMap;
 import javax.swing.JComponent;
 import javax.swing.KeyStroke;
 
-import de.gmi.lkinfo.roguelike.model.entities.Enemy;
 import de.gmi.lkinfo.roguelike.model.entities.Player;
 import de.gmi.lkinfo.roguelike.model.levels.Room;
 
@@ -98,15 +97,13 @@ public class GamePanel extends AbstractPanel {
         if (pressedKeys.contains("D")) dx +=  1;
 
         if (dx != 0 || dy != 0) {
-            int newX = player.x + dx * player.speed;
-            int newY = player.y + dy * player.speed;
-
-            // Clamp to screen boundaries
-            newX = Math.max(50, Math.min(screenWidth - titleSize - 40, newX));
-            newY = Math.max(50, Math.min(screenHeight - titleSize - 60, newY));
-
-            player.x = newX;
-            player.y = newY;
+            player.move(new int[]{dx, dy});
+            //out of bounds überprüfung
+            int newX = Math.max(50, Math.min(screenWidth - titleSize - 40, player.x));
+            int newY = Math.max(50, Math.min(screenHeight - titleSize - 60, player.y));
+            if (newX != player.x || newY != player.y){
+            player.absoluteMove(newX, newY);
+            }
         }
     }
 
@@ -165,5 +162,17 @@ public class GamePanel extends AbstractPanel {
     public void stopMusic()         // Methode um Musik wieder zu beenden
     {
         sound.stop();
+    }
+
+    public int getWidth(){
+        return this.screenWidth;
+    }
+
+    public int getHeight(){
+        return this.screenHeight;
+    }
+
+    public int getTitleSize(){
+        return this.titleSize;
     }
 }
