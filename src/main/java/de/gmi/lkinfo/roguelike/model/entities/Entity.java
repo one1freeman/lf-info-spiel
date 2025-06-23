@@ -30,7 +30,7 @@ public abstract class Entity implements DataElement{
     public void move(int[] direction){
         //mitgegebener vektor auf einheitslänge 1 reduzieren
         direction = reducevector(direction);
-        //entitiy bewegen
+        //entity bewegen
         this.x += direction[0] * speed;
         this.y += direction[1] * speed;
         //hitbox nachziehen
@@ -65,8 +65,7 @@ public abstract class Entity implements DataElement{
         for (int i = 0; i < 2; i++) {
             normalizedraw[i] = direction[i] / vecval;  // Proper division
         }
-        int[] normalized = new int[]{(int)Math.round(normalizedraw[0]), (int)Math.round(normalizedraw[1])};
-        return normalized;
+        return new int[]{(int)Math.round(normalizedraw[0]), (int)Math.round(normalizedraw[1])};
     }
 
     public BufferedImage getSprite() {

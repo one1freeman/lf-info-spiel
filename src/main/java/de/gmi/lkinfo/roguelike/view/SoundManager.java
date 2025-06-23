@@ -17,34 +17,41 @@ public class SoundManager
         soundURL[1] = getClass().getResource("Sound/Fluffing-a-Duck(chosic.com).wav");
     }
 
-    public void setFile(int i)      //Sound aus Array laden  
+    public void playMusic(int i)        //Methode um Musik abzuspielen
+    {
+        try{
+            setFile(i);
+            clip.start();
+            clip.loop(Clip.LOOP_CONTINUOUSLY);
+        } catch(Exception e){
+            System.out.println(e);
+        }
+    }
+
+    public void playSoundEffect(int i)      //Methode um einen Soundeffekt abzuspielen
+    {
+        try{
+            setFile(i);
+            clip.start();
+        } catch(Exception e){
+            System.out.println(e);
+        }
+    }
+
+    public void stopMusic()         // Methode um Musik wieder zu beenden
+    {
+        clip.stop();
+    }
+
+    private void setFile(int i)      //Sound aus Array laden  
     {
         try{
             AudioInputStream ais = AudioSystem.getAudioInputStream(soundURL[i]);
             clip = AudioSystem.getClip();
             clip.open(ais);
             System.out.println("Sound "+ i + " geladen");
-        }catch(Exception e){
+        } catch(Exception e){
             System.out.println(e);
         }
-
-
     }
-    
-    public void play()      //Methode um Sound abzuspielen
-    {
-        clip.start();
-    }
-
-    public void loop()      //Methode umn spund zu Loopen
-    {
-        clip.loop(Clip.LOOP_CONTINUOUSLY);
-    }
-
-    public void stop()      //Metohde um Sound zu stoppen
-    {
-        clip.stop();
-    }
-    
-
 } 
