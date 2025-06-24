@@ -104,7 +104,7 @@ public class GamePanel extends AbstractPanel {
             int newX = Math.max(50, Math.min(screenWidth - titleSize - 40, player.getX()));
             int newY = Math.max(50, Math.min(screenHeight - titleSize - 60, player.getY()));
             if (newX != player.getX() || newY != player.getY()){
-            player.absoluteMove(newX, newY);
+                player.absoluteMove(newX, newY);
             }
         }
     }
