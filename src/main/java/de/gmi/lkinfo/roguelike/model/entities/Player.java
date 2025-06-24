@@ -22,8 +22,8 @@ public class Player extends Character
     public void shoot(int [] direction) {
 
         //variablen für das Projectile zum spawnen, soll ja nicht in der mitte vom Spieler sein
-        int shootx =direction[0]* 20 + this.x;
-        int shooty =direction[1]* 20 + this.y ;
+        int shootx = direction[0]* 25 + this.x;
+        int shooty = direction[1]* 25 + this.y;
 
         weapon.shoot(shootx, shooty, direction);
     }

@@ -1,7 +1,5 @@
 package de.gmi.lkinfo.roguelike.model.entities;
 
-import javax.swing.ImageIcon;
-
 import de.gmi.lkinfo.roguelike.view.GraphicsEntity;
 
 public class Enemy extends Character
