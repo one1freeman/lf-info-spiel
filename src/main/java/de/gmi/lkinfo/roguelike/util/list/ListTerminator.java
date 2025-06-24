@@ -1,5 +1,7 @@
 package de.gmi.lkinfo.roguelike.util.list;
 
+import javax.xml.crypto.Data;
+
 /**
  * Abschluss einer Liste
  * @author Daniel, Roman
@@ -55,6 +57,12 @@ class ListTerminator extends ListElement {
     @Override
     public ListElement addSorted(DataElement dnew) {
         return this.addEnd(dnew);
+    }
+
+    @Override
+    public DataElement get(int i, int currentI) {
+        System.err.println("Index out of bounds!");
+        return null;
     }
 
     @Override
