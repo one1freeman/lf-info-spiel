@@ -9,10 +9,10 @@ public class Player extends Character
     
     public Player(int x, int y, int health, int speed)
     {
-        super(x, y, health, null, speed, 20);   //letzer int breite der Spielerhitbox(als konstant angenommen)
+        super(x, y, health, null, speed, 100);   //letzer int breite der Spielerhitbox(als konstant angenommen)
         items = new List();
 
-        this.graphics = new GraphicsEntity(16*10, 16*10, "2.gif");
+        this.graphics = new GraphicsEntity(100, 100, "2.gif");
         graphics.setVisible(true);
     }
 }
