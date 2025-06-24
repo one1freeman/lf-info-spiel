@@ -9,6 +9,8 @@ public class Projectile extends Entity {
         super(x, y, health, speed, width);
         this.direction = direction;
         this.damage = damage;
+
+        //Grafik muss noch eingefügt werden
     }
 
     public void update() {

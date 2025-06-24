@@ -15,9 +15,10 @@ public class Weapon
     }
 
     public void shoot(int x, int y, int [] direction){
-        // Ein Projettil losschießen, wenn der Cooldown seit dem letzten Schuss bereits abgelaufen ist
+        // Ein Projektil losschießen, wenn der Cooldown seit dem letzten Schuss bereits abgelaufen ist
         if (System.currentTimeMillis() - lastshot > coolDown){
             new Projectile(x, y, damage, 1, direction, speed, projectilewidth);
+            System.out.println("shoot");
             lastshot = System.currentTimeMillis();
         }
     }

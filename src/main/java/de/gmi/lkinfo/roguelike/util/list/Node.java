@@ -70,6 +70,14 @@ class Node extends ListElement {
     }
 
     @Override
+    public DataElement get(int i, int currentI) {
+        if (currentI == i) {
+            return delement;
+        }
+        return next.get(i, currentI + 1);
+    }  
+
+    @Override
     public void print() {
         delement.print();
         next.print();

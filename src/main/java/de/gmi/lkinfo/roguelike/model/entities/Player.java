@@ -12,7 +12,19 @@ public class Player extends Character
         super(x, y, health, null, speed, 20);   //letzer int breite der Spielerhitbox(als konstant angenommen)
         items = new List();
 
+        //temporäre Waffe
+        this.weapon = new Weapon(1, 1000,1);
+
         this.graphics = new GraphicsEntity(16*10, 16*10, "ich.jpg");
         graphics.setVisible(true);
+    }
+
+    public void shoot(int [] direction) {
+
+        //variablen für das Projectile zum spawnen, soll ja nicht in der mitte vom Spieler sein
+        int shootx =direction[0]* 20 + this.x;
+        int shooty =direction[1]* 20 + this.y ;
+
+        weapon.shoot(shootx, shooty, direction);
     }
 }

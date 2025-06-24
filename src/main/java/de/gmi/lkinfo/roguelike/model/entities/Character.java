@@ -2,7 +2,7 @@ package de.gmi.lkinfo.roguelike.model.entities;
 
 public abstract class Character extends Entity // "Figur", aus Konsistenzgründen auf Englisch
 {
-    public Weapon weapon;
+    protected Weapon weapon;
     
     public Character(int x, int y, int health, Weapon weapon, int speed, int width)
     {

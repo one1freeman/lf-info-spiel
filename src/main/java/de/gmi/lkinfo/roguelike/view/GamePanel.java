@@ -72,7 +72,7 @@ public class GamePanel extends AbstractPanel {
         InputMap im = getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW); // Changed for better focus handling
         ActionMap am = getActionMap();
 
-        String[] keys = {"W", "A", "S", "D"};
+        String[] keys = {"W", "A", "S", "D", "UP", "DOWN", "LEFT", "RIGHT"};
         for (String key : keys) {
             im.put(KeyStroke.getKeyStroke("pressed " + key), key + "pressed");
             im.put(KeyStroke.getKeyStroke("released " + key), key + "released");
@@ -101,12 +101,20 @@ public class GamePanel extends AbstractPanel {
         if (dx != 0 || dy != 0) {
             player.move(new int[]{dx, dy});
             //out of bounds überprüfung
-            int newX = Math.max(50, Math.min(screenWidth - titleSize - 40, player.x));
-            int newY = Math.max(50, Math.min(screenHeight - titleSize - 60, player.y));
-            if (newX != player.x || newY != player.y){
-            player.absoluteMove(newX, newY);
+            int newX = Math.max(90, Math.min(screenWidth - titleSize + 10, player.getX()));
+            int newY = Math.max(50, Math.min(screenHeight - titleSize - 60, player.getY()));
+            if (newX != player.getX() || newY != player.getY()){
+                player.absoluteMove(newX, newY);
             }
         }
+
+        //schießt, wenn Pfeiltaste in entsprechende Richtung gedrückt wird
+        if (pressedKeys.contains("UP")) { player.shoot(new int[]{0, -1});}
+        if (pressedKeys.contains("DOWN")) { player.shoot(new int[]{0, 1});}
+        if (pressedKeys.contains("LEFT")) { player.shoot(new int[]{-1, 0});}
+        if (pressedKeys.contains("RIGHT")) { player.shoot(new int[]{1, 0});}
+
+        ;
     }
 
     @Override

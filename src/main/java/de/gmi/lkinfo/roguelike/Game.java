@@ -21,7 +21,7 @@ public class Game implements Runnable
         room = new Room();
         enemy = new Enemy(200, 200, 10, 100, null, 400, 1, 20);
         room.insertEnemy(enemy);
-        player = new Player(100, 250, 100, 5);
+        player = new Player(600, 250, 100, 5);
         gameWindow = new GameWindow(player, room, enemy);
         lastFrameTime = System.currentTimeMillis();
         startGameThread();

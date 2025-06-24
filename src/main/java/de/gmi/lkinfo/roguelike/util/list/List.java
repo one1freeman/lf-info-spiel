@@ -76,6 +76,10 @@ public class List
         start = start.addSorted(dnew);
     }
 
+    public DataElement get(int i) {
+        return start.get(i, 0);
+    }
+
     public void print() {
         start.print();
     }

@@ -20,6 +20,8 @@ abstract class ListElement {
 
     public abstract ListElement addSorted(DataElement dnew);
 
+    public abstract DataElement get(int i, int currentI);
+
     public abstract void print();
 
 }

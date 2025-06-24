@@ -7,16 +7,14 @@ import de.gmi.lkinfo.roguelike.util.list.DataElement;
 import de.gmi.lkinfo.roguelike.view.GraphicsEntity;        
 
 public abstract class Entity implements DataElement{
-    public int x;
-    public int y;
-    public int health;
-    public int speed;
+    protected int x;
+    protected int y;
+    protected int health;
+    protected int speed;
 
-    public Hitbox hitbox;
-
-    protected BufferedImage sprite;
+    protected Hitbox hitbox;
     
-    public GraphicsEntity graphics;
+    protected GraphicsEntity graphics;
 
     public Entity(int x, int y, int health, int speed, int width)
     {
@@ -68,15 +66,8 @@ public abstract class Entity implements DataElement{
         return new int[]{(int)Math.round(normalizedraw[0]), (int)Math.round(normalizedraw[1])};
     }
 
-    public BufferedImage getSprite() {
-        return sprite;
-    }
 
-    public void setSprite(BufferedImage sprite) {
-        this.sprite = sprite;
-    }
-
-    public void getdamage(int damage){
+    public void receiveDamage(int damage){
         this.health -= damage;
     }
 
@@ -89,6 +80,14 @@ public abstract class Entity implements DataElement{
     public void die(Entity en){
         en = null;
         System.gc();
+    }
+    
+    public int getX() {
+        return x;
+    }
+
+    public int getY() {
+        return y;
     }
 
     //folgende Methoden müssen nach gebrauch angepasst werden
