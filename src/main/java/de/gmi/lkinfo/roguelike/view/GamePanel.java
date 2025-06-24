@@ -72,7 +72,7 @@ public class GamePanel extends AbstractPanel {
         InputMap im = getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW); // Changed for better focus handling
         ActionMap am = getActionMap();
 
-        String[] keys = {"W", "A", "S", "D"};
+        String[] keys = {"W", "A", "S", "D", "UP", "DOWN", "LEFT", "RIGHT"};
         for (String key : keys) {
             im.put(KeyStroke.getKeyStroke("pressed " + key), key + "pressed");
             im.put(KeyStroke.getKeyStroke("released " + key), key + "released");
@@ -107,6 +107,14 @@ public class GamePanel extends AbstractPanel {
                 player.absoluteMove(newX, newY);
             }
         }
+
+        //schießt, wenn Pfeiltaste in entsprechende Richtung gedrückt wird
+        if (pressedKeys.contains("UP")) { player.shoot(new int[]{0, -1});}
+        if (pressedKeys.contains("DOWN")) { player.shoot(new int[]{0, 1});}
+        if (pressedKeys.contains("LEFT")) { player.shoot(new int[]{-1, 0});}
+        if (pressedKeys.contains("RIGHT")) { player.shoot(new int[]{1, 0});}
+
+        ;
     }
 
     @Override
