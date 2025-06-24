@@ -12,7 +12,7 @@ public class Player extends Character
         super(x, y, health, null, speed, 20);   //letzer int breite der Spielerhitbox(als konstant angenommen)
         items = new List();
 
-        this.graphics = new GraphicsEntity(16*10, 16*10, "2.gif");
+        this.graphics = new GraphicsEntity(16*10, 16*10, "ich.jpg");
         graphics.setVisible(true);
     }
 }
