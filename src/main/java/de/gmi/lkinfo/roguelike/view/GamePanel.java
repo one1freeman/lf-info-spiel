@@ -101,7 +101,7 @@ public class GamePanel extends AbstractPanel {
         if (dx != 0 || dy != 0) {
             player.move(new int[]{dx, dy});
             //out of bounds überprüfung
-            int newX = Math.max(50, Math.min(screenWidth - titleSize - 40, player.getX()));
+            int newX = Math.max(90, Math.min(screenWidth - titleSize + 10, player.getX()));
             int newY = Math.max(50, Math.min(screenHeight - titleSize - 60, player.getY()));
             if (newX != player.getX() || newY != player.getY()){
             player.absoluteMove(newX, newY);
