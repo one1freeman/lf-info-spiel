@@ -9,7 +9,7 @@ public class Player extends Character
     
     public Player(int x, int y, int health, int speed)
     {
-        super(x, y, health, null, speed, 20);   //letzer int breite der Spielerhitbox(als konstant angenommen)
+        super(x, y, health, null, speed, 100);   //letzer int breite der Spielerhitbox(als konstant angenommen)
         items = new List();
 
         //temporäre Waffe
