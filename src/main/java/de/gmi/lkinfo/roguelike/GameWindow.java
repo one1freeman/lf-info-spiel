@@ -34,7 +34,6 @@ public class GameWindow extends JFrame
 
         this.player = player;
         this.room = room;
-        this.enemy = enemy;
         initializePanels();
         setupKeyBindings();
         showGamePanel();
@@ -49,7 +48,7 @@ public class GameWindow extends JFrame
     }
 
     private void initializePanels() {
-        gamePanel = new GamePanel(this.player, this.room, this.enemy);
+        gamePanel = new GamePanel(this.player, this.room);
         menuPanel = new MenuPanel();
     }
 

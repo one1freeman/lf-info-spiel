@@ -3,6 +3,7 @@ package de.gmi.lkinfo.roguelike;
 import de.gmi.lkinfo.roguelike.model.entities.Enemy;
 import de.gmi.lkinfo.roguelike.model.entities.Player;
 import de.gmi.lkinfo.roguelike.model.levels.Room;
+import de.gmi.lkinfo.roguelike.util.list.List;
 
 public class Game implements Runnable
 {
@@ -19,8 +20,7 @@ public class Game implements Runnable
     private Game()
     {
         room = new Room();
-        enemy = new Enemy(200, 200, 10, 100, null, 400, 1, 20);
-        room.insertEnemy(enemy);
+        room.insertEnemy(new Enemy(200, 200, 10, 100, null, 400, 1, 20));
         player = new Player(600, 250, 100, 5);
         gameWindow = new GameWindow(player, room, enemy);
         lastFrameTime = System.currentTimeMillis();
@@ -39,7 +39,8 @@ public class Game implements Runnable
     public void update()
     {
         this.gameWindow.update();
-        enemy.update(player);
+        room.updateEnemies(player);
+        room.updateEntities();
     }
     
     public void checkCollision()

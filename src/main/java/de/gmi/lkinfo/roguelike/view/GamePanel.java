@@ -34,7 +34,7 @@ public class GamePanel extends AbstractPanel {
     private SoundManager sound; 
     private Enemy enemy;
 
-    public GamePanel(Player player, Room room, Enemy enemy) {
+    public GamePanel(Player player, Room room) {
         this.player = player;
         this.room = room;
         this.enemy = enemy;
@@ -129,7 +129,7 @@ public class GamePanel extends AbstractPanel {
         // g2.setColor(Color.white);
         // g2.fillRect(player.x, player.y, titleSize, titleSize);
         player.paint(g);
-        enemy.paint(g);
+        room.paintEntities(g);
     }
 
     @Override

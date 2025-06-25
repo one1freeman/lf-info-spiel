@@ -12,7 +12,7 @@ class Node extends ListElement {
 
     @Override
     public int getRemainingLength() {
-        return next.getRemainingLength();
+        return next.getRemainingLength() +1;
     }
 
     @Override
