@@ -13,16 +13,10 @@ public class GraphicsEntity {
 
     private BufferedImage image;
 
-    public GraphicsEntity(int width, int height, String image) {
-        this.width = width;
-        this.height = height;
+    public GraphicsEntity() {
+        this.width = 0;
+        this.height = 0;
         this.visible = false;
-
-        try {
-            this.image = ImageIO.read(new File("src/main/java/de/gmi/lkinfo/roguelike/graphics/"+ image));
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
     }
 
     public void setVisible(boolean visible) {
@@ -33,5 +27,18 @@ public class GraphicsEntity {
         if (visible) {
             g.drawImage(image, x - width/2, y - height/2, width, height, null);
         }
+    }
+
+    public void setImage(String image) {
+        try {
+            this.image = ImageIO.read(new File("src/main/java/de/gmi/lkinfo/roguelike/graphics/"+ image));
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void setDimensions(int width, int height) {
+        this.width = width;
+        this.height = height;
     }
 }

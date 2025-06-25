@@ -20,8 +20,8 @@ public class Game implements Runnable
     private Game()
     {
         room = new Room();
-        room.insertEnemy(new Enemy(200, 200, 10, 100, null, 400, 1, 20));
-        player = new Player(600, 250, 100, 5);
+        room.insertEnemy(buildStandartEnemy());
+        player = buildStandartPlayer();
         gameWindow = new GameWindow(player, room, enemy);
         lastFrameTime = System.currentTimeMillis();
         startGameThread();
@@ -92,5 +92,21 @@ public class Game implements Runnable
                 timer = 0;
             }
         }
+    }
+
+    public Player buildStandartPlayer() {
+        Player player = new Player();
+        player.setX(800);
+        player.setSpeed(8);
+        player.setWidth(200);
+        return player;
+    }
+
+    public Enemy buildStandartEnemy() {
+        Enemy enemy = new Enemy();
+        enemy.setX(200);
+        enemy.setSpeed(3);
+        enemy.setWidth(200);
+        return enemy;
     }
 }

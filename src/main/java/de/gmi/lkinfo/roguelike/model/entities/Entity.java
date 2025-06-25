@@ -1,7 +1,6 @@
 package de.gmi.lkinfo.roguelike.model.entities;
 
 import java.awt.Graphics;
-import java.awt.image.BufferedImage;
 
 import de.gmi.lkinfo.roguelike.util.list.DataElement;
 import de.gmi.lkinfo.roguelike.view.GraphicsEntity;        
@@ -11,38 +10,30 @@ public abstract class Entity implements DataElement{
     protected int y;
     protected int health;
     protected int speed;
+    protected int width;
 
     protected Hitbox hitbox;
     
     protected GraphicsEntity graphics;
 
-    public Entity(int x, int y, int health, int speed, int width)
+    public Entity()
     {
-        this.x = x;
-        this.y = y;
-        this.health = health;
-        this.speed = speed;
-        hitbox = new Hitbox(x, y, width);
+        this.hitbox = new Hitbox();
+        this.graphics = new GraphicsEntity();
+        
+        this.x = 300;
+        this.y = 300;
+        this.health = 1;
+        this.speed = 1;
+        this.setWidth(201);
     }
 
     public void move(int[] direction){
         //mitgegebener vektor auf einheitslänge 1 reduzieren
         direction = reducevector(direction);
         //entity bewegen
-        this.x += direction[0] * speed;
-        this.y += direction[1] * speed;
-        //hitbox nachziehen
-        hitbox.updateX(x + (direction[0] * speed));
-        hitbox.updateY(y + (direction[1] * speed));
-    }
-
-    public void absoluteMove(int x, int y){
-        //entitiy bewegen
-        this.x = x;
-        this.y = y;
-        //hitbox nachziehen
-        hitbox.updateX(x);
-        hitbox.updateY(y);
+        setX(x + direction[0] * speed);
+        setY(y += direction[1] * speed);
     }
 
     public void paint(Graphics g) {
@@ -88,6 +79,30 @@ public abstract class Entity implements DataElement{
 
     public int getY() {
         return y;
+    }
+
+    public void setX(int x) {
+        this.x = x;
+        this.hitbox.setX(x);
+    }
+
+    public void setY(int y) {
+        this.y = y;
+        this.hitbox.setY(y);
+    }
+
+    public void setHealth(int health) {
+        this.health = health;
+    }
+
+    public void setSpeed(int speed) {
+        this.speed = speed;
+    }
+
+    public void setWidth(int width) {
+        this.width = width;
+        this.hitbox.setRadius(width);
+        this.graphics.setDimensions(width, width);
     }
 
     //folgende Methoden müssen nach gebrauch angepasst werden

@@ -1,17 +1,15 @@
 package de.gmi.lkinfo.roguelike.model.entities;
 
-import de.gmi.lkinfo.roguelike.view.GraphicsEntity;
-
 public class Enemy extends Character
 {
-    private int radius;
+    protected int detectionRadius;
 
-    public Enemy(int x, int y, int damage, int health, Weapon weapon, int radius, int speed, int width)
+    public Enemy()
     {
-        super(x, y, health, weapon, speed, width);
-        this.radius = radius;
+        super();
+        this.detectionRadius = 500;
 
-        this.graphics = new GraphicsEntity(16*10, 16*10, "2.gif");
+        graphics.setImage("1.png");
         graphics.setVisible(true);
     }
 
@@ -21,14 +19,13 @@ public class Enemy extends Character
         int diffy = player.y - y;
         double vectorlength = Math.sqrt(diffx * diffx + diffy * diffy);
 
-        if(vectorlength < radius ){
+        if(vectorlength < detectionRadius){
              //Richtung rausbekommen
              int [] direction = new int[]{diffx, diffy};
              //in richtige richtung laufen
             this.move(direction);
              //in richtige richtung schießen
              this.attack(direction);
-         }
+        }
     }
-    
 }
