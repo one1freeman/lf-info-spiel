@@ -19,6 +19,7 @@ import javax.swing.JComponent;
 import javax.swing.KeyStroke;
 
 import de.gmi.lkinfo.roguelike.model.entities.Enemy;
+import de.gmi.lkinfo.roguelike.model.entities.Entity;
 import de.gmi.lkinfo.roguelike.model.entities.Player;
 import de.gmi.lkinfo.roguelike.model.levels.Room;
 
@@ -108,11 +109,23 @@ public class GamePanel extends AbstractPanel {
             }
         }
 
-        //schießt, wenn Pfeiltaste in entsprechende Richtung gedrückt wird
-        if (pressedKeys.contains("UP")) { player.shoot(new int[]{0, -1});}
-        if (pressedKeys.contains("DOWN")) { player.shoot(new int[]{0, 1});}
-        if (pressedKeys.contains("LEFT")) { player.shoot(new int[]{-1, 0});}
-        if (pressedKeys.contains("RIGHT")) { player.shoot(new int[]{1, 0});}
+        //schießt, wenn Pfeiltaste in entsprechende Richtung gedrückt wird und fügt neues projectile in die Liste ein
+        if (pressedKeys.contains("UP")) {
+            Entity projectiletmp = player.shoot(new int[]{0, -1});
+                room.insertEntity(projectiletmp);
+        }
+        if (pressedKeys.contains("DOWN")) {
+            Entity projectiletmp = player.shoot(new int[]{0, 1});
+            room.insertEntity(projectiletmp);
+        }
+        if (pressedKeys.contains("LEFT")) {
+            Entity projectiletmp = player.shoot(new int[]{-1, 0});
+            room.insertEntity(projectiletmp);
+        }
+        if (pressedKeys.contains("RIGHT")) {
+            Entity projectiletmp = player.shoot(new int[]{1, 0});
+            room.insertEntity(projectiletmp);
+        }
 
         ;
     }

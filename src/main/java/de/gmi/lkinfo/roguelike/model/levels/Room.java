@@ -27,7 +27,10 @@ public class Room
     }
 
     public void insertEntity(Entity entity){
-        entities.addEnd(entity);
+        //gibt wahrscheinlich einen besseren weg um vor einem null entity zu schützen
+        if(entity != null) {
+            entities.addEnd(entity);
+        }
     }
 
     //String als temporärer placeholder
@@ -43,7 +46,6 @@ public class Room
     public List getEnemies() {
         return enemies;
     }
-    
 
     public int getEnemyCount()
     {

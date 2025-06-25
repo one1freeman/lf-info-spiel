@@ -19,12 +19,12 @@ public class Player extends Character
         graphics.setVisible(true);
     }
 
-    public void shoot(int [] direction) {
+    public Entity shoot(int [] direction) {
 
         //variablen für das Projectile zum spawnen, soll ja nicht in der mitte vom Spieler sein
-        int shootx = direction[0]* 25 + this.x;
-        int shooty = direction[1]* 25 + this.y;
+        int shootx = direction[0]* 80 + this.x;
+        int shooty = direction[1]* 80 + this.y;
 
-        weapon.shoot(shootx, shooty, direction);
+        return weapon.shoot(shootx, shooty, direction);
     }
 }
