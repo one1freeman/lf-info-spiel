@@ -49,6 +49,7 @@ public class Room {
     public void updateEntities() {
         updateProjectiles();
         updateEnemies();
+        player.update();
     }
 
     public void paintEntities(Graphics g) {
@@ -109,6 +110,12 @@ public class Room {
             if (!enemy.update(player)) { // entfernt Tote Gegner
                 removables.add(i);
             }
+
+        if (enemy.getHitbox().collision(player.getHitbox())) {
+            player.receiveDamage(1);
+        }
+        
+        
         }
 
         for (int i = 0; i < removables.size(); i++) {

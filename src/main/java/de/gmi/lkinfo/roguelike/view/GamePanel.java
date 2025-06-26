@@ -36,8 +36,7 @@ public class GamePanel extends AbstractPanel {
     private final int titleSize;
     private final int screenWidth;
     private final int screenHeight;
-    
-
+    private final GraphicsEntity healthBar;
     private SoundManager sound;
     
     private int fps;
@@ -52,7 +51,12 @@ public class GamePanel extends AbstractPanel {
         // screenHeight = gd.getDisplayMode().getHeight();
         screenWidth = 1280;     // standardisierte screen größe bis window scaling implementiert
         screenHeight = 720;
+        healthBar = new GraphicsEntity();
+        healthBar.setImage("Healthbar.png");
+        healthBar.setDimensions(2);
+        healthBar.setVisible(true);
         sound = new SoundManager();
+
 
         int originalTitleSize = 16;
         int scale = 6;
@@ -70,7 +74,7 @@ public class GamePanel extends AbstractPanel {
         this.setFocusable(true);
         this.requestFocusInWindow();
 
-        // AAAAAAAAAAAAAAAAAAAAAAAH sound.playMusic(1);      //testweise abspielen einer temporären game Musik
+        //sound.playMusic(1);      //testweise abspielen einer temporären game Musik
         setupKeys();
 
         fps = 0;
@@ -137,7 +141,17 @@ public class GamePanel extends AbstractPanel {
     {
         this.fps = fps;
     }
-    
+        
+    public void paintHealthBar(Graphics g)
+    {
+        
+        if(player.getHealth() >= 3){
+            healthBar.setImage("Healthbar.png");
+        }
+
+        healthBar.paint(103,65,g);
+    }
+
     private void paintFPS(Graphics g)
     {
         String fpsString = Integer.toString(fps);
@@ -158,6 +172,9 @@ public class GamePanel extends AbstractPanel {
 
         if (background != null) {
             g.drawImage(background, 0, 0, screenWidth, screenHeight, null);
+
+            
+        
         }
 
         // Graphics2D g2 = (Graphics2D)g;
@@ -166,6 +183,7 @@ public class GamePanel extends AbstractPanel {
         room.paintEntities(g);
         
         this.paintFPS(g);
+        this.paintHealthBar(g);
     }
 
     @Override

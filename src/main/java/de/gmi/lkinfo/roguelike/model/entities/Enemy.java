@@ -15,10 +15,10 @@ public class Enemy extends Character
         graphics.setVisible(true);
     }
 
-    @Override
+    
     public boolean update(Player player){
 
-        if(super.update(player)) {
+        if(super.update()) {
             //Überprüfe, ob Player nah
             int diffx = player.x - x;
             int diffy = player.y - y;

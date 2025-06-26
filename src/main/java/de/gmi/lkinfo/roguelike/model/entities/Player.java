@@ -21,4 +21,7 @@ public class Player extends Character
 
         graphics.setVisible(true);
     }
+
+
+
 }

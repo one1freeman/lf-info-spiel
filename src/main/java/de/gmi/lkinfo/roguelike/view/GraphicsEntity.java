@@ -36,7 +36,10 @@ public class GraphicsEntity {
             e.printStackTrace();
         }
     }
-
+    public void setDimensions(int scale){
+        this.width =  image.getWidth() * scale;
+        this.height = image.getHeight() * scale;
+    }
     public void setDimensions(int width, int height) {
         this.width = width;
         this.height = height;
