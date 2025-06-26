@@ -2,6 +2,7 @@ package de.gmi.lkinfo.roguelike;
 
 import de.gmi.lkinfo.roguelike.model.entities.Enemy;
 import de.gmi.lkinfo.roguelike.model.entities.Player;
+import de.gmi.lkinfo.roguelike.model.entities.Weapon;
 import de.gmi.lkinfo.roguelike.model.levels.Room;
 
 public class Game implements Runnable
@@ -108,6 +109,7 @@ public class Game implements Runnable
         enemy.setHealth(3);
         enemy.setX(x);
         enemy.setY(y);
+        enemy.setWeapon(new Weapon(1, 500, 30));
         return enemy;
     }
 }
