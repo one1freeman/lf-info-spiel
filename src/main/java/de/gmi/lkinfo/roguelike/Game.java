@@ -4,7 +4,6 @@ import de.gmi.lkinfo.roguelike.model.entities.Enemy;
 import de.gmi.lkinfo.roguelike.model.entities.Player;
 import de.gmi.lkinfo.roguelike.model.entities.Weapon;
 import de.gmi.lkinfo.roguelike.model.levels.Room;
-import de.gmi.lkinfo.roguelike.util.list.List;
 
 public class Game implements Runnable
 {
@@ -19,7 +18,7 @@ public class Game implements Runnable
     
     private Game()
     {
-        player = buildStandartPlayer(600, 400);
+        player = buildStandardPlayer(600, 400);
         room = new Room(player);
         room.insertEnemy(buildEnemy(150, 300));
         room.insertEnemy(buildEnemy(300, 150));
@@ -96,7 +95,7 @@ public class Game implements Runnable
         }
     }
 
-    public Player buildStandartPlayer(int x, int y) {
+    public Player buildStandardPlayer(int x, int y) {
         Player player = new Player();
         player.setX(x);
         player.setY(y);
@@ -110,6 +109,7 @@ public class Game implements Runnable
         enemy.setHealth(3);
         enemy.setX(x);
         enemy.setY(y);
+        enemy.setWeapon(new Weapon(1, 500, 30));
         return enemy;
     }
 }
