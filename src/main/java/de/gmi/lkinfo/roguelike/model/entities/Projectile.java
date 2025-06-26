@@ -19,10 +19,10 @@ public class Projectile extends Entity {
         graphics.setVisible(true);
     }
 
-    @Override
+
     public boolean update(Player player) {
         this.move(direction);
-        return super.update(player);
+        return super.update();
     }
 
     public int getDamage() {

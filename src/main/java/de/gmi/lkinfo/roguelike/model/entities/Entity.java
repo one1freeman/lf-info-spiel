@@ -61,13 +61,15 @@ public abstract class Entity implements DataElement{
 
     public void receiveDamage(int damage){
         this.health -= damage;
+
     }
 
-    public boolean update(Player player){
+    public boolean update(){
         boolean outOfBounds = x < -100 || x > 5000 || y < -100 || y > 5000;
 
         if(this.health <= 0 || outOfBounds){
             die();
+            System.out.println("you are dead");
             return false;
         }
         return true;
@@ -88,6 +90,9 @@ public abstract class Entity implements DataElement{
     public Hitbox getHitbox() {
         return hitbox;
     }    
+    public int getHealth() {
+        return health;
+    }
 
     public void setX(int x) {
         this.x = x;

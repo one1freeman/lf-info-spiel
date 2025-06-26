@@ -1,4 +1,5 @@
 package de.gmi.lkinfo.roguelike;
+import de.gmi.lkinfo.roguelike.Game;
 
 public class Main
 {
