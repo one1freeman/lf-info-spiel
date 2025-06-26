@@ -7,6 +7,7 @@ import de.gmi.lkinfo.roguelike.model.entities.Projectile;
 import de.gmi.lkinfo.roguelike.util.list.List;
 
 import java.awt.*;
+import java.util.ArrayList;
 
 public class Room {
     private List enemies;
@@ -65,6 +66,9 @@ public class Room {
     }
 
     private void updateProjectiles() {
+        ArrayList<Integer> removables = new ArrayList<Integer>();
+
+        System.out.println(projectiles.getLength());
 
         for (int i = 0; i < projectiles.getLength(); i++) {
             // das aktuelle Projektil updaten
@@ -86,20 +90,32 @@ public class Room {
                 projectile.receiveDamage(1);
                 player.receiveDamage(projectile.getDamage());
             }
-
-            if (!projectile.update(player)) { //entfernt Projektile die getroffen haben
-                projectiles.remove(projectile);
+            
+            if (!projectile.update(player)) { //entfernt Tote enemies
+                removables.add(i);
             }
+        }
+
+        for (int i = 0; i < removables.size(); i++) {
+            int index = removables.get(i);
+            projectiles.remove(index);
         }
     }
 
     private void updateEnemies() {
+        ArrayList<Integer> removables = new ArrayList<Integer>();
+        
         for (int i = 0; i < getEnemyCount(); i++) {
             Enemy enemy = (Enemy)enemies.get(i);
 
-            if (!enemy.update(player)) { //entfernt Tode Gegner
-                enemies.remove(enemy);
+            if (!enemy.update(player)) { //entfernt Tote Gegner
+                removables.add(i);
             }
+        }
+
+        for (int i = 0; i < removables.size(); i++) {
+            int index = removables.get(i);
+            enemies.remove(index);
         }
     }
     

@@ -66,7 +66,7 @@ public class GamePanel extends AbstractPanel {
         this.setFocusable(true);
         this.requestFocusInWindow();
 
-        sound.playMusic(1);      //testweise abspielen einer temporären game Musik
+        // AAAAAAAAAAAAAAAAAAAAAAAH sound.playMusic(1);      //testweise abspielen einer temporären game Musik
         setupKeys();
 
         fps = 0;
