@@ -11,7 +11,7 @@ public class Player extends Character
 
         setSpeed(8);
         setWidth(100);
-        setHealth(3);
+        setHealth(100);
 
         items = new List();
 
