@@ -131,7 +131,6 @@ public class GamePanel extends AbstractPanel {
 
         if (pressedKeys.contains("SPACE")){
             Projectile projectiletmp = player.attack(Mathe.normalize(new int[]{(int)relativeMouseX, (int)relativeMouseY}));
-            room.insertProjectile(projectiletmp);
             if (projectiletmp != null){
                 sound.playSoundEffect(29);
             }
@@ -154,7 +153,11 @@ public class GamePanel extends AbstractPanel {
             healthBar.setImage("Healthbarempty.png");
         }
 
-        healthBar.paint(103,65,g);
+        if(player.getHealth() <= 0){
+            healthBar.setImage("Healthbarempty.png");
+        }
+
+        healthBar.paint(103,50,g);
     }
 
     private void paintFPS(Graphics g)
@@ -164,7 +167,7 @@ public class GamePanel extends AbstractPanel {
         {
             fpsString = "0" + fpsString;
         }
-        g.setFont(new Font(this.getFont().getFamily(), Font.PLAIN, this.getFont().getSize() * 2));
+        g.setFont(new Font(this.getFont().getFamily(), Font.PLAIN, this.getFont().getSize()));
         g.setColor(Color.WHITE);
         
         FontMetrics metrics = g.getFontMetrics();

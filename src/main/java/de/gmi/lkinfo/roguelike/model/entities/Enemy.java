@@ -1,5 +1,7 @@
 package de.gmi.lkinfo.roguelike.model.entities;
 
+import de.gmi.lkinfo.roguelike.util.Mathe;
+
 public class Enemy extends Character
 {
     protected int detectionRadius;
@@ -28,13 +30,13 @@ public class Enemy extends Character
                 //in richtige richtung laufen
                 this.move(direction);
                 //in richtige richtung schießen
-                //this.attack(direction);
+                this.attack(Mathe.normalize(direction));
 
             }
             return true;
         } else {
             return false;
-        }
+    }
 
     }
 }
