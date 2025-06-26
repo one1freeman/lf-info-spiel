@@ -8,6 +8,12 @@ public class Player extends Character
     public Player()
     {
         super();
+
+        setSpeed(8);
+        setWidth(100);
+        setHealth(3);
+        setWeapon(new Weapon(1, 500, 50));
+
         items = new List();
 
         //temporäre Waffe
