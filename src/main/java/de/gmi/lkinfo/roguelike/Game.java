@@ -20,6 +20,7 @@ public class Game implements Runnable
     {
         player = buildStandardPlayer(600, 400);
         room = new Room(player);
+        player.setWeapon(new Weapon(1, 500, 30, room));
         room.insertEnemy(buildEnemy(150, 300));
         room.insertEnemy(buildEnemy(300, 150));
 
@@ -109,7 +110,7 @@ public class Game implements Runnable
         enemy.setHealth(3);
         enemy.setX(x);
         enemy.setY(y);
-        enemy.setWeapon(new Weapon(1, 500, 30));
+        enemy.setWeapon(new Weapon(1, 500, 30, room));
         return enemy;
     }
 }

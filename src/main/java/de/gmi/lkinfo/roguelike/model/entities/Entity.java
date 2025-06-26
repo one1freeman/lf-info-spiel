@@ -69,15 +69,16 @@ public abstract class Entity implements DataElement{
         boolean outOfBounds = x < -100 || x > 5000 || y < -100 || y > 5000;
 
         if(this.health <= 0 || outOfBounds){
-            die();
-            System.out.println("you are dead");
+            die(this);
             return false;
         }
         return true;
     }
 
-    public void die(){
+    public void die(Entity en){
         // aktionen beim tod, z.b. Animation, ...
+        en = null;
+        System.gc();
     }
     
     public int getX() {
