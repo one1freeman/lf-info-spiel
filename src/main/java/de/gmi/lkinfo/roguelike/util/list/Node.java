@@ -12,7 +12,7 @@ class Node extends ListElement {
 
     @Override
     public int getRemainingLength() {
-        return next.getRemainingLength() +1;
+        return next.getRemainingLength() + 1;
     }
 
     @Override
@@ -21,14 +21,11 @@ class Node extends ListElement {
     }
 
     @Override
-    public ListElement remove(DataElement dnew) {
-        if (delement == dnew)
-        {
+    public ListElement remove(int i) {
+        if (i == 0) {
             return next;
-        } else {
-            next = next.remove(dnew);
-            return this;
         }
+        return next.remove(i - 1);
     }
 
     @Override
@@ -70,11 +67,11 @@ class Node extends ListElement {
     }
 
     @Override
-    public DataElement get(int i, int currentI) {
-        if (currentI == i) {
+    public DataElement get(int i) {
+        if (i == 0) {
             return delement;
         }
-        return next.get(i, currentI + 1);
+        return next.get(i - 1);
     }  
 
     @Override

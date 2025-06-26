@@ -2,6 +2,7 @@ package de.gmi.lkinfo.roguelike;
 
 import de.gmi.lkinfo.roguelike.model.entities.Enemy;
 import de.gmi.lkinfo.roguelike.model.entities.Player;
+import de.gmi.lkinfo.roguelike.model.entities.Weapon;
 import de.gmi.lkinfo.roguelike.model.levels.Room;
 import de.gmi.lkinfo.roguelike.util.list.List;
 
@@ -15,14 +16,17 @@ public class Game implements Runnable
     Thread gameThread;
     Player player;
     Room room;
-    Enemy enemy;
     
     private Game()
     {
-        room = new Room();
-        room.insertEnemy(buildStandartEnemy());
         player = buildStandartPlayer();
-        gameWindow = new GameWindow(player, room, enemy);
+        room = new Room(player);
+        Enemy e1 = buildStandartEnemy();
+        Enemy e2 = buildStandartEnemy();
+        e2.setX(100);
+        room.insertEnemy(e1);
+        room.insertEnemy(e2);
+        gameWindow = new GameWindow(player, room);
         lastFrameTime = System.currentTimeMillis();
         startGameThread();
     }
@@ -39,7 +43,6 @@ public class Game implements Runnable
     public void update()
     {
         this.gameWindow.update();
-        room.updateEnemies(player);
         room.updateEntities();
     }
     
@@ -99,14 +102,17 @@ public class Game implements Runnable
         player.setX(800);
         player.setSpeed(8);
         player.setWidth(200);
+        player.setWeapon(new Weapon(1, 500, 50));
         return player;
     }
 
     public Enemy buildStandartEnemy() {
         Enemy enemy = new Enemy();
-        enemy.setX(200);
         enemy.setSpeed(3);
         enemy.setWidth(200);
+        enemy.setX(200);
+        enemy.setY(300);
+        enemy.setHealth(3);
         return enemy;
     }
 }

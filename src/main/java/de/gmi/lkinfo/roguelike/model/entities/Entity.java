@@ -11,6 +11,7 @@ public abstract class Entity implements DataElement{
     protected int health;
     protected int speed;
     protected int width;
+    protected boolean enabled;
 
     protected Hitbox hitbox;
     
@@ -62,24 +63,29 @@ public abstract class Entity implements DataElement{
         this.health -= damage;
     }
 
-    public void update(){
+    public boolean update(Player player){
         if(this.health <= 0){
-            die(this);
+            die();
+            return false;
         }
+        return true;
     }
 
-    public void die(Entity en){
-        en = null;
-        System.gc();
+    public void die(){
+        // aktionen beim tod, z.b. Animation, ...
     }
     
     public int getX() {
         return x;
     }
-
+    
     public int getY() {
         return y;
     }
+
+    public Hitbox getHitbox() {
+        return hitbox;
+    }    
 
     public void setX(int x) {
         this.x = x;
@@ -101,8 +107,13 @@ public abstract class Entity implements DataElement{
 
     public void setWidth(int width) {
         this.width = width;
-        this.hitbox.setRadius(width);
+        this.hitbox.setRadius(width/2);
         this.graphics.setDimensions(width, width);
+    }
+
+    public void enable(boolean enabled) {
+        this.enabled = enabled;
+        graphics.setVisible(enabled);
     }
 
     //folgende Methoden müssen nach gebrauch angepasst werden

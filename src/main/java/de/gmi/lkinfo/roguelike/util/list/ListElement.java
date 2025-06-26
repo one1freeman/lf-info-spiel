@@ -10,7 +10,7 @@ abstract class ListElement {
 
     public abstract DataElement getEnd(DataElement dnew);
 
-    public abstract ListElement remove(DataElement dnew);
+    public abstract ListElement remove(int i);
 
     public abstract ListElement addEnd(DataElement dnew);
 
@@ -20,7 +20,7 @@ abstract class ListElement {
 
     public abstract ListElement addSorted(DataElement dnew);
 
-    public abstract DataElement get(int i, int currentI);
+    public abstract DataElement get(int i);
 
     public abstract void print();
 

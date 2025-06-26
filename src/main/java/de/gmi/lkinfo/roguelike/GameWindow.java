@@ -27,7 +27,7 @@ public class GameWindow extends JFrame
     private Enemy enemy;
 
 
-    public GameWindow(Player player, Room room, Enemy enemy) {
+    public GameWindow(Player player, Room room) {
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setResizable(false);
         this.setTitle("Der zerbrochene Zeigestab");

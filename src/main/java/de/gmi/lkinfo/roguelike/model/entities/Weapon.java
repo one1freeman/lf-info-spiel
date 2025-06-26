@@ -2,11 +2,11 @@ package de.gmi.lkinfo.roguelike.model.entities;
 
 public class Weapon
 {
-    public int damage;
-    public int coolDown;
-    public int speed;
-    public long lastshot = 0;
-    public int projectilewidth;
+    private int damage;
+    private int coolDown;
+    private int speed;
+    private long lastshot = 0;
+    private int projectilewidth;
 
     public Weapon(int damage, int coolDown, int speed){
         this.damage = damage;
@@ -14,11 +14,11 @@ public class Weapon
         this.speed = speed;
     }
 
-    public Entity shoot(int x, int y, int [] direction){
+    public Projectile shoot(int x, int y, int [] direction){
         // Ein Projektil losschießen, wenn der Cooldown seit dem letzten Schuss bereits abgelaufen ist
         if (System.currentTimeMillis() - lastshot > coolDown){
             lastshot = System.currentTimeMillis();
-            return new Projectile(direction, damage);
+            return new Projectile(x, y, direction, damage);
         } else {
             return null;
         }

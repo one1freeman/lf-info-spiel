@@ -25,12 +25,10 @@ public class List
 
     /**
      * Entfernt ein DataElement aus der List
-     * @return das entfernte DataElement
+     * @param Index
      */
-    public DataElement remove (String dnew) {
-        DataElement tmp = start.search(dnew);
-        start = start.remove(tmp);
-        return tmp;
+    public void remove (int i) {
+        start = start.remove(i);
     }
 
     /**
@@ -38,7 +36,7 @@ public class List
      * @param dnew das hinzuzufuegende DataElement
      */
     public void addStart (DataElement dnew){
-        start = new Node(this.start, dnew);
+        if(dnew != null) start = new Node(this.start, dnew);
     }
 
     /**
@@ -47,7 +45,7 @@ public class List
      */
     public void addEnd (DataElement dnew)
     {
-        start = start.addEnd(dnew);
+        if(dnew != null) start = start.addEnd(dnew);
     }
 
     /**
@@ -77,7 +75,7 @@ public class List
     }
 
     public DataElement get(int i) {
-        return start.get(i, 0);
+        return start.get(i);
     }
 
     public void print() {

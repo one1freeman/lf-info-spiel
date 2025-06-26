@@ -13,19 +13,22 @@ public class Enemy extends Character
         graphics.setVisible(true);
     }
 
-    public void update(Player player){
+    @Override
+    public boolean update(Player player){
         //Überprüfe, ob Player nahwww
         int diffx  = player.x - x;
         int diffy = player.y - y;
         double vectorlength = Math.sqrt(diffx * diffx + diffy * diffy);
 
         if(vectorlength < detectionRadius){
-             //Richtung rausbekommen
-             int [] direction = new int[]{diffx, diffy};
-             //in richtige richtung laufen
+            //Richtung rausbekommen
+            int [] direction = new int[]{diffx, diffy};
+            //in richtige richtung laufen
             this.move(direction);
-             //in richtige richtung schießen
-             this.attack(direction);
+            //in richtige richtung schießen
+            //this.attack(direction);
         }
+
+        return super.update(player);
     }
 }

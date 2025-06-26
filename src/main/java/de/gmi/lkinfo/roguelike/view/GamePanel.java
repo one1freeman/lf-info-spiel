@@ -21,6 +21,7 @@ import javax.swing.KeyStroke;
 import de.gmi.lkinfo.roguelike.model.entities.Enemy;
 import de.gmi.lkinfo.roguelike.model.entities.Entity;
 import de.gmi.lkinfo.roguelike.model.entities.Player;
+import de.gmi.lkinfo.roguelike.model.entities.Projectile;
 import de.gmi.lkinfo.roguelike.model.levels.Room;
 
 public class GamePanel extends AbstractPanel {
@@ -32,13 +33,11 @@ public class GamePanel extends AbstractPanel {
     private final int screenWidth;
     private final int screenHeight;
 
-    private SoundManager sound; 
-    private Enemy enemy;
+    private SoundManager sound;
 
     public GamePanel(Player player, Room room) {
         this.player = player;
         this.room = room;
-        this.enemy = enemy;
 
         GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
         GraphicsDevice gd = ge.getDefaultScreenDevice();
@@ -112,23 +111,21 @@ public class GamePanel extends AbstractPanel {
 
         //schießt, wenn Pfeiltaste in entsprechende Richtung gedrückt wird und fügt neues projectile in die Liste ein
         if (pressedKeys.contains("UP")) {
-            Entity projectiletmp = player.shoot(new int[]{0, -1});
-                room.insertEntity(projectiletmp);
+            Projectile projectiletmp = player.attack(new int[]{0, -1});
+                room.insertProjectile(projectiletmp);
         }
         if (pressedKeys.contains("DOWN")) {
-            Entity projectiletmp = player.shoot(new int[]{0, 1});
-            room.insertEntity(projectiletmp);
+            Projectile projectiletmp = player.attack(new int[]{0, 1});
+            room.insertProjectile(projectiletmp);
         }
         if (pressedKeys.contains("LEFT")) {
-            Entity projectiletmp = player.shoot(new int[]{-1, 0});
-            room.insertEntity(projectiletmp);
+            Projectile projectiletmp = player.attack(new int[]{-1, 0});
+            room.insertProjectile(projectiletmp);
         }
         if (pressedKeys.contains("RIGHT")) {
-            Entity projectiletmp = player.shoot(new int[]{1, 0});
-            room.insertEntity(projectiletmp);
+            Projectile projectiletmp = player.attack(new int[]{1, 0});
+            room.insertProjectile(projectiletmp);
         }
-
-        ;
     }
 
     @Override
@@ -142,7 +139,6 @@ public class GamePanel extends AbstractPanel {
         // Graphics2D g2 = (Graphics2D)g;
         // g2.setColor(Color.white);
         // g2.fillRect(player.x, player.y, titleSize, titleSize);
-        player.paint(g);
         room.paintEntities(g);
     }
 
@@ -154,12 +150,6 @@ public class GamePanel extends AbstractPanel {
 
     public void update(){
         updateKeys();
-        /** muss noch auf neue Liste angepasst werden
-         * for (Enemy e : room.getEnemies()) {
-         *  e.update(player);
-         *      detect collision with player here
-         *   }
-         */
         this.repaint();
     }
 

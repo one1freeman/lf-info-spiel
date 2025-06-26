@@ -35,7 +35,8 @@ class ListTerminator extends ListElement {
     }
 
     @Override
-    public ListElement remove(DataElement dnew) {
+    public ListElement remove(int i) {
+        System.err.println("remove: Index out of bounds!");
         return this;
     }
 
@@ -60,8 +61,8 @@ class ListTerminator extends ListElement {
     }
 
     @Override
-    public DataElement get(int i, int currentI) {
-        System.err.println("Index out of bounds!");
+    public DataElement get(int i) {
+        System.err.println("get: Index out of bounds!");
         return null;
     }
 
