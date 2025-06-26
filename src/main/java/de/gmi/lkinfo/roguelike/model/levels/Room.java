@@ -29,23 +29,23 @@ public class Room {
     public void insertEnemy(Enemy enemy) {
         enemies.addEnd(enemy);
     }
-    
+
     public List getProjectiles() {
         return projectiles;
     }
-    
+
     public List getEnemies() {
         return enemies;
     }
-    
+
     public int getEnemyCount() {
         return enemies.getLength();
     }
-    
+
     public int getProjectileCount() {
         return projectiles.getLength();
     }
-    
+
     public void updateEntities() {
         updateProjectiles();
         updateEnemies();
@@ -53,12 +53,12 @@ public class Room {
 
     public void paintEntities(Graphics g) {
         for (int i = 0; i < projectiles.getLength(); i++) {
-            Projectile projectile = (Projectile)projectiles.get(i);
+            Projectile projectile = (Projectile) projectiles.get(i);
             projectile.paint(g);
         }
 
         for (int i = 0; i < enemies.getLength(); i++) {
-            Enemy enemy = (Enemy)enemies.get(i);
+            Enemy enemy = (Enemy) enemies.get(i);
             enemy.paint(g);
         }
 
@@ -68,8 +68,6 @@ public class Room {
     private void updateProjectiles() {
         ArrayList<Integer> removables = new ArrayList<Integer>();
 
-        System.out.println(projectiles.getLength());
-
         for (int i = 0; i < projectiles.getLength(); i++) {
             // das aktuelle Projektil updaten
             Projectile projectile = (Projectile) projectiles.get(i);
@@ -77,10 +75,10 @@ public class Room {
             Hitbox hitbox = projectile.getHitbox();
 
             for (int j = 0; j < enemies.getLength(); j++) { // Kollision mit jedem Gegner überprüfen
-                Enemy enemy = (Enemy)enemies.get(j);
+                Enemy enemy = (Enemy) enemies.get(j);
                 Hitbox curHitbox = enemy.getHitbox();
 
-                if (hitbox.collision(curHitbox)) {          // Bei Kollision: Schaden verteilen an Projektil und Gegner
+                if (hitbox.collision(curHitbox)) { // Bei Kollision: Schaden verteilen an Projektil und Gegner
                     projectile.receiveDamage(1);
                     enemy.receiveDamage(projectile.getDamage());
                 }
@@ -90,8 +88,8 @@ public class Room {
                 projectile.receiveDamage(1);
                 player.receiveDamage(projectile.getDamage());
             }
-            
-            if (!projectile.update(player)) { //entfernt Tote enemies
+
+            if (!projectile.update(player)) { // entfernt Tote enemies
                 removables.add(i);
             }
         }
@@ -104,11 +102,11 @@ public class Room {
 
     private void updateEnemies() {
         ArrayList<Integer> removables = new ArrayList<Integer>();
-        
-        for (int i = 0; i < getEnemyCount(); i++) {
-            Enemy enemy = (Enemy)enemies.get(i);
 
-            if (!enemy.update(player)) { //entfernt Tote Gegner
+        for (int i = 0; i < getEnemyCount(); i++) {
+            Enemy enemy = (Enemy) enemies.get(i);
+
+            if (!enemy.update(player)) { // entfernt Tote Gegner
                 removables.add(i);
             }
         }
@@ -118,5 +116,4 @@ public class Room {
             enemies.remove(index);
         }
     }
-    
 }

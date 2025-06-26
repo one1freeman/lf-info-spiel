@@ -16,7 +16,7 @@ public class Projectile extends Entity {
         this.damage = damage;
 
         //Grafik muss noch eingefügt werden
-        graphics.setImage("icon.png");
+        graphics.setImage("4.png");
         graphics.setVisible(true);
     }
 

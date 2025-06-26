@@ -99,7 +99,7 @@ public class Game implements Runnable
     public Player buildStandartPlayer(int x, int y) {
         Player player = new Player();
         player.setSpeed(8);
-        player.setWidth(200);
+        player.setWidth(100);
         player.setHealth(3);
         player.setWeapon(new Weapon(1, 500, 50));
         player.setX(x);
