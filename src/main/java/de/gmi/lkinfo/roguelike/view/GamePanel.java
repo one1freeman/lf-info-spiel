@@ -1,9 +1,14 @@
 package de.gmi.lkinfo.roguelike.view;
 
+import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.FontMetrics;
 import java.awt.Graphics;
 import java.awt.GraphicsDevice;
 import java.awt.GraphicsEnvironment;
+import java.awt.MouseInfo;
+import java.awt.Point;
 import java.awt.event.ActionEvent;
 import java.awt.image.BufferedImage;
 import java.io.File;
@@ -21,9 +26,7 @@ import javax.swing.KeyStroke;
 import de.gmi.lkinfo.roguelike.model.entities.Player;
 import de.gmi.lkinfo.roguelike.model.entities.Projectile;
 import de.gmi.lkinfo.roguelike.model.levels.Room;
-import java.awt.Color;
-import java.awt.Font;
-import java.awt.FontMetrics;
+import de.gmi.lkinfo.roguelike.util.Mathe;
 
 public class GamePanel extends AbstractPanel {
     private BufferedImage background;
@@ -33,6 +36,7 @@ public class GamePanel extends AbstractPanel {
     private final int titleSize;
     private final int screenWidth;
     private final int screenHeight;
+    
 
     private SoundManager sound;
     
@@ -66,7 +70,7 @@ public class GamePanel extends AbstractPanel {
         this.setFocusable(true);
         this.requestFocusInWindow();
 
-        sound.playMusic(1);      //testweise abspielen einer temporären game Musik
+        // AAAAAAAAAAAAAAAAAAAAAAAH sound.playMusic(1);      //testweise abspielen einer temporären game Musik
         setupKeys();
 
         fps = 0;
@@ -76,7 +80,7 @@ public class GamePanel extends AbstractPanel {
         InputMap im = getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW); // Changed for better focus handling
         ActionMap am = getActionMap();
 
-        String[] keys = {"W", "A", "S", "D", "UP", "DOWN", "LEFT", "RIGHT"};
+        String[] keys = {"W", "A", "S", "D", "UP", "DOWN", "LEFT", "RIGHT", "SPACE"};
         for (String key : keys) {
             im.put(KeyStroke.getKeyStroke("pressed " + key), key + "pressed");
             im.put(KeyStroke.getKeyStroke("released " + key), key + "released");
@@ -96,6 +100,7 @@ public class GamePanel extends AbstractPanel {
 
     public void updateKeys() {
         int dx = 0, dy = 0;
+        int dY = 0, dX = 0;
 
         if (pressedKeys.contains("W")) dy += -1;
         if (pressedKeys.contains("S")) dy +=  1;
@@ -112,25 +117,22 @@ public class GamePanel extends AbstractPanel {
                 player.setY(newY);
             }
         }
+        Point windowLocation = this.getLocationOnScreen();
+        double absoluteMouseX = MouseInfo.getPointerInfo().getLocation().getX();
+        double absoluteMouseY = MouseInfo.getPointerInfo().getLocation().getY();
+    
+        double relativeMouseX = absoluteMouseX - (windowLocation.x + player.getX());
+        double relativeMouseY = absoluteMouseY - (windowLocation.y + player.getY());
+    
 
-        //schießt, wenn Pfeiltaste in entsprechende Richtung gedrückt wird und fügt neues projectile in die Liste ein
-        if (pressedKeys.contains("UP")) {
-            Projectile projectiletmp = player.attack(new int[]{0, -1});
-                room.insertProjectile(projectiletmp);
-        }
-        if (pressedKeys.contains("DOWN")) {
-            Projectile projectiletmp = player.attack(new int[]{0, 1});
+        if (pressedKeys.contains("SPACE")){
+            Projectile projectiletmp = player.attack(Mathe.normalize(new int[]{(int)relativeMouseX, (int)relativeMouseY}));
             room.insertProjectile(projectiletmp);
+            if (projectiletmp != null){
+                sound.playSoundEffect(29);
+            }
         }
-        if (pressedKeys.contains("LEFT")) {
-            Projectile projectiletmp = player.attack(new int[]{-1, 0});
-            room.insertProjectile(projectiletmp);
-        }
-        if (pressedKeys.contains("RIGHT")) {
-            Projectile projectiletmp = player.attack(new int[]{1, 0});
-            room.insertProjectile(projectiletmp);
-        }
-    }
+    }   
     
     public void updateFPS(int fps)
     {
@@ -177,6 +179,7 @@ public class GamePanel extends AbstractPanel {
         updateKeys();
         this.repaint();
     }
+
 
     public int getWidth(){
         return this.screenWidth;

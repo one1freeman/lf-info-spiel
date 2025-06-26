@@ -10,24 +10,19 @@ public class Projectile extends Entity {
         setX(x);
         setY(y);
         setSpeed(25);
-        setWidth(40);
+        setWidth(25);
         setHealth(1);
         this.direction = direction;
         this.damage = damage;
 
-        //Grafik muss noch eingefügt werden
-        graphics.setImage("icon.png");
+        graphics.setImage("4.png");
         graphics.setVisible(true);
     }
 
     @Override
     public boolean update(Player player) {
-        if(super.update(player)) {
-            this.move(direction);
-            return true;
-        } else {
-            return false;
-        }
+        this.move(direction);
+        return super.update(player);
     }
 
     public int getDamage() {

@@ -7,6 +7,7 @@ import de.gmi.lkinfo.roguelike.model.entities.Projectile;
 import de.gmi.lkinfo.roguelike.util.list.List;
 
 import java.awt.*;
+import java.util.ArrayList;
 
 public class Room {
     private List enemies;
@@ -41,6 +42,10 @@ public class Room {
         return enemies.getLength();
     }
 
+    public int getProjectileCount() {
+        return projectiles.getLength();
+    }
+
     public void updateEntities() {
         updateProjectiles();
         updateEnemies();
@@ -48,12 +53,12 @@ public class Room {
 
     public void paintEntities(Graphics g) {
         for (int i = 0; i < projectiles.getLength(); i++) {
-            Projectile projectile = (Projectile)projectiles.get(i);
+            Projectile projectile = (Projectile) projectiles.get(i);
             projectile.paint(g);
         }
 
         for (int i = 0; i < enemies.getLength(); i++) {
-            Enemy enemy = (Enemy)enemies.get(i);
+            Enemy enemy = (Enemy) enemies.get(i);
             enemy.paint(g);
         }
 
@@ -61,6 +66,7 @@ public class Room {
     }
 
     private void updateProjectiles() {
+        ArrayList<Integer> removables = new ArrayList<Integer>();
 
         for (int i = 0; i < projectiles.getLength(); i++) {
             // das aktuelle Projektil updaten
@@ -69,34 +75,45 @@ public class Room {
             Hitbox hitbox = projectile.getHitbox();
 
             for (int j = 0; j < enemies.getLength(); j++) { // Kollision mit jedem Gegner überprüfen
-                Enemy enemy = (Enemy)enemies.get(j);
+                Enemy enemy = (Enemy) enemies.get(j);
                 Hitbox curHitbox = enemy.getHitbox();
 
-                if (hitbox.collision(curHitbox)) {          // Bei Kollision: Schaden verteilen an Projektil und Gegner
+                if (hitbox.collision(curHitbox)) { // Bei Kollision: Schaden verteilen an Projektil und Gegner
                     projectile.receiveDamage(1);
                     enemy.receiveDamage(projectile.getDamage());
                 }
             }
 
             if (hitbox.collision(player.getHitbox())) { // Kollision mit Spieler überprüfen
-                System.out.println("Collision");
                 projectile.receiveDamage(1);
                 player.receiveDamage(projectile.getDamage());
             }
 
-            if (!projectile.update(player)) { //entfernt Projektile die getroffen haben
-                projectiles.remove(projectile);
+            if (!projectile.update(player)) { // entfernt Tote enemies
+                removables.add(i);
             }
+        }
+
+        for (int i = 0; i < removables.size(); i++) {
+            int index = removables.get(i);
+            projectiles.remove(index);
         }
     }
 
     private void updateEnemies() {
-        for (int i = 0; i < getEnemyCount(); i++) {
-            Enemy enemy = (Enemy)enemies.get(i);
+        ArrayList<Integer> removables = new ArrayList<Integer>();
 
-            if (!enemy.update(player)) { //entfernt Tode Gegner
-                enemies.remove(enemy);
+        for (int i = 0; i < getEnemyCount(); i++) {
+            Enemy enemy = (Enemy) enemies.get(i);
+
+            if (!enemy.update(player)) { // entfernt Tote Gegner
+                removables.add(i);
             }
+        }
+
+        for (int i = 0; i < removables.size(); i++) {
+            int index = removables.get(i);
+            enemies.remove(index);
         }
     }
 }

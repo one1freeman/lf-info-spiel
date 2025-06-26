@@ -27,13 +27,13 @@ public class List
      * Entfernt ein DataElement aus der List
      * @param Index
      */
-    public void removeSpot(int i) {
-        start = start.removeSpot(i);
+    public void remove(int i) {
+        start = start.remove(i);
     }
 
 
-    public void remove(DataElement oldelement){
-        start = start.remove(oldelement);
+    public void removeDElement(DataElement oldelement){
+        start = start.removeDElement(oldelement);
     }
 
     /**

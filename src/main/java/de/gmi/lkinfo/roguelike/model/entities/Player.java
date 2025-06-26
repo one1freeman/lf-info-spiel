@@ -8,11 +8,17 @@ public class Player extends Character
     public Player()
     {
         super();
+
+        setSpeed(8);
+        setWidth(100);
+        setHealth(3);
+        setWeapon(new Weapon(1, 500, 30));
+
         items = new List();
 
         //temporäre Waffe
 
-        graphics.setImage("ich.jpg");
+        graphics.setImage("3.png");
 
         graphics.setVisible(true);
     }

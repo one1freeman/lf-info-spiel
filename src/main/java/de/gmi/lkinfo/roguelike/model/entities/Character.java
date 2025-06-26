@@ -13,8 +13,8 @@ public abstract class Character extends Entity // "Figur", aus Konsistenzgründe
     {
         // Falls eine Waffe vorhanden, mit ihr schießen
         if (weapon != null) {
-            int xShot = direction[0]* width * 3/4 + this.x;
-            int yShot = direction[1]* width * 3/4 + this.y;
+            int xShot = direction[0]* width + this.x;
+            int yShot = direction[1]* width + this.y;
 
             return weapon.shoot(xShot, yShot, direction);
         }

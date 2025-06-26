@@ -4,7 +4,6 @@ import de.gmi.lkinfo.roguelike.model.entities.Enemy;
 import de.gmi.lkinfo.roguelike.model.entities.Player;
 import de.gmi.lkinfo.roguelike.model.entities.Weapon;
 import de.gmi.lkinfo.roguelike.model.levels.Room;
-import de.gmi.lkinfo.roguelike.util.list.List;
 
 public class Game implements Runnable
 {
@@ -19,10 +18,11 @@ public class Game implements Runnable
     
     private Game()
     {
-        player = buildStandartPlayer();
+        player = buildStandartPlayer(600, 400);
         room = new Room(player);
-        buildEnemy(300, 300,3, 5);
-        buildEnemy(550, 300, 3 ,3);
+        room.insertEnemy(buildEnemy(150, 300));
+        room.insertEnemy(buildEnemy(300, 150));
+
         gameWindow = new GameWindow(player, room);
         lastFrameTime = System.currentTimeMillis();
         startGameThread();
@@ -87,32 +87,29 @@ public class Game implements Runnable
             }
 
             if(timer >= 1000){
-                //System.out.println("FPS: " + drawCount); // wird nun im GUI gezeigt
                 this.gameWindow.updateFPS(drawCount);
+                System.out.println(drawCount + " - " + room.getEnemyCount() + " - " + room.getProjectileCount());
                 drawCount = 0;
                 timer = 0;
             }
         }
     }
 
-    public Player buildStandartPlayer() {
+    public Player buildStandartPlayer(int x, int y) {
         Player player = new Player();
-        player.setX(800);
-        player.setY(300);
-        player.setSpeed(8);
-        player.setWidth(200);
-        player.setHealth(10);
-        player.setWeapon(new Weapon(1, 500, 50));
+        player.setX(x);
+        player.setY(y);
         return player;
     }
 
-    public void buildEnemy(int x, int y, int speed, int health) {
+    public Enemy buildEnemy(int x, int y) {
         Enemy enemy = new Enemy();
-        enemy.setSpeed(speed);
-        enemy.setWidth(200);
+        enemy.setSpeed(3);
+        enemy.setWidth(150);
+        enemy.setHealth(3);
         enemy.setX(x);
         enemy.setY(y);
-        enemy.setHealth(health);
-        room.insertEnemy(enemy);
+        enemy.setWeapon(new Weapon(1, 500, 30));
+        return enemy;
     }
 }

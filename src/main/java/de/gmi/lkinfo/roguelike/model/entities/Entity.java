@@ -2,6 +2,7 @@ package de.gmi.lkinfo.roguelike.model.entities;
 
 import java.awt.Graphics;
 
+import de.gmi.lkinfo.roguelike.util.Mathe;
 import de.gmi.lkinfo.roguelike.util.list.DataElement;
 import de.gmi.lkinfo.roguelike.view.GraphicsEntity;        
 
@@ -31,7 +32,7 @@ public abstract class Entity implements DataElement{
 
     public void move(int[] direction){
         //mitgegebener vektor auf einheitslänge 1 reduzieren
-        direction = reducevector(direction);
+        direction = Mathe.normalize(direction);
         //entity bewegen
         setX(x + direction[0] * speed);
         setY(y += direction[1] * speed);
@@ -64,7 +65,9 @@ public abstract class Entity implements DataElement{
     }
 
     public boolean update(Player player){
-        if(this.health <= 0){
+        boolean outOfBounds = x < -100 || x > 5000 || y < -100 || y > 5000;
+
+        if(this.health <= 0 || outOfBounds){
             die();
             return false;
         }

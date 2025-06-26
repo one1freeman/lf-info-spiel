@@ -21,20 +21,20 @@ class Node extends ListElement {
     }
 
     @Override
-    public ListElement removeSpot(int i) {
+    public ListElement remove(int i) {
         if (i == 0) {
             return next;
         }
-        next = next.removeSpot(i - 1);
+        next = next.remove(i - 1);
         return this;
     }
 
     @Override
-    public ListElement remove(DataElement oldelement) {
+    public ListElement removeDElement(DataElement oldelement) {
         if (delement.equals(oldelement)) {
             return next;
         }
-        next = next.remove(oldelement);
+        next = next.removeDElement(oldelement);
         return this;
     }
 
