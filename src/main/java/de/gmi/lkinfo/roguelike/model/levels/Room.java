@@ -1,9 +1,6 @@
 package de.gmi.lkinfo.roguelike.model.levels;
 
-import java.util.ArrayList;
-
 import de.gmi.lkinfo.roguelike.model.entities.Enemy;
-import de.gmi.lkinfo.roguelike.model.entities.Entity;
 import de.gmi.lkinfo.roguelike.model.entities.Hitbox;
 import de.gmi.lkinfo.roguelike.model.entities.Player;
 import de.gmi.lkinfo.roguelike.model.entities.Projectile;
@@ -49,8 +46,8 @@ public class Room {
     }
     
     public void updateEntities() {
-        updateEnemies();
         updateProjectiles();
+        updateEnemies();
     }
 
     public void paintEntities(Graphics g) {
@@ -68,7 +65,6 @@ public class Room {
     }
 
     private void updateProjectiles() {
-        ArrayList<Integer> removableEntities = new ArrayList<Integer>();
 
         for (int i = 0; i < projectiles.getLength(); i++) {
             // das aktuelle Projektil updaten
@@ -86,34 +82,24 @@ public class Room {
                 }
             }
 
-            if (!projectile.update(player)) {
-                removableEntities.add(i);
-            }
-
             if (hitbox.collision(player.getHitbox())) { // Kollision mit Spieler überprüfen
                 projectile.receiveDamage(1);
                 player.receiveDamage(projectile.getDamage());
             }
-        }
 
-        for (int i = 0; i < removableEntities.size(); i++) {
-            int index = removableEntities.get(i);
-            projectiles.remove(index);
+            if (!projectile.update(player)) { //entfernt Projektile die getroffen haben
+                projectiles.remove(projectile);
+            }
         }
     }
 
     private void updateEnemies() {
-        ArrayList<Integer> removableEntities = new ArrayList<Integer>();
-
         for (int i = 0; i < getEnemyCount(); i++) {
             Enemy enemy = (Enemy)enemies.get(i);
-            if (!enemy.update(player)) {
-                removableEntities.add(i);
-            }
-        }
 
-        for (int i = 0; i < removableEntities.size(); i++) {
-            enemies.remove(removableEntities.get(i));
+            if (!enemy.update(player)) { //entfernt Tode Gegner
+                enemies.remove(enemy);
+            }
         }
     }
     

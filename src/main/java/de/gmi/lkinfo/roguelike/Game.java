@@ -21,11 +21,8 @@ public class Game implements Runnable
     {
         player = buildStandartPlayer();
         room = new Room(player);
-        Enemy e1 = buildStandartEnemy();
-        Enemy e2 = buildStandartEnemy();
-        e2.setX(100);
-        room.insertEnemy(e1);
-        room.insertEnemy(e2);
+        buildEnemy(300, 300,3, 5);
+        buildEnemy(550, 300, 3 ,3);
         gameWindow = new GameWindow(player, room);
         lastFrameTime = System.currentTimeMillis();
         startGameThread();
@@ -90,7 +87,8 @@ public class Game implements Runnable
             }
 
             if(timer >= 1000){
-                System.out.println("FPS: " + drawCount);
+                //System.out.println("FPS: " + drawCount); // wird nun im GUI gezeigt
+                this.gameWindow.updateFPS(drawCount);
                 drawCount = 0;
                 timer = 0;
             }
@@ -100,19 +98,21 @@ public class Game implements Runnable
     public Player buildStandartPlayer() {
         Player player = new Player();
         player.setX(800);
+        player.setY(300);
         player.setSpeed(8);
         player.setWidth(200);
+        player.setHealth(10);
         player.setWeapon(new Weapon(1, 500, 50));
         return player;
     }
 
-    public Enemy buildStandartEnemy() {
+    public void buildEnemy(int x, int y, int speed, int health) {
         Enemy enemy = new Enemy();
-        enemy.setSpeed(3);
+        enemy.setSpeed(speed);
         enemy.setWidth(200);
-        enemy.setX(200);
-        enemy.setY(300);
-        enemy.setHealth(3);
-        return enemy;
+        enemy.setX(x);
+        enemy.setY(y);
+        enemy.setHealth(health);
+        room.insertEnemy(enemy);
     }
 }
