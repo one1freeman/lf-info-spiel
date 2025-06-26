@@ -70,7 +70,6 @@ public abstract class Entity implements DataElement{
 
         if(this.health <= 0 || outOfBounds){
             die(this);
-            System.out.println("you are dead");
             return false;
         }
         return true;
