@@ -7,6 +7,8 @@ import java.awt.FontMetrics;
 import java.awt.Graphics;
 import java.awt.GraphicsDevice;
 import java.awt.GraphicsEnvironment;
+import java.awt.MouseInfo;
+import java.awt.Point;
 import java.awt.event.ActionEvent;
 import java.awt.image.BufferedImage;
 import java.io.File;
@@ -24,6 +26,7 @@ import javax.swing.KeyStroke;
 import de.gmi.lkinfo.roguelike.model.entities.Player;
 import de.gmi.lkinfo.roguelike.model.entities.Projectile;
 import de.gmi.lkinfo.roguelike.model.levels.Room;
+import de.gmi.lkinfo.roguelike.util.Mathe;
 
 public class GamePanel extends AbstractPanel {
     private BufferedImage background;
@@ -33,6 +36,7 @@ public class GamePanel extends AbstractPanel {
     private final int titleSize;
     private final int screenWidth;
     private final int screenHeight;
+    
 
     private SoundManager sound;
     
@@ -76,7 +80,7 @@ public class GamePanel extends AbstractPanel {
         InputMap im = getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW); // Changed for better focus handling
         ActionMap am = getActionMap();
 
-        String[] keys = {"W", "A", "S", "D", "UP", "DOWN", "LEFT", "RIGHT"};
+        String[] keys = {"W", "A", "S", "D", "UP", "DOWN", "LEFT", "RIGHT", "SPACE"};
         for (String key : keys) {
             im.put(KeyStroke.getKeyStroke("pressed " + key), key + "pressed");
             im.put(KeyStroke.getKeyStroke("released " + key), key + "released");
@@ -113,18 +117,19 @@ public class GamePanel extends AbstractPanel {
                 player.setY(newY);
             }
         }
+        Point windowLocation = this.getLocationOnScreen();
+        double absoluteMouseX = MouseInfo.getPointerInfo().getLocation().getX();
+        double absoluteMouseY = MouseInfo.getPointerInfo().getLocation().getY();
+    
+        double relativeMouseX = absoluteMouseX - (windowLocation.x + player.getX());
+        double relativeMouseY = absoluteMouseY - (windowLocation.y + player.getY());
+    
 
-        //schießt nach pfeiltasten
-        if (pressedKeys.contains("UP"))     dY += -1;
-        if (pressedKeys.contains("DOWN"))   dY +=  1;
-        if (pressedKeys.contains("LEFT"))   dX += -1;
-        if (pressedKeys.contains("RIGHT"))  dX +=  1;
-
-        if (dX != 0 || dY != 0) {
-            Projectile projectiletmp = player.attack(new int[]{dX, dY});
+        if (pressedKeys.contains("SPACE")){
+            Projectile projectiletmp = player.attack(Mathe.normalize(new int[]{(int)relativeMouseX, (int)relativeMouseY}));
             room.insertProjectile(projectiletmp);
             if (projectiletmp != null){
-            sound.playSoundEffect(29);
+                sound.playSoundEffect(29);
             }
         }
     }   
@@ -174,6 +179,7 @@ public class GamePanel extends AbstractPanel {
         updateKeys();
         this.repaint();
     }
+
 
     public int getWidth(){
         return this.screenWidth;

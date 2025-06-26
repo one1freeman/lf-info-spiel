@@ -2,9 +2,7 @@ package de.gmi.lkinfo.roguelike;
 
 import de.gmi.lkinfo.roguelike.model.entities.Enemy;
 import de.gmi.lkinfo.roguelike.model.entities.Player;
-import de.gmi.lkinfo.roguelike.model.entities.Weapon;
 import de.gmi.lkinfo.roguelike.model.levels.Room;
-import de.gmi.lkinfo.roguelike.util.list.List;
 
 public class Game implements Runnable
 {
