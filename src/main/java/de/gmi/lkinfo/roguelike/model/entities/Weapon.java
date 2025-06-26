@@ -1,5 +1,6 @@
 package de.gmi.lkinfo.roguelike.model.entities;
 
+import de.gmi.lkinfo.roguelike.model.levels.Room;
 public class Weapon
 {
     private int damage;
@@ -7,18 +8,23 @@ public class Weapon
     private int speed;
     private long lastshot = 0;
     private int projectilewidth;
+    private Room room;
 
-    public Weapon(int damage, int coolDown, int speed){
+    public Weapon(int damage, int coolDown, int speed, Room room){
         this.damage = damage;
         this.coolDown = coolDown;
         this.speed = speed;
+        this.room = room;
     }
 
     public Projectile shoot(int x, int y, int [] direction){
         // Ein Projektil losschießen, wenn der Cooldown seit dem letzten Schuss bereits abgelaufen ist
         if (System.currentTimeMillis() - lastshot > coolDown){
             lastshot = System.currentTimeMillis();
-            return new Projectile(x, y, direction, damage);
+            Projectile projectiletmp = new Projectile(x, y, direction, damage);
+            room.insertProjectile(projectiletmp);
+            System.out.println("schuss");
+            return projectiletmp;
         } else {
             return null;
         }

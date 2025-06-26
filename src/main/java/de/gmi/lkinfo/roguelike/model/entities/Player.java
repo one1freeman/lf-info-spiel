@@ -12,7 +12,6 @@ public class Player extends Character
         setSpeed(8);
         setWidth(100);
         setHealth(3);
-        setWeapon(new Weapon(1, 500, 30));
 
         items = new List();
 
