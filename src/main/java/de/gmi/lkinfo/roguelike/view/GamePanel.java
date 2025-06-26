@@ -150,6 +150,10 @@ public class GamePanel extends AbstractPanel {
             healthBar.setImage("Healthbar.png");
         }
 
+        if(player.getHealth() <= 0){
+            healthBar.setImage("Healthbarempty.png");
+        }
+
         healthBar.paint(103,65,g);
     }
 
