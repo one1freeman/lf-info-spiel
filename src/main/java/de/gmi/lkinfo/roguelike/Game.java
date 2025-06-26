@@ -40,8 +40,11 @@ public class Game implements Runnable
     
     public void update()
     {
+        
         this.gameWindow.update();
+        if (gameWindow.running){
         room.updateEntities();
+        }
     }
     
     public void checkCollision()

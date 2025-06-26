@@ -25,7 +25,7 @@ public class GameWindow extends JFrame
     private final Player player;
     private Room room;
     private Enemy enemy;
-
+    public boolean running = true;
 
     public GameWindow(Player player, Room room) {
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -74,7 +74,9 @@ public class GameWindow extends JFrame
             public void actionPerformed(ActionEvent e) {
                 if (currentPanel == gamePanel) {
                     showMenuPanel();
+                    running = false;
                 } else {
+                    running = true;
                     showGamePanel();
                 }
             }
