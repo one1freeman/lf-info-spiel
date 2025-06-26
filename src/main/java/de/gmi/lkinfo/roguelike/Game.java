@@ -18,7 +18,7 @@ public class Game implements Runnable
     
     private Game()
     {
-        player = buildStandartPlayer(600, 400);
+        player = buildStandardPlayer(600, 400);
         room = new Room(player);
         room.insertEnemy(buildEnemy(150, 300));
         room.insertEnemy(buildEnemy(300, 150));
@@ -95,7 +95,7 @@ public class Game implements Runnable
         }
     }
 
-    public Player buildStandartPlayer(int x, int y) {
+    public Player buildStandardPlayer(int x, int y) {
         Player player = new Player();
         player.setX(x);
         player.setY(y);

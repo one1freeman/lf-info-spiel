@@ -20,7 +20,7 @@ public class MenuPanel extends AbstractPanel {
         GraphicsDevice gd = ge.getDefaultScreenDevice();
         // screenWidth = gd.getDisplayMode().getWidth();
         // screenHeight = gd.getDisplayMode().getHeight();
-        screenWidth = 1280;     // standartisierte screen größe bis window scaling implementiert
+        screenWidth = 1280;     // standardisierte screen größe bis window scaling implementiert
         screenHeight = 720;
 
         int titleFontSize = Math.round((float)screenHeight / (float)7.2);
