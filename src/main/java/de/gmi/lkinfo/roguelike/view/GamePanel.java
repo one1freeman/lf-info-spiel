@@ -18,11 +18,12 @@ import javax.swing.InputMap;
 import javax.swing.JComponent;
 import javax.swing.KeyStroke;
 
-import de.gmi.lkinfo.roguelike.model.entities.Enemy;
-import de.gmi.lkinfo.roguelike.model.entities.Entity;
 import de.gmi.lkinfo.roguelike.model.entities.Player;
 import de.gmi.lkinfo.roguelike.model.entities.Projectile;
 import de.gmi.lkinfo.roguelike.model.levels.Room;
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.FontMetrics;
 
 public class GamePanel extends AbstractPanel {
     private BufferedImage background;
@@ -34,6 +35,8 @@ public class GamePanel extends AbstractPanel {
     private final int screenHeight;
 
     private SoundManager sound;
+    
+    private int fps;
 
     public GamePanel(Player player, Room room) {
         this.player = player;
@@ -66,6 +69,7 @@ public class GamePanel extends AbstractPanel {
         sound.playMusic(1);      //testweise abspielen einer temporären game Musik
         setupKeys();
 
+        fps = 0;
     }
 
     private void setupKeys() {
@@ -127,7 +131,26 @@ public class GamePanel extends AbstractPanel {
             room.insertProjectile(projectiletmp);
         }
     }
-
+    
+    public void updateFPS(int fps)
+    {
+        this.fps = fps;
+    }
+    
+    private void paintFPS(Graphics g)
+    {
+        String fpsString = Integer.toString(fps);
+        for (int i = fpsString.length(); i < 2; i++)
+        {
+            fpsString = "0" + fpsString;
+        }
+        g.setFont(new Font(this.getFont().getFamily(), Font.PLAIN, this.getFont().getSize() * 2));
+        g.setColor(Color.WHITE);
+        
+        FontMetrics metrics = g.getFontMetrics();
+        g.drawString(fpsString + " FPS", 10, 10 + metrics.getAscent());
+    }
+    
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
@@ -140,6 +163,8 @@ public class GamePanel extends AbstractPanel {
         // g2.setColor(Color.white);
         // g2.fillRect(player.x, player.y, titleSize, titleSize);
         room.paintEntities(g);
+        
+        this.paintFPS(g);
     }
 
     @Override

@@ -116,4 +116,8 @@ public class GameWindow extends JFrame
     public boolean isMenuActive() {
         return currentPanel == menuPanel;
     }
+
+    public void updateFPS(int fps) {
+        this.gamePanel.updateFPS(fps);
+    }
 }

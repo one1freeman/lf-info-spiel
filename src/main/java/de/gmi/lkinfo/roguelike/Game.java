@@ -90,7 +90,8 @@ public class Game implements Runnable
             }
 
             if(timer >= 1000){
-                System.out.println("FPS: " + drawCount);
+                //System.out.println("FPS: " + drawCount); // wird nun im GUI gezeigt
+                this.gameWindow.updateFPS(drawCount);
                 drawCount = 0;
                 timer = 0;
             }
