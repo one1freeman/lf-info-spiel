@@ -10,7 +10,9 @@ abstract class ListElement {
 
     public abstract DataElement getEnd(DataElement dnew);
 
-    public abstract ListElement remove(int i);
+    public abstract ListElement removeSpot(int i);
+
+    public abstract ListElement remove(DataElement oldelement);
 
     public abstract ListElement addEnd(DataElement dnew);
 

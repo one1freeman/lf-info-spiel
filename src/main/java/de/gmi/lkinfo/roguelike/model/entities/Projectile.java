@@ -22,8 +22,12 @@ public class Projectile extends Entity {
 
     @Override
     public boolean update(Player player) {
-        this.move(direction);
-        return super.update(player);
+        if(super.update(player)) {
+            this.move(direction);
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public int getDamage() {
