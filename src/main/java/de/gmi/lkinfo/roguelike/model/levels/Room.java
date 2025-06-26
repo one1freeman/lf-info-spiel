@@ -31,19 +31,23 @@ public class Room {
     public void insertEnemy(Enemy enemy) {
         enemies.addEnd(enemy);
     }
-
+    
     public List getProjectiles() {
         return projectiles;
     }
-
+    
     public List getEnemies() {
         return enemies;
     }
-
+    
     public int getEnemyCount() {
         return enemies.getLength();
     }
-
+    
+    public int getProjectileCount() {
+        return projectiles.getLength();
+    }
+    
     public void updateEntities() {
         updateEnemies();
         updateProjectiles();
@@ -87,7 +91,6 @@ public class Room {
             }
 
             if (hitbox.collision(player.getHitbox())) { // Kollision mit Spieler überprüfen
-                System.out.println("Collision");
                 projectile.receiveDamage(1);
                 player.receiveDamage(projectile.getDamage());
             }
@@ -113,4 +116,5 @@ public class Room {
             enemies.remove(removableEntities.get(i));
         }
     }
+    
 }

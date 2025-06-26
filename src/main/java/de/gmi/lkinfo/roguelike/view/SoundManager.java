@@ -15,6 +15,7 @@ public class SoundManager
     {
         soundURL[0] = getClass().getResource("Sound/Kratzen.wav");     //intitialisieren der einzelnen Sounds
         soundURL[1] = getClass().getResource("Sound/Fluffing-a-Duck(chosic.com).wav");
+        soundURL[29] = getClass().getResource("Sound/plug.wav");
     }
 
     public void playMusic(int i)        //Methode um Musik abzuspielen
@@ -49,7 +50,7 @@ public class SoundManager
             AudioInputStream ais = AudioSystem.getAudioInputStream(soundURL[i]);
             clip = AudioSystem.getClip();
             clip.open(ais);
-            System.out.println("Sound "+ i + " geladen");
+            // System.out.println("Sound "+ i + " geladen");
         } catch(Exception e){
             System.out.println(e);
         }

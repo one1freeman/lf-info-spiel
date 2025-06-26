@@ -112,19 +112,23 @@ public class GamePanel extends AbstractPanel {
         //schießt, wenn Pfeiltaste in entsprechende Richtung gedrückt wird und fügt neues projectile in die Liste ein
         if (pressedKeys.contains("UP")) {
             Projectile projectiletmp = player.attack(new int[]{0, -1});
-                room.insertProjectile(projectiletmp);
+            room.insertProjectile(projectiletmp);
+            sound.playSoundEffect(29);
         }
         if (pressedKeys.contains("DOWN")) {
             Projectile projectiletmp = player.attack(new int[]{0, 1});
             room.insertProjectile(projectiletmp);
+            sound.playSoundEffect(29);
         }
         if (pressedKeys.contains("LEFT")) {
             Projectile projectiletmp = player.attack(new int[]{-1, 0});
             room.insertProjectile(projectiletmp);
+            sound.playSoundEffect(29);
         }
         if (pressedKeys.contains("RIGHT")) {
             Projectile projectiletmp = player.attack(new int[]{1, 0});
             room.insertProjectile(projectiletmp);
+            sound.playSoundEffect(29);
         }
     }
 

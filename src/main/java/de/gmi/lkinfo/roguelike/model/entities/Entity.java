@@ -64,7 +64,9 @@ public abstract class Entity implements DataElement{
     }
 
     public boolean update(Player player){
-        if(this.health <= 0){
+        boolean outOfBounds = x < -100 || x > 5000 || y < -100 || y > 5000;
+
+        if(this.health <= 0 || outOfBounds){
             die();
             return false;
         }
