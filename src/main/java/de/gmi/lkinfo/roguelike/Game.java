@@ -1,6 +1,10 @@
 package de.gmi.lkinfo.roguelike;
 
+import de.gmi.lkinfo.roguelike.model.entities.Enemy;
 import de.gmi.lkinfo.roguelike.model.entities.Player;
+import de.gmi.lkinfo.roguelike.model.entities.Weapon;
+import de.gmi.lkinfo.roguelike.model.levels.Room;
+import de.gmi.lkinfo.roguelike.util.list.List;
 
 public class Game implements Runnable
 {
@@ -11,11 +15,16 @@ public class Game implements Runnable
 
     Thread gameThread;
     Player player;
+    Room room;
     
     private Game()
     {
-        player = new Player(5, 5, 100, 5);
-        gameWindow = new GameWindow(player);
+        player = buildStandartPlayer(600, 400);
+        room = new Room(player);
+        room.insertEnemy(buildEnemy(150, 300));
+        room.insertEnemy(buildEnemy(300, 150));
+
+        gameWindow = new GameWindow(player, room);
         lastFrameTime = System.currentTimeMillis();
         startGameThread();
     }
@@ -32,6 +41,7 @@ public class Game implements Runnable
     public void update()
     {
         this.gameWindow.update();
+        room.updateEntities();
     }
     
     public void checkCollision()
@@ -78,10 +88,28 @@ public class Game implements Runnable
             }
 
             if(timer >= 1000){
-                System.out.println("FPS: " + drawCount);
+                this.gameWindow.updateFPS(drawCount);
+                System.out.println(drawCount + " - " + room.getEnemyCount() + " - " + room.getProjectileCount());
                 drawCount = 0;
                 timer = 0;
             }
         }
+    }
+
+    public Player buildStandartPlayer(int x, int y) {
+        Player player = new Player();
+        player.setX(x);
+        player.setY(y);
+        return player;
+    }
+
+    public Enemy buildEnemy(int x, int y) {
+        Enemy enemy = new Enemy();
+        enemy.setSpeed(3);
+        enemy.setWidth(150);
+        enemy.setHealth(3);
+        enemy.setX(x);
+        enemy.setY(y);
+        return enemy;
     }
 }

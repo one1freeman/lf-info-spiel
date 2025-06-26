@@ -4,15 +4,28 @@ public class Projectile extends Entity {
     private int [] direction; //direction als vector, 1.platz = dx; 2.platz = dy
     private int damage;
     
-    public Projectile(int x, int y, int damage, int health, int[] direction, int speed)
+    public Projectile(int x, int y, int[] direction, int damage)
     {
-        super(x, y, health, speed);
+        super();
+        setX(x);
+        setY(y);
+        setSpeed(25);
+        setWidth(25);
+        setHealth(1);
         this.direction = direction;
         this.damage = damage;
+
+        graphics.setImage("4.png");
+        graphics.setVisible(true);
     }
 
-    public void update() {
+    @Override
+    public boolean update(Player player) {
         this.move(direction);
+        return super.update(player);
     }
 
+    public int getDamage() {
+        return damage;
+    }
 }

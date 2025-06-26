@@ -1,26 +1,44 @@
 package de.gmi.lkinfo.roguelike.model.entities;
 
-public abstract class Entity {
-    public int x;
-    public int y;
-    public int health;
-    public int speed;
-    // insert graphics reference
+import java.awt.Graphics;
 
-    public Entity(int x, int y, int health, int speed)
+import de.gmi.lkinfo.roguelike.util.list.DataElement;
+import de.gmi.lkinfo.roguelike.view.GraphicsEntity;        
+
+public abstract class Entity implements DataElement{
+    protected int x;
+    protected int y;
+    protected int health;
+    protected int speed;
+    protected int width;
+    protected boolean enabled;
+
+    protected Hitbox hitbox;
+    
+    protected GraphicsEntity graphics;
+
+    public Entity()
     {
-        this.x = x;
-        this.y = y;
-        this.health = health;
-        this.speed = speed;
+        this.hitbox = new Hitbox();
+        this.graphics = new GraphicsEntity();
+        
+        this.x = 300;
+        this.y = 300;
+        this.health = 1;
+        this.speed = 1;
+        this.setWidth(201);
     }
 
     public void move(int[] direction){
         //mitgegebener vektor auf einheitslänge 1 reduzieren
         direction = reducevector(direction);
+        //entity bewegen
+        setX(x + direction[0] * speed);
+        setY(y += direction[1] * speed);
+    }
 
-        this.x += direction[0] * speed;
-        this.y += direction[1] * speed;
+    public void paint(Graphics g) {
+        graphics.paint(x, y, g);
     }
 
     private int [] reducevector(int[] direction) {
@@ -37,7 +55,72 @@ public abstract class Entity {
         for (int i = 0; i < 2; i++) {
             normalizedraw[i] = direction[i] / vecval;  // Proper division
         }
-        int[] normalized = new int[]{(int)Math.round(normalizedraw[0]), (int)Math.round(normalizedraw[1])};
-        return normalized;
+        return new int[]{(int)Math.round(normalizedraw[0]), (int)Math.round(normalizedraw[1])};
     }
+
+
+    public void receiveDamage(int damage){
+        this.health -= damage;
+    }
+
+    public boolean update(Player player){
+        boolean outOfBounds = x < -100 || x > 5000 || y < -100 || y > 5000;
+
+        if(this.health <= 0 || outOfBounds){
+            die();
+            return false;
+        }
+        return true;
+    }
+
+    public void die(){
+        // aktionen beim tod, z.b. Animation, ...
+    }
+    
+    public int getX() {
+        return x;
+    }
+    
+    public int getY() {
+        return y;
+    }
+
+    public Hitbox getHitbox() {
+        return hitbox;
+    }    
+
+    public void setX(int x) {
+        this.x = x;
+        this.hitbox.setX(x);
+    }
+
+    public void setY(int y) {
+        this.y = y;
+        this.hitbox.setY(y);
+    }
+
+    public void setHealth(int health) {
+        this.health = health;
+    }
+
+    public void setSpeed(int speed) {
+        this.speed = speed;
+    }
+
+    public void setWidth(int width) {
+        this.width = width;
+        this.hitbox.setRadius(width/2);
+        this.graphics.setDimensions(width, width);
+    }
+
+    public void enable(boolean enabled) {
+        this.enabled = enabled;
+        graphics.setVisible(enabled);
+    }
+
+    //folgende Methoden müssen nach gebrauch angepasst werden
+    public void print(){}
+    public boolean isSmallerThan(DataElement delement) {return true;}
+    public boolean keyEquals(String comparison) {return true;}
+    public String getKey(){return null;}
 }

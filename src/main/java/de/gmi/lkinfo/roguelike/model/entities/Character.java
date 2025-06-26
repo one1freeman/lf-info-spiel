@@ -2,18 +2,26 @@ package de.gmi.lkinfo.roguelike.model.entities;
 
 public abstract class Character extends Entity // "Figur", aus Konsistenzgründen auf Englisch
 {
-    public Weapon weapon;
+    protected Weapon weapon;
     
-    public Character(int x, int y, int health, Weapon weapon, int speed)
+    public Character()
     {
-        super(x, y, health, speed);
-        this.weapon = weapon;
+        super();
     }
     
-    public void attack(int [] direction)
+    public Projectile attack(int [] direction)
     {
         // Falls eine Waffe vorhanden, mit ihr schießen
-        if (weapon != null)
-            weapon.shoot(x, y, direction);
+        if (weapon != null) {
+            int xShot = direction[0]* width + this.x;
+            int yShot = direction[1]* width + this.y;
+
+            return weapon.shoot(xShot, yShot, direction);
+        }
+        return null;
+    }
+
+    public void setWeapon(Weapon weapon) {
+        this.weapon = weapon;
     }
 }

@@ -1,9 +1,7 @@
 package de.gmi.lkinfo.roguelike.view;
 
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics;
-import java.awt.Graphics2D;
 import java.awt.GraphicsDevice;
 import java.awt.GraphicsEnvironment;
 import java.awt.event.ActionEvent;
@@ -21,20 +19,28 @@ import javax.swing.JComponent;
 import javax.swing.KeyStroke;
 
 import de.gmi.lkinfo.roguelike.model.entities.Player;
+import de.gmi.lkinfo.roguelike.model.entities.Projectile;
+import de.gmi.lkinfo.roguelike.model.levels.Room;
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.FontMetrics;
 
 public class GamePanel extends AbstractPanel {
     private BufferedImage background;
     private final Set<String> pressedKeys = new HashSet<>();
     private final Player player;
+    private Room room;
     private final int titleSize;
     private final int screenWidth;
     private final int screenHeight;
 
-    private SoundManager sound; 
+    private SoundManager sound;
+    
+    private int fps;
 
-
-    public GamePanel(Player player) {
+    public GamePanel(Player player, Room room) {
         this.player = player;
+        this.room = room;
 
         GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
         GraphicsDevice gd = ge.getDefaultScreenDevice();
@@ -45,7 +51,7 @@ public class GamePanel extends AbstractPanel {
         sound = new SoundManager();
 
         int originalTitleSize = 16;
-        int scale = 3;
+        int scale = 6;
         titleSize = originalTitleSize * scale;
 
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
@@ -60,16 +66,17 @@ public class GamePanel extends AbstractPanel {
         this.setFocusable(true);
         this.requestFocusInWindow();
 
-        this.playMusic(1);      //testweise abspielen einer temporären game Musik
+        // AAAAAAAAAAAAAAAAAAAAAAAH sound.playMusic(1);      //testweise abspielen einer temporären game Musik
         setupKeys();
 
+        fps = 0;
     }
 
     private void setupKeys() {
         InputMap im = getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW); // Changed for better focus handling
         ActionMap am = getActionMap();
 
-        String[] keys = {"W", "A", "S", "D"};
+        String[] keys = {"W", "A", "S", "D", "UP", "DOWN", "LEFT", "RIGHT"};
         for (String key : keys) {
             im.put(KeyStroke.getKeyStroke("pressed " + key), key + "pressed");
             im.put(KeyStroke.getKeyStroke("released " + key), key + "released");
@@ -97,9 +104,57 @@ public class GamePanel extends AbstractPanel {
 
         if (dx != 0 || dy != 0) {
             player.move(new int[]{dx, dy});
+            //out of bounds überprüfung
+            int newX = Math.max(90, Math.min(screenWidth - titleSize + 10, player.getX()));
+            int newY = Math.max(50, Math.min(screenHeight - titleSize - 60, player.getY()));
+            if (newX != player.getX() || newY != player.getY()){
+                player.setX(newX);
+                player.setY(newY);
+            }
+        }
+
+        //schießt, wenn Pfeiltaste in entsprechende Richtung gedrückt wird und fügt neues projectile in die Liste ein
+        if (pressedKeys.contains("UP")) {
+            Projectile projectiletmp = player.attack(new int[]{0, -1});
+            room.insertProjectile(projectiletmp);
+            sound.playSoundEffect(29);
+        }
+        if (pressedKeys.contains("DOWN")) {
+            Projectile projectiletmp = player.attack(new int[]{0, 1});
+            room.insertProjectile(projectiletmp);
+            sound.playSoundEffect(29);
+        }
+        if (pressedKeys.contains("LEFT")) {
+            Projectile projectiletmp = player.attack(new int[]{-1, 0});
+            room.insertProjectile(projectiletmp);
+            sound.playSoundEffect(29);
+        }
+        if (pressedKeys.contains("RIGHT")) {
+            Projectile projectiletmp = player.attack(new int[]{1, 0});
+            room.insertProjectile(projectiletmp);
+            sound.playSoundEffect(29);
         }
     }
-
+    
+    public void updateFPS(int fps)
+    {
+        this.fps = fps;
+    }
+    
+    private void paintFPS(Graphics g)
+    {
+        String fpsString = Integer.toString(fps);
+        for (int i = fpsString.length(); i < 2; i++)
+        {
+            fpsString = "0" + fpsString;
+        }
+        g.setFont(new Font(this.getFont().getFamily(), Font.PLAIN, this.getFont().getSize() * 2));
+        g.setColor(Color.WHITE);
+        
+        FontMetrics metrics = g.getFontMetrics();
+        g.drawString(fpsString + " FPS", 10, 10 + metrics.getAscent());
+    }
+    
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
@@ -108,9 +163,12 @@ public class GamePanel extends AbstractPanel {
             g.drawImage(background, 0, 0, screenWidth, screenHeight, null);
         }
 
-        Graphics2D g2 = (Graphics2D)g;
-        g2.setColor(Color.white);
-        g2.fillRect(player.x, player.y, titleSize, titleSize);
+        // Graphics2D g2 = (Graphics2D)g;
+        // g2.setColor(Color.white);
+        // g2.fillRect(player.x, player.y, titleSize, titleSize);
+        room.paintEntities(g);
+        
+        this.paintFPS(g);
     }
 
     @Override
@@ -124,29 +182,15 @@ public class GamePanel extends AbstractPanel {
         this.repaint();
     }
 
-    public void playMusic(int i)        //Methode um Musik abzuspielen
-    {
-        try{
-            sound.setFile(i);
-            sound.play();
-            sound.loop();
-        } catch(Exception e){
-            System.out.println(e);
-        }
-
+    public int getWidth(){
+        return this.screenWidth;
     }
-    public void playSoundEffect(int i)      //Methode um einen Soundeffekt abzuspielen
-    {
-        try{
-            sound.setFile(i);
-            sound.play();
-        } catch(Exception e){
-            System.out.println(e);
-        }
 
+    public int getHeight(){
+        return this.screenHeight;
     }
-    public void stopMusic()         // Methode um Musik wieder zu beenden
-    {
-        sound.stop();
+
+    public int getTitleSize(){
+        return this.titleSize;
     }
 }

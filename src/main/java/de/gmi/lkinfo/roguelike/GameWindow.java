@@ -4,12 +4,15 @@ import java.awt.event.ActionEvent;
 
 import javax.swing.AbstractAction;
 import javax.swing.ActionMap;
+import javax.swing.ImageIcon;
 import javax.swing.InputMap;
 import javax.swing.JComponent;
 import javax.swing.JFrame;
 import javax.swing.KeyStroke;
 
+import de.gmi.lkinfo.roguelike.model.entities.Enemy;
 import de.gmi.lkinfo.roguelike.model.entities.Player;
+import de.gmi.lkinfo.roguelike.model.levels.Room;
 import de.gmi.lkinfo.roguelike.view.AbstractPanel;
 import de.gmi.lkinfo.roguelike.view.GamePanel;
 import de.gmi.lkinfo.roguelike.view.MenuPanel;
@@ -20,13 +23,17 @@ public class GameWindow extends JFrame
     private MenuPanel menuPanel;
     private AbstractPanel currentPanel;
     private final Player player;
+    private Room room;
+    private Enemy enemy;
 
-    public GameWindow(Player player) {
+
+    public GameWindow(Player player, Room room) {
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setResizable(false);
         this.setTitle("Der zerbrochene Zeigestab");
 
         this.player = player;
+        this.room = room;
         initializePanels();
         setupKeyBindings();
         showGamePanel();
@@ -35,11 +42,26 @@ public class GameWindow extends JFrame
         this.setLocationRelativeTo(null);
         this.setVisible(true);
         this.setExtendedState(this.getExtendedState()/*|JFrame.MAXIMIZED_BOTH*/);
+
+        ImageIcon img = new ImageIcon("src/main/java/de/gmi/lkinfo/roguelike/graphics/icon.png");
+        setIconImage(img.getImage());
     }
 
     private void initializePanels() {
-        gamePanel = new GamePanel(this.player);
+        gamePanel = new GamePanel(this.player, this.room);
         menuPanel = new MenuPanel();
+    }
+
+    public int getWidth(){
+        return gamePanel.getWidth();
+    }
+
+    public int getHeight(){
+        return gamePanel.getHeight();
+    }
+
+    public int getTitleSize(){
+        return gamePanel.getTitleSize();
     }
 
     private void setupKeyBindings() {
@@ -93,5 +115,9 @@ public class GameWindow extends JFrame
 
     public boolean isMenuActive() {
         return currentPanel == menuPanel;
+    }
+
+    public void updateFPS(int fps) {
+        this.gamePanel.updateFPS(fps);
     }
 }

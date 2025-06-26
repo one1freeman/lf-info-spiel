@@ -10,7 +10,9 @@ abstract class ListElement {
 
     public abstract DataElement getEnd(DataElement dnew);
 
-    public abstract ListElement remove(DataElement dnew);
+    public abstract ListElement remove(int i);
+
+    public abstract ListElement removeDElement(DataElement oldelement);
 
     public abstract ListElement addEnd(DataElement dnew);
 
@@ -19,6 +21,8 @@ abstract class ListElement {
     public abstract ListElement addBefore(DataElement dnew, DataElement comparison);
 
     public abstract ListElement addSorted(DataElement dnew);
+
+    public abstract DataElement get(int i);
 
     public abstract void print();
 

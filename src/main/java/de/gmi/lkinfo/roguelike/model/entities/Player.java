@@ -1,15 +1,25 @@
 package de.gmi.lkinfo.roguelike.model.entities;
-import java.util.ArrayList;
-import java.util.List;
+import de.gmi.lkinfo.roguelike.util.list.List;
 
 public class Player extends Character
 {
-    public List<Item> items;
-    private  Weapon weapon;
+    public List items;
     
-    public Player(int x, int y, int health, int speed)
+    public Player()
     {
-        super(x, y, health, null, speed);
-        items = new ArrayList<>();
+        super();
+
+        setSpeed(8);
+        setWidth(100);
+        setHealth(3);
+        setWeapon(new Weapon(1, 500, 50));
+
+        items = new List();
+
+        //temporäre Waffe
+
+        graphics.setImage("3.png");
+
+        graphics.setVisible(true);
     }
 }

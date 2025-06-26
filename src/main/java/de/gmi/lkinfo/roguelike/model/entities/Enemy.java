@@ -2,27 +2,39 @@ package de.gmi.lkinfo.roguelike.model.entities;
 
 public class Enemy extends Character
 {
-    private int radius;
+    protected int detectionRadius;
 
-    public Enemy(int x, int y, int damage, int health, Weapon weapon, int radius, int speed)
+    public Enemy()
     {
-        super(x, y, health, weapon, speed);
-        this.radius = radius;
+        super();
+        this.detectionRadius = 500;
+
+        graphics.setImage("1.png");
+        graphics.setVisible(true);
     }
 
-    public void update(int Playerx, int Playery){
-        //Überprüfe, ob Player nah
-        int diffx  = Playerx - x;
-        int diffy = Playery - y;
-        double vectorlength = Math.sqrt(diffx * diffx + diffy * diffy);
-        
-        if(vectorlength < radius ){
-            //Richtung rausbekommen
-            int [] direction = new int[]{diffx, diffy};
-            //in richtige richtung laufen
-            this.move(direction);
-            //in richtige richtung schießen
-            this.attack(direction);
+    @Override
+    public boolean update(Player player){
+
+        if(super.update(player)) {
+            //Überprüfe, ob Player nah
+            int diffx = player.x - x;
+            int diffy = player.y - y;
+            double vectorlength = Math.sqrt(diffx * diffx + diffy * diffy);
+
+            if (vectorlength < detectionRadius) {
+                //Richtung rausbekommen
+                int[] direction = new int[]{diffx, diffy};
+                //in richtige richtung laufen
+                this.move(direction);
+                //in richtige richtung schießen
+                //this.attack(direction);
+
+            }
+            return true;
+        } else {
+            return false;
         }
+
     }
 }
