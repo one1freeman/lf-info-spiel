@@ -1,6 +1,9 @@
 package de.gmi.lkinfo.roguelike.view;
 
+import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.FontMetrics;
 import java.awt.Graphics;
 import java.awt.GraphicsDevice;
 import java.awt.GraphicsEnvironment;
@@ -10,6 +13,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.HashSet;
 import java.util.Set;
+import java.*;
 
 import javax.imageio.ImageIO;
 import javax.swing.AbstractAction;
@@ -17,13 +21,11 @@ import javax.swing.ActionMap;
 import javax.swing.InputMap;
 import javax.swing.JComponent;
 import javax.swing.KeyStroke;
+import javax.*;
 
 import de.gmi.lkinfo.roguelike.model.entities.Player;
 import de.gmi.lkinfo.roguelike.model.entities.Projectile;
 import de.gmi.lkinfo.roguelike.model.levels.Room;
-import java.awt.Color;
-import java.awt.Font;
-import java.awt.FontMetrics;
 
 public class GamePanel extends AbstractPanel {
     private BufferedImage background;
@@ -96,6 +98,7 @@ public class GamePanel extends AbstractPanel {
 
     public void updateKeys() {
         int dx = 0, dy = 0;
+        int dY = 0, dX = 0;
 
         if (pressedKeys.contains("W")) dy += -1;
         if (pressedKeys.contains("S")) dy +=  1;
@@ -113,28 +116,20 @@ public class GamePanel extends AbstractPanel {
             }
         }
 
-        //schießt, wenn Pfeiltaste in entsprechende Richtung gedrückt wird und fügt neues projectile in die Liste ein
-        if (pressedKeys.contains("UP")) {
-            Projectile projectiletmp = player.attack(new int[]{0, -1});
+        //schießt nach pfeiltasten
+        if (pressedKeys.contains("UP"))     dY += -1;
+        if (pressedKeys.contains("DOWN"))   dY +=  1;
+        if (pressedKeys.contains("LEFT"))   dX += -1;
+        if (pressedKeys.contains("RIGHT"))  dX +=  1;
+
+        if (dX != 0 || dY != 0) {
+            Projectile projectiletmp = player.attack(new int[]{dX, dY});
             room.insertProjectile(projectiletmp);
+            if (projectiletmp != null){
             sound.playSoundEffect(29);
+            }
         }
-        if (pressedKeys.contains("DOWN")) {
-            Projectile projectiletmp = player.attack(new int[]{0, 1});
-            room.insertProjectile(projectiletmp);
-            sound.playSoundEffect(29);
-        }
-        if (pressedKeys.contains("LEFT")) {
-            Projectile projectiletmp = player.attack(new int[]{-1, 0});
-            room.insertProjectile(projectiletmp);
-            sound.playSoundEffect(29);
-        }
-        if (pressedKeys.contains("RIGHT")) {
-            Projectile projectiletmp = player.attack(new int[]{1, 0});
-            room.insertProjectile(projectiletmp);
-            sound.playSoundEffect(29);
-        }
-    }
+    }   
     
     public void updateFPS(int fps)
     {
