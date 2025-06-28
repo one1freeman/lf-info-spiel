@@ -132,7 +132,7 @@ public class GamePanel extends AbstractPanel {
         if (pressedKeys.contains("SPACE")){
             Projectile projectiletmp = player.attack(Mathe.normalize(new int[]{(int)relativeMouseX, (int)relativeMouseY}));
             if (projectiletmp != null){
-                sound.playSoundEffect(29);
+                sound.playSoundeffect(2);
             }
         }
     }   
