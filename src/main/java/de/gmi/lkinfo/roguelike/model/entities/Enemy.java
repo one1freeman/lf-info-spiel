@@ -9,14 +9,14 @@ public class Enemy extends Character
     public Enemy()
     {
         super();
-        this.detectionRadius = 500;
+        this.detectionRadius = 1000;
 
         graphics.setImage("1.png");
         graphics.setVisible(true);
     }
 
     
-    public boolean update(Player player){
+    public boolean update(Player player,int width, int height, int titlesize){
 
         if(super.update()) {
             //Überprüfe, ob Player nah
@@ -26,17 +26,27 @@ public class Enemy extends Character
 
             if (vectorlength < detectionRadius) {
                 //Richtung rausbekommen
-                int[] direction = new int[]{diffx, diffy};
+                int[] direction = pathfind(diffx, diffy);
                 //in richtige richtung laufen
-                this.move(direction);
+                this.move(direction, width, height, titlesize);
                 //in richtige richtung schießen
                 this.attack(Mathe.normalize(direction));
-
             }
             return true;
         } else {
             return false;
+        }
     }
 
+    public int[] pathfind(int diffx, int diffy) {
+        int[] direction;
+        if(this.weapon==null){
+            //wenn man keine Waffe hat auf den Spieler zurennen
+            direction = new int[]{diffx, diffy};
+            return direction;
+        } else {
+            direction = new int[]{diffx, diffy};
+            return direction;
+        }
     }
 }

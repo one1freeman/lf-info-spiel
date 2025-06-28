@@ -30,12 +30,21 @@ public abstract class Entity implements DataElement{
         this.setWidth(201);
     }
 
-    public void move(int[] direction){
+    //mitgeben der Attribute ist noch ass. weiß nicht wie ichs machen sollte
+    public void move(int[] direction, int width, int height, int titleSize){
+        //mitgeben der Attribute ist noch ass. weiß nicht wie ichs machen sollte
         //mitgegebener vektor auf einheitslänge 1 reduzieren
         direction = Mathe.normalize(direction);
         //entity bewegen
         setX(x + direction[0] * speed);
         setY(y += direction[1] * speed);
+        //out of bounds überprüfung
+        int newX = Math.max(90, Math.min(width - titleSize + 10, this.getX()));
+        int newY = Math.max(50, Math.min(height - titleSize - 60, this.getY()));
+        if (newX != this.getX() || newY != this.getY()){
+            this.setX(newX);
+            this.setY(newY);
+        }
     }
 
     public void paint(Graphics g) {

@@ -1,5 +1,7 @@
 package de.gmi.lkinfo.roguelike.model.entities;
 
+import de.gmi.lkinfo.roguelike.util.Mathe;
+
 public class Projectile extends Entity {
     private int [] direction; //direction als vector, 1.platz = dx; 2.platz = dy
     private int damage;
@@ -23,6 +25,15 @@ public class Projectile extends Entity {
     public boolean update(Player player) {
         this.move(direction);
         return super.update();
+    }
+
+    public void move(int[] direction){
+        //mitgegebener vektor auf einheitslänge 1 reduzieren
+        direction = Mathe.normalize(direction);
+        //entity bewegen
+        setX(x + direction[0] * speed);
+        setY(y += direction[1] * speed);
+
     }
 
     public int getDamage() {

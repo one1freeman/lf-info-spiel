@@ -43,7 +43,7 @@ public class Game implements Runnable
         
         this.gameWindow.update();
         if (gameWindow.running){
-        room.updateEntities();
+        room.updateEntities(gameWindow.getWidth(), gameWindow.getHeight(), gameWindow.getTitleSize());
         }
     }
     

@@ -46,9 +46,9 @@ public class Room {
         return projectiles.getLength();
     }
 
-    public void updateEntities() {
+    public void updateEntities(int width, int height, int titlesize) {
         updateProjectiles();
-        updateEnemies();
+        updateEnemies(width, height, titlesize);
         player.update();
     }
 
@@ -101,13 +101,13 @@ public class Room {
         }
     }
 
-    private void updateEnemies() {
+    private void updateEnemies(int width, int height, int titlesize) {
         ArrayList<Integer> removables = new ArrayList<Integer>();
 
         for (int i = 0; i < getEnemyCount(); i++) {
             Enemy enemy = (Enemy) enemies.get(i);
 
-            if (!enemy.update(player)) { // entfernt Tote Gegner
+            if (!enemy.update(player, width, height, titlesize)) { // entfernt Tote Gegner
                 removables.add(i);
             }
 
