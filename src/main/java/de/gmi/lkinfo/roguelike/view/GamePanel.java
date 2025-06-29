@@ -26,6 +26,7 @@ import javax.swing.KeyStroke;
 import de.gmi.lkinfo.roguelike.model.entities.Player;
 import de.gmi.lkinfo.roguelike.model.entities.Projectile;
 import de.gmi.lkinfo.roguelike.model.levels.Room;
+import de.gmi.lkinfo.roguelike.util.Displayspecs;
 import de.gmi.lkinfo.roguelike.util.Mathe;
 
 public class GamePanel extends AbstractPanel {
@@ -49,8 +50,8 @@ public class GamePanel extends AbstractPanel {
         GraphicsDevice gd = ge.getDefaultScreenDevice();
         // screenWidth = gd.getDisplayMode().getWidth();
         // screenHeight = gd.getDisplayMode().getHeight();
-        screenWidth = 1280;     // standardisierte screen größe bis window scaling implementiert
-        screenHeight = 720;
+        screenWidth = Displayspecs.getWidth();     // standardisierte screen größe bis window scaling implementiert
+        screenHeight = Displayspecs.getHeight();
         healthBar = new GraphicsEntity();
         healthBar.setImage("Healthbar.png");
         healthBar.setDimensions(2);
@@ -58,9 +59,8 @@ public class GamePanel extends AbstractPanel {
         sound = new SoundManager();
 
 
-        int originalTitleSize = 16;
-        int scale = 6;
-        titleSize = originalTitleSize * scale;
+
+        titleSize = Displayspecs.getTitle();
 
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
 
@@ -112,7 +112,7 @@ public class GamePanel extends AbstractPanel {
         if (pressedKeys.contains("D")) dx +=  1;
 
         if (dx != 0 || dy != 0) {
-            player.move(new double[]{dx, dy}, screenWidth,screenHeight,titleSize);
+            player.move(new double[]{dx, dy});
         }
         Point windowLocation = this.getLocationOnScreen();
         double absoluteMouseX = MouseInfo.getPointerInfo().getLocation().getX();
