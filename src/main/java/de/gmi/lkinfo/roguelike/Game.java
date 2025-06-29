@@ -19,17 +19,17 @@ public class Game implements Runnable
 
     private Game()
     {
-        room = new Room();
-        player = room.getPlayer();
-        player.setWeapon(new Weapon(1, 500, 30, room));
-        gameWindow = new GameWindow(player, room);
+        gameWindow = new GameWindow();
+        setGame();
         lastFrameTime = System.currentTimeMillis();
         startGameThread();
     }
 
     public static Game getInstance()
     {
-        game = new Game();
+        if (game == null){
+            game = new Game();
+        }
         return game;
     }
     
@@ -51,9 +51,12 @@ public class Game implements Runnable
         System.out.println("check game over");
     }
     
-    public void gameOver()
+    public void setGame()
     {
-        
+        room = new Room();
+        player = room.getPlayer();
+        player.setWeapon(new Weapon(1, 500, 30, room));
+        gameWindow.setNew(player, room);
     }
 
     public void startGameThread() {

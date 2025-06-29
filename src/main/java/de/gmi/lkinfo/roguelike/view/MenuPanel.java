@@ -86,7 +86,7 @@ public class MenuPanel extends AbstractPanel {
         restartButton.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
-                Game.getInstance();
+                Game.getInstance().setGame();
             }
         });
         this.add(restartButton);

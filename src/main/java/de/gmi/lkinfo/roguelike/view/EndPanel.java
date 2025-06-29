@@ -26,7 +26,7 @@ public class EndPanel extends AbstractPanel {
         screenWidth = Displayspecs.getWidth();     // standardisierte screen größe bis window scaling implementiert
         screenHeight = Displayspecs.getHeight();
 
-        int titleFontSize = Math.round((float)screenHeight / (float)7.2);
+        int titleFontSize = Math.round((float)screenHeight / (float)10);
         int buttonFontSize = Math.round((float)screenHeight / (float)10);
         int buttonBorderTickness = Math.round((float)screenHeight / (float)72);
         Font titleFont = new Font(this.getFont().getName(), Font.PLAIN, titleFontSize);
@@ -49,7 +49,7 @@ public class EndPanel extends AbstractPanel {
         restartButton.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
-                Game.getInstance();
+                Game.getInstance().setGame();
             }
         });
         this.add(restartButton);

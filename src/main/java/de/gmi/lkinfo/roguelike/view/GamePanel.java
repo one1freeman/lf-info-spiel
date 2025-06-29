@@ -32,7 +32,7 @@ import de.gmi.lkinfo.roguelike.util.Mathe;
 public class GamePanel extends AbstractPanel {
     private BufferedImage background;
     private final Set<String> pressedKeys = new HashSet<>();
-    private final Player player;
+    private Player player;
     private Room room;
     private final int titleSize;
     private final int screenWidth;
@@ -177,8 +177,10 @@ public class GamePanel extends AbstractPanel {
         // Graphics2D g2 = (Graphics2D)g;
         // g2.setColor(Color.white);
         // g2.fillRect(player.x, player.y, titleSize, titleSize);
+        if(room != null){
         room.paintEntities(g);
-        
+        }
+
         this.paintFPS(g);
         this.paintHealthBar(g);
     }
@@ -190,8 +192,10 @@ public class GamePanel extends AbstractPanel {
     }
 
     public void update(){
+        if(player != null && room != null){
         updateKeys();
         this.repaint();
+        }
     }
 
 }

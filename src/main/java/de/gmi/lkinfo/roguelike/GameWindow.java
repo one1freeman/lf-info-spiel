@@ -26,23 +26,19 @@ public class GameWindow extends JFrame
     private MenuPanel menuPanel;
     private EndPanel endPanel;
     private AbstractPanel currentPanel;
-    private final Player player;
-    private Room room;
+    private Player player = null;
+    private Room room = null;
     private Enemy enemy;
     private boolean running = true;
     private boolean gameOver = false;
-    private int waves = 0;
+    private int waves = -1;
 
-    public GameWindow(Player player, Room room) {
+    public GameWindow() {
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setResizable(false);
-        this.setTitle("The most epic game of all time, achieved by AI supercharging");
+        this.setTitle("The most epic game of all time implementing next-gen AI supercharging");
 
-        this.player = player;
-        this.room = room;
-        initializePanels();
         setupKeyBindings();
-        showGamePanel();
 
         this.pack();
         this.setLocationRelativeTo(null);
@@ -56,7 +52,7 @@ public class GameWindow extends JFrame
     private void initializePanels() {
         gamePanel = new GamePanel(this.player, this.room);
         menuPanel = new MenuPanel(this);
-        endPanel  = new EndPanel(this);
+        showGamePanel();
     }
 
     private void setupKeyBindings() {
@@ -110,19 +106,22 @@ public class GameWindow extends JFrame
     }
 
     public void update() {
-        if (!gameOver){
-            if (player.getHealth() <= 0){
-                gameOver = true;
-                showEndPanel();
+        if (room != null){
+            if (!gameOver){
+                if (player.getHealth() <= 0){
+                    endPanel  = new EndPanel(this);
+                    gameOver = true;
+                    showEndPanel();
+                }
             }
-        }
-        if (room.getEnemyCount() == 0){
-            for (int i = 0; i <= waves; i++){
-            room.buildEnemy(Mathe.randomThreshold(0, Displayspecs.getWidth()), Mathe.randomThreshold(0, Displayspecs.getHeight()));
+            if (room.getEnemyCount() == 0){
+                waves++;
+                for (int i = 0; i <= waves; i++){
+                room.buildEnemy(Mathe.randomThreshold(0, Displayspecs.getWidth()), Mathe.randomThreshold(0, Displayspecs.getHeight()));
+                }
             }
-            waves++;
+            currentPanel.update();
         }
-        currentPanel.update();
     }
 
     public boolean isGameActive() {
@@ -151,5 +150,13 @@ public class GameWindow extends JFrame
 
     public int getWaves(){
         return waves;
+    }
+
+    public void setNew(Player player, Room room){
+        this.player = player;
+        this.room = room;
+        waves = -1;
+        gameOver = false;
+        initializePanels();
     }
 }
