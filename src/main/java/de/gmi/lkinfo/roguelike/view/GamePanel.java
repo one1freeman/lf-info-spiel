@@ -50,8 +50,8 @@ public class GamePanel extends AbstractPanel {
         GraphicsDevice gd = ge.getDefaultScreenDevice();
         // screenWidth = gd.getDisplayMode().getWidth();
         // screenHeight = gd.getDisplayMode().getHeight();
-        screenWidth = (int)Displayspecs.getWidth();     // standardisierte screen größe bis window scaling implementiert
-        screenHeight = (int)Displayspecs.getHeight();
+        screenWidth = Displayspecs.getWidth();     // standardisierte screen größe bis window scaling implementiert
+        screenHeight = Displayspecs.getHeight();
         healthBar = new GraphicsEntity();
         healthBar.setImage("Healthbar.png");
         healthBar.setDimensions(2);
@@ -60,7 +60,7 @@ public class GamePanel extends AbstractPanel {
 
 
 
-        titleSize = (int)Displayspecs.getTitle();
+        titleSize = Displayspecs.getTitle();
 
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
 

@@ -7,15 +7,15 @@ public class Displayspecs {
     private static int title = 16;
     private static int scale = 6;
 
-    public static double getWidth(){
+    public static int getWidth(){
         return width;
     }
 
-    public static double getHeight(){
+    public static int getHeight(){
         return height;
     }
     
-    public static double getTitle(){
+    public static int getTitle(){
         return title * scale;
     }
 }
