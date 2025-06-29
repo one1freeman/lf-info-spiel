@@ -40,8 +40,8 @@ public abstract class Entity implements DataElement{
         setX(x + direction[0] * speed);
         setY(y += direction[1] * speed);
         //out of bounds überprüfung
-        double newX = Math.max(90, Math.min((double)Displayspecs.getWidth() - (double)Displayspecs.getTitle() + 10, this.getX()));
-        double newY = Math.max(50, Math.min((double)Displayspecs.getHeight() - (double)Displayspecs.getTitle() - 60, this.getY()));
+        double newX = Mathe.inBounds(this.getX(), Displayspecs.getTitle(), Displayspecs.getWidth() - Displayspecs.getTitle());
+        double newY = Mathe.inBounds(this.getY(), Displayspecs.getTitle(), Displayspecs.getHeight() - Displayspecs.getTitle());
         if (newX != this.getX() || newY != this.getY()){
             this.setX(newX);
             this.setY(newY);
@@ -83,7 +83,8 @@ public abstract class Entity implements DataElement{
 
     public Hitbox getHitbox() {
         return hitbox;
-    }    
+    }
+
     public int getHealth() {
         return health;
     }

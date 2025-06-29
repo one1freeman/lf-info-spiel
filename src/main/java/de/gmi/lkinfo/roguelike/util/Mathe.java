@@ -1,7 +1,7 @@
 package de.gmi.lkinfo.roguelike.util;
 import java.lang.Math;
 
-public class Mathe {
+public class Mathe{
     
     public static int [] normalizeint(int[] direction) {
         // vektorlänge
@@ -43,4 +43,12 @@ public class Mathe {
         return min + (int)toadd;
     }
 
+    public static double inBounds(double value, int min, int max){
+        if(value < min){
+            value = min;
+        } else if (value > max){
+            value = max;
+        }
+        return value;
+    }
 }

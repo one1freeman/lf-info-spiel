@@ -148,7 +148,7 @@ public class Room {
         enemy.setHealth(3);
         enemy.setX(x);
         enemy.setY(y);
-        enemy.setWeapon(new Weapon(1, 500, 30, this));
+        enemy.setWeapon(new Weapon(1, 500, 15, this));
         insertEnemy(enemy);
     }
 }

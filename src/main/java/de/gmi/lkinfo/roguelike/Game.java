@@ -55,7 +55,7 @@ public class Game implements Runnable
     {
         room = new Room();
         player = room.getPlayer();
-        player.setWeapon(new Weapon(1, 500, 30, room));
+        player.setWeapon(new Weapon(1, 500, 25, room));
         gameWindow.setNew(player, room);
     }
 

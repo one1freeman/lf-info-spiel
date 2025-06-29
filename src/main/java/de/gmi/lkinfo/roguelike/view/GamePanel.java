@@ -38,7 +38,11 @@ public class GamePanel extends AbstractPanel {
     private final int screenWidth;
     private final int screenHeight;
     private final GraphicsEntity healthBar;
+    private final GraphicsEntity health;
     private SoundManager sound;
+    private int healthbardimension;
+    private int healthbarx;
+    private int healthbary;
     
     private int fps;
 
@@ -52,10 +56,17 @@ public class GamePanel extends AbstractPanel {
         // screenHeight = gd.getDisplayMode().getHeight();
         screenWidth = Displayspecs.getWidth();     // standardisierte screen größe bis window scaling implementiert
         screenHeight = Displayspecs.getHeight();
+        healthbardimension = 2;
+        healthbarx = 100;
+        healthbary = 50;
         healthBar = new GraphicsEntity();
-        healthBar.setImage("Healthbar.png");
-        healthBar.setDimensions(2);
+        healthBar.setImage("Healthbarempty.png");
+        healthBar.setDimensions(healthbardimension);
         healthBar.setVisible(true);
+        health = new GraphicsEntity();
+        health.setImage("Rot.png");
+        health.setDimensions(90*healthbardimension,6*healthbardimension);
+        health.setVisible(true);
         sound = new SoundManager();
 
 
@@ -137,16 +148,9 @@ public class GamePanel extends AbstractPanel {
         
     public void paintHealthBar(Graphics g)
     {
-        
-        if(player.getHealth() >= 3){
-            healthBar.setImage("Healthbar.png");
-        }
-
-        if(player.getHealth() <= 0){
-            healthBar.setImage("Healthbarempty.png");
-        }
-
-        healthBar.paint(103,50,g);
+        health.setWidth((player.getHealth()* 0.9) * healthbardimension);
+        healthBar.paint(healthbarx,healthbary,g);
+        health.paintNotCenteredx(healthbarx * 0.2, healthbary * 0.72, g);
     }
 
     private void paintFPS(Graphics g)
@@ -177,9 +181,9 @@ public class GamePanel extends AbstractPanel {
         // Graphics2D g2 = (Graphics2D)g;
         // g2.setColor(Color.white);
         // g2.fillRect(player.x, player.y, titleSize, titleSize);
-        if(room != null){
+
         room.paintEntities(g);
-        }
+
 
         this.paintFPS(g);
         this.paintHealthBar(g);
@@ -192,10 +196,8 @@ public class GamePanel extends AbstractPanel {
     }
 
     public void update(){
-        if(player != null && room != null){
         updateKeys();
         this.repaint();
-        }
     }
 
 }
