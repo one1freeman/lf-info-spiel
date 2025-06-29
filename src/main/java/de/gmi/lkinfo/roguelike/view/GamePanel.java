@@ -146,10 +146,6 @@ public class GamePanel extends AbstractPanel {
             healthBar.setImage("Healthbarempty.png");
         }
 
-        if(player.getHealth() <= 0){
-            healthBar.setImage("Healthbarempty.png");
-        }
-
         healthBar.paint(103,50,g);
     }
 
@@ -198,16 +194,4 @@ public class GamePanel extends AbstractPanel {
         this.repaint();
     }
 
-
-    public int getWidth(){
-        return this.screenWidth;
-    }
-
-    public int getHeight(){
-        return this.screenHeight;
-    }
-
-    public int getTitleSize(){
-        return this.titleSize;
-    }
 }

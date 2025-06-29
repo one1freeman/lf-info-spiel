@@ -14,6 +14,7 @@ import de.gmi.lkinfo.roguelike.model.entities.Enemy;
 import de.gmi.lkinfo.roguelike.model.entities.Player;
 import de.gmi.lkinfo.roguelike.model.levels.Room;
 import de.gmi.lkinfo.roguelike.view.AbstractPanel;
+import de.gmi.lkinfo.roguelike.view.EndPanel;
 import de.gmi.lkinfo.roguelike.view.GamePanel;
 import de.gmi.lkinfo.roguelike.view.MenuPanel;
 
@@ -21,11 +22,13 @@ public class GameWindow extends JFrame
 {
     private GamePanel gamePanel;
     private MenuPanel menuPanel;
+    private EndPanel endPanel;
     private AbstractPanel currentPanel;
     private final Player player;
     private Room room;
     private Enemy enemy;
     public boolean running = true;
+    public boolean gameOver = false;
 
     public GameWindow(Player player, Room room) {
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -50,18 +53,7 @@ public class GameWindow extends JFrame
     private void initializePanels() {
         gamePanel = new GamePanel(this.player, this.room);
         menuPanel = new MenuPanel();
-    }
-
-    public int getWidth(){
-        return gamePanel.getWidth();
-    }
-
-    public int getHeight(){
-        return gamePanel.getHeight();
-    }
-
-    public int getTitleSize(){
-        return gamePanel.getTitleSize();
+        endPanel  = new EndPanel();
     }
 
     private void setupKeyBindings() {
@@ -70,14 +62,16 @@ public class GameWindow extends JFrame
 
         inputMap.put(KeyStroke.getKeyStroke("ESCAPE"), "toggleMenu");
         actionMap.put("toggleMenu", new AbstractAction() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                if (currentPanel == gamePanel) {
-                    showMenuPanel();
-                    running = false;
-                } else {
-                    running = true;
-                    showGamePanel();
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                if(!gameOver){
+                    if (currentPanel == gamePanel) {
+                        showMenuPanel();
+                        running = false;
+                    } else {
+                        running = true;
+                        showGamePanel();
+                    }
                 }
             }
         });
@@ -89,6 +83,10 @@ public class GameWindow extends JFrame
 
     public void showMenuPanel() {
         switchToPanel(menuPanel);
+    }
+
+    public void showEndPanel(){
+        switchToPanel(endPanel);
     }
 
     private void switchToPanel(AbstractPanel newPanel) {
@@ -108,6 +106,13 @@ public class GameWindow extends JFrame
     }
 
     public void update() {
+        if (player.getHealth() <= 0){
+            if (!gameOver){
+                showEndPanel();
+            }
+            gameOver = true;
+            running = false;
+        }
         currentPanel.update();
     }
 
@@ -117,6 +122,10 @@ public class GameWindow extends JFrame
 
     public boolean isMenuActive() {
         return currentPanel == menuPanel;
+    }
+
+    public boolean isEndActive() {
+        return currentPanel == endPanel;
     }
 
     public void updateFPS(int fps) {

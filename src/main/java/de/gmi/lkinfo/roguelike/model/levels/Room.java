@@ -9,6 +9,8 @@ import de.gmi.lkinfo.roguelike.util.list.List;
 import java.awt.*;
 import java.util.ArrayList;
 
+import de.gmi.lkinfo.roguelike.util.Displayspecs;
+
 public class Room {
     private List enemies;
     private List projectiles;
@@ -46,7 +48,10 @@ public class Room {
         return projectiles.getLength();
     }
 
-    public void updateEntities(int width, int height, int titlesize) {
+    public void updateEntities() {
+        int width = Displayspecs.getWidth();
+        int height = Displayspecs.getHeight();
+        int titlesize = Displayspecs.getTitle();
         updateProjectiles();
         updateEnemies(width, height, titlesize);
         player.update();

@@ -10,6 +10,9 @@ import java.awt.event.MouseEvent;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
 
+import de.gmi.lkinfo.roguelike.Game;
+import de.gmi.lkinfo.roguelike.util.Displayspecs;
+
 public class MenuPanel extends AbstractPanel {
     private final int screenWidth;
     private final int screenHeight;
@@ -20,8 +23,8 @@ public class MenuPanel extends AbstractPanel {
         GraphicsDevice gd = ge.getDefaultScreenDevice();
         // screenWidth = gd.getDisplayMode().getWidth();
         // screenHeight = gd.getDisplayMode().getHeight();
-        screenWidth = 1280;     // standardisierte screen größe bis window scaling implementiert
-        screenHeight = 720;
+        screenWidth = Displayspecs.getWidth();     // standardisierte screen größe bis window scaling implementiert
+        screenHeight = Displayspecs.getHeight();
 
         int titleFontSize = Math.round((float)screenHeight / (float)7.2);
         int buttonFontSize = Math.round((float)screenHeight / (float)10);
@@ -62,7 +65,7 @@ public class MenuPanel extends AbstractPanel {
         restartButton.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
-                
+                Game.getInstance();
             }
         });
         this.add(restartButton);
@@ -81,7 +84,6 @@ public class MenuPanel extends AbstractPanel {
             }
         });
         this.add(exitButton);
-        
         this.setDoubleBuffered(true);
         this.setFocusable(true);
         this.requestFocusInWindow();

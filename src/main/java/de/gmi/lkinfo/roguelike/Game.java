@@ -31,19 +31,15 @@ public class Game implements Runnable
 
     public static Game getInstance()
     {
-        if (game == null)
-        {
-            game = new Game();
-        }
+        game = new Game();
         return game;
     }
     
     public void update()
     {
-        
         this.gameWindow.update();
-        if (gameWindow.running){
-        room.updateEntities(gameWindow.getWidth(), gameWindow.getHeight(), gameWindow.getTitleSize());
+        if (gameWindow.running && !gameWindow.gameOver){
+        room.updateEntities();
         }
     }
     
