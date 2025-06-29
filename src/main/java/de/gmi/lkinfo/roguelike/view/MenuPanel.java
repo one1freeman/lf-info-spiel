@@ -64,7 +64,7 @@ public class MenuPanel extends AbstractPanel {
         backButton.setBorderThickness(buttonBorderTickness);
         backButton.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
-            public void mouseClicked(MouseEvent e) {
+            public void mousePressed(MouseEvent e) {
                 
             }
         });
@@ -82,7 +82,7 @@ public class MenuPanel extends AbstractPanel {
         restartButton.setBorderThickness(buttonBorderTickness);
         restartButton.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
-            public void mouseClicked(MouseEvent e) {
+            public void mousePressed(MouseEvent e) {
                 
             }
         });
