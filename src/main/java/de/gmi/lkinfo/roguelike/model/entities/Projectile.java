@@ -6,18 +6,18 @@ public class Projectile extends Entity {
     private double [] direction; //direction als vector, 1.platz = dx; 2.platz = dy
     private int damage;
     
-    public Projectile(double x, double y, double[] direction, int damage)
+    public Projectile(double x, double y, double[] direction, int damage, int speed)
     {
         super();
         setX(x);
         setY(y);
-        setSpeed(25);
-        setWidth(25);
+        setSpeed(speed);
         setHealth(1);
         this.direction = direction;
         this.damage = damage;
 
-        graphics.setImage("4.png");
+        setWidth(graphics.setImage("4.png"));
+        graphics.setScale(3);
         graphics.setVisible(true);
     }
 

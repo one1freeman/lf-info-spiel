@@ -12,7 +12,7 @@ import javax.swing.BoxLayout;
 
 import de.gmi.lkinfo.roguelike.Game;
 import de.gmi.lkinfo.roguelike.GameWindow;
-import de.gmi.lkinfo.roguelike.util.Displayspecs;
+import de.gmi.lkinfo.roguelike.util.DisplaySpecs;
 public class MenuPanel extends AbstractPanel {
     private final int screenWidth;
     private final int screenHeight;
@@ -23,8 +23,8 @@ public class MenuPanel extends AbstractPanel {
         GraphicsDevice gd = ge.getDefaultScreenDevice();
         // screenWidth = gd.getDisplayMode().getWidth();
         // screenHeight = gd.getDisplayMode().getHeight();
-        screenWidth = Displayspecs.getWidth();     // standardisierte screen größe bis window scaling implementiert
-        screenHeight = Displayspecs.getHeight();
+        screenWidth = DisplaySpecs.getWidth();     // standardisierte screen größe bis window scaling implementiert
+        screenHeight = DisplaySpecs.getHeight();
 
         final Color backgrColor = new Color(0xDED6DE);
         final Color foregrColor = new Color(0x392C31);

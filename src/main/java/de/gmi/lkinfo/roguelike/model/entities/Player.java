@@ -17,11 +17,8 @@ public class Player extends Character
 
         //temporäre Waffe
 
-        graphics.setImage("3.png");
-
+        setWidth(graphics.setImage("3.png"));
+        graphics.setScale(3);
         graphics.setVisible(true);
     }
-
-
-
 }

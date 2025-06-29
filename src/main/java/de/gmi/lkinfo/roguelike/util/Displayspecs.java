@@ -1,21 +1,26 @@
 package de.gmi.lkinfo.roguelike.util;
 
-public class Displayspecs {
+public class DisplaySpecs {
 
-    private static int width = 1280;
-    private static int height = 720;
-    private static int title = 16;
-    private static int scale = 6;
+    private static volatile int height = 1000;
+    private static volatile int width = height*16/9;
+    private static volatile double scale = (double)height/(double)720;
 
-    public static int getWidth(){
+    public static void setResolution(int height) {
+        DisplaySpecs.height = height;
+        DisplaySpecs.width = height*16/9;
+        DisplaySpecs.scale = height/720;
+    }
+
+    public static int getWidth() {
         return width;
     }
 
-    public static int getHeight(){
+    public static int getHeight() {
         return height;
     }
-    
-    public static int getTitle(){
-        return title * scale;
+
+    public static double getScale() {
+        return scale;
     }
 }

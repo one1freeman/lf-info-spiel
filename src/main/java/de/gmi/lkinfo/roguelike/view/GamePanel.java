@@ -26,7 +26,7 @@ import javax.swing.KeyStroke;
 import de.gmi.lkinfo.roguelike.model.entities.Player;
 import de.gmi.lkinfo.roguelike.model.entities.Projectile;
 import de.gmi.lkinfo.roguelike.model.levels.Room;
-import de.gmi.lkinfo.roguelike.util.Displayspecs;
+import de.gmi.lkinfo.roguelike.util.DisplaySpecs;
 import de.gmi.lkinfo.roguelike.util.Mathe;
 
 public class GamePanel extends AbstractPanel {
@@ -34,9 +34,9 @@ public class GamePanel extends AbstractPanel {
     private final Set<String> pressedKeys = new HashSet<>();
     private final Player player;
     private Room room;
-    private final int titleSize;
     private final int screenWidth;
     private final int screenHeight;
+    private final double scale;
     private final GraphicsEntity healthBar;
     private SoundManager sound;
     
@@ -50,17 +50,14 @@ public class GamePanel extends AbstractPanel {
         GraphicsDevice gd = ge.getDefaultScreenDevice();
         // screenWidth = gd.getDisplayMode().getWidth();
         // screenHeight = gd.getDisplayMode().getHeight();
-        screenWidth = Displayspecs.getWidth();     // standardisierte screen größe bis window scaling implementiert
-        screenHeight = Displayspecs.getHeight();
+        screenWidth = DisplaySpecs.getWidth();     // standardisierte screen größe bis window scaling implementiert
+        screenHeight = DisplaySpecs.getHeight();
+        scale = DisplaySpecs.getScale();
         healthBar = new GraphicsEntity();
         healthBar.setImage("Healthbar.png");
-        healthBar.setDimensions(2);
+        healthBar.setScale(2);
         healthBar.setVisible(true);
         sound = new SoundManager();
-
-
-
-        titleSize = Displayspecs.getTitle();
 
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
 
@@ -118,8 +115,8 @@ public class GamePanel extends AbstractPanel {
         double absoluteMouseX = MouseInfo.getPointerInfo().getLocation().getX();
         double absoluteMouseY = MouseInfo.getPointerInfo().getLocation().getY();
     
-        double relativeMouseX = absoluteMouseX - (windowLocation.x + player.getX());
-        double relativeMouseY = absoluteMouseY - (windowLocation.y + player.getY());
+        double relativeMouseX = absoluteMouseX - (windowLocation.x + player.getX()*scale);
+        double relativeMouseY = absoluteMouseY - (windowLocation.y + player.getY()*scale);
     
 
         if (pressedKeys.contains("SPACE")){
@@ -156,11 +153,11 @@ public class GamePanel extends AbstractPanel {
         {
             fpsString = "0" + fpsString;
         }
-        g.setFont(new Font(this.getFont().getFamily(), Font.PLAIN, this.getFont().getSize()));
+        g.setFont(new Font(this.getFont().getFamily(), Font.PLAIN, (int)(this.getFont().getSize()*scale)));
         g.setColor(Color.WHITE);
         
         FontMetrics metrics = g.getFontMetrics();
-        g.drawString(fpsString + " FPS", 10, 10 + metrics.getAscent());
+        g.drawString(fpsString + " FPS", (int)(scale*10), (int)(scale*10) + metrics.getAscent());
     }
     
     @Override
@@ -169,14 +166,8 @@ public class GamePanel extends AbstractPanel {
 
         if (background != null) {
             g.drawImage(background, 0, 0, screenWidth, screenHeight, null);
-
-            
-        
         }
 
-        // Graphics2D g2 = (Graphics2D)g;
-        // g2.setColor(Color.white);
-        // g2.fillRect(player.x, player.y, titleSize, titleSize);
         room.paintEntities(g);
         
         this.paintFPS(g);

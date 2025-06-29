@@ -2,7 +2,9 @@ package de.gmi.lkinfo.roguelike.model.entities;
 
 import java.awt.Graphics;
 
-import de.gmi.lkinfo.roguelike.util.Displayspecs;
+import de.gmi.lkinfo.roguelike.Game;
+import de.gmi.lkinfo.roguelike.util.DisplaySpecs;
+import de.gmi.lkinfo.roguelike.util.GameBoundaries;
 import de.gmi.lkinfo.roguelike.util.Mathe;
 import de.gmi.lkinfo.roguelike.util.list.DataElement;
 import de.gmi.lkinfo.roguelike.view.GraphicsEntity;        
@@ -40,8 +42,8 @@ public abstract class Entity implements DataElement{
         setX(x + direction[0] * speed);
         setY(y += direction[1] * speed);
         //out of bounds überprüfung
-        double newX = Math.max(90, Math.min((double)Displayspecs.getWidth() - (double)Displayspecs.getTitle() + 10, this.getX()));
-        double newY = Math.max(50, Math.min((double)Displayspecs.getHeight() - (double)Displayspecs.getTitle() - 60, this.getY()));
+        double newX = Math.max(GameBoundaries.softXMin, Math.min(GameBoundaries.softXMax, this.getX()));
+        double newY = Math.max(GameBoundaries.softYMin, Math.min(GameBoundaries.softYMax, this.getY()));
         if (newX != this.getX() || newY != this.getY()){
             this.setX(newX);
             this.setY(newY);
@@ -109,7 +111,6 @@ public abstract class Entity implements DataElement{
     public void setWidth(double width) {
         this.width = width;
         this.hitbox.setRadius(width/2);
-        this.graphics.setDimensions(width, width);
     }
 
     public void enable(boolean enabled) {

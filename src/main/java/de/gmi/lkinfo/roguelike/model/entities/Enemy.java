@@ -11,12 +11,13 @@ public class Enemy extends Character
         super();
         this.detectionRadius = 1000;
 
-        graphics.setImage("1.png");
+        setWidth(graphics.setImage("1.png"));
+        graphics.setScale(3);
         graphics.setVisible(true);
     }
 
     
-    public boolean update(Player player,int width, int height, int titlesize){
+    public boolean update(Player player){
 
         if(super.update()) {
             //Überprüfe, ob Player nah
@@ -41,7 +42,7 @@ public class Enemy extends Character
         }
     }
 
-    public double[] pathfind(double diffx, double diffy, double playerx, double playery) {
+    private double[] pathfind(double diffx, double diffy, double playerx, double playery) {
         double[] direction;
         if(this.weapon==null){
             //wenn man keine Waffe hat auf den Spieler zurennen

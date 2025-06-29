@@ -10,7 +10,7 @@ import javax.swing.Box;
 import javax.swing.BoxLayout;
 
 import de.gmi.lkinfo.roguelike.Game;
-import de.gmi.lkinfo.roguelike.util.Displayspecs;
+import de.gmi.lkinfo.roguelike.util.DisplaySpecs;
 
 public class EndPanel extends AbstractPanel {
     private final int screenWidth;
@@ -22,8 +22,8 @@ public class EndPanel extends AbstractPanel {
         GraphicsDevice gd = ge.getDefaultScreenDevice();
         // screenWidth = gd.getDisplayMode().getWidth();
         // screenHeight = gd.getDisplayMode().getHeight();
-        screenWidth = Displayspecs.getWidth();     // standardisierte screen größe bis window scaling implementiert
-        screenHeight = Displayspecs.getHeight();
+        screenWidth = DisplaySpecs.getWidth();     // standardisierte screen größe bis window scaling implementiert
+        screenHeight = DisplaySpecs.getHeight();
 
         int titleFontSize = Math.round((float)screenHeight / (float)7.2);
         int buttonFontSize = Math.round((float)screenHeight / (float)10);

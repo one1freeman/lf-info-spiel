@@ -6,9 +6,12 @@ import java.io.File;
 
 import javax.imageio.ImageIO;
 
+import de.gmi.lkinfo.roguelike.util.DisplaySpecs;
+
 public class GraphicsEntity {
-    private double width;
-    private double height;
+    private int width;
+    private int height;
+    private double scale;
     private boolean visible;
 
     private BufferedImage image;
@@ -16,6 +19,7 @@ public class GraphicsEntity {
     public GraphicsEntity() {
         this.width = 0;
         this.height = 0;
+        this.scale = 1;
         this.visible = false;
     }
 
@@ -24,28 +28,30 @@ public class GraphicsEntity {
     }
 
     public void paint(double x, double y, Graphics g) {
-        int nx = (int)x;
-        int ny = (int)y;
-        int nwidth = (int)width;
-        int nheight = (int)height;
+        int nx = (int)(x * DisplaySpecs.getScale());
+        int ny = (int)(y * DisplaySpecs.getScale());
         if (visible) {
-            g.drawImage(image, nx - nwidth/2, ny - nheight/2, nwidth, nheight, null);
+            g.drawImage(image, nx - width/2, ny - height/2, width, height, null);
         }
     }
-
-    public void setImage(String image) {
+    
+    public int setImage(String fileName) {
         try {
-            this.image = ImageIO.read(new File("src/main/java/de/gmi/lkinfo/roguelike/graphics/"+ image));
+            this.image = ImageIO.read(new File("src/main/java/de/gmi/lkinfo/roguelike/graphics/"+ fileName));
+            setDimensions();
         } catch (Exception e) {
             e.printStackTrace();
         }
+        return width;
     }
-    public void setDimensions(int scale){
-        this.width =  image.getWidth() * scale;
-        this.height = image.getHeight() * scale;
+
+    public void setScale(double scale) {
+        this.scale = scale;
+        setDimensions();
     }
-    public void setDimensions(double width, double height) {
-        this.width = width;
-        this.height = height;
+    
+    private void setDimensions(){
+        this.width =  (int)Math.round(image.getWidth() * DisplaySpecs.getScale() * scale);
+        this.height = (int)Math.round(image.getHeight() * DisplaySpecs.getScale() * scale);
     }
 }

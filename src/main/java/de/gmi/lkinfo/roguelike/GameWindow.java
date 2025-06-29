@@ -10,9 +10,9 @@ import javax.swing.JComponent;
 import javax.swing.JFrame;
 import javax.swing.KeyStroke;
 
-import de.gmi.lkinfo.roguelike.model.entities.Enemy;
 import de.gmi.lkinfo.roguelike.model.entities.Player;
 import de.gmi.lkinfo.roguelike.model.levels.Room;
+import de.gmi.lkinfo.roguelike.util.DisplaySpecs;
 import de.gmi.lkinfo.roguelike.view.AbstractPanel;
 import de.gmi.lkinfo.roguelike.view.EndPanel;
 import de.gmi.lkinfo.roguelike.view.GamePanel;
@@ -26,7 +26,6 @@ public class GameWindow extends JFrame
     private AbstractPanel currentPanel;
     private final Player player;
     private Room room;
-    private Enemy enemy;
     public boolean running = true;
     public boolean gameOver = false;
 
@@ -45,6 +44,8 @@ public class GameWindow extends JFrame
         this.setLocationRelativeTo(null);
         this.setVisible(true);
         this.setExtendedState(this.getExtendedState()/*|JFrame.MAXIMIZED_BOTH*/);
+
+        System.out.println(DisplaySpecs.getScale());
 
         ImageIcon img = new ImageIcon("src/main/java/de/gmi/lkinfo/roguelike/graphics/icon.png");
         setIconImage(img.getImage());

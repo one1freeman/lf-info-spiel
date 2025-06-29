@@ -109,7 +109,7 @@ public class Game implements Runnable
         enemy.setHealth(3);
         enemy.setX(x);
         enemy.setY(y);
-        enemy.setWeapon(new Weapon(1, 500, 30, room));
+        enemy.setWeapon(new Weapon(1, 500, 25, room));
         return enemy;
     }
 }
