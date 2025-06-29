@@ -157,7 +157,7 @@ public class GamePanel extends AbstractPanel {
     {
         health.setWidth(widthParam * ((double)player.getHealth()/(double)player.getmaxHealth()));
         healthBar.paint(healthBarx,healthBary,g);
-        health.paintNotCenteredx(healthBarx * 0.18, healthBary * 0.71, g);
+        health.paintNotCenteredx(healthBarx * 0.18, healthBary * 0.72, g);
     }
 
     /** 
