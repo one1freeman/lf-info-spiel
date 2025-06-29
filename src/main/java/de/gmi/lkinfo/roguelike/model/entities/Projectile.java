@@ -16,7 +16,7 @@ public class Projectile extends Entity {
         this.direction = direction;
         this.damage = damage;
 
-        setWidth(graphics.setImage("4.png"));
+        setWidth(graphics.setImage("projektil_rot.png"));
         graphics.setScale(3);
         graphics.setVisible(true);
     }
