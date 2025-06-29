@@ -14,6 +14,7 @@ import javax.swing.KeyStroke;
 import de.gmi.lkinfo.roguelike.model.entities.Player;
 import de.gmi.lkinfo.roguelike.model.levels.Room;
 import de.gmi.lkinfo.roguelike.util.DisplaySpecs;
+import de.gmi.lkinfo.roguelike.util.GameBoundaries;
 import de.gmi.lkinfo.roguelike.util.Mathematics;
 import de.gmi.lkinfo.roguelike.view.AbstractPanel;
 import de.gmi.lkinfo.roguelike.view.EndPanel;
@@ -140,7 +141,7 @@ public class GameWindow extends JFrame
             if (room.getEnemyCount() == 0){
                 waves++;
                 for (int i = 0; i <= waves; i++){
-                room.buildEnemy(Mathematics.randomThreshold(0, DisplaySpecs.getWidth()), Mathematics.randomThreshold(0, DisplaySpecs.getHeight()));
+                room.buildEnemy(Mathematics.randomThreshold(0, GameBoundaries.softXMax), Mathematics.randomThreshold(0, GameBoundaries.softYMax));
                 }
             }
             currentPanel.update();
