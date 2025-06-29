@@ -10,13 +10,14 @@ import javax.swing.Box;
 import javax.swing.BoxLayout;
 
 import de.gmi.lkinfo.roguelike.Game;
+import de.gmi.lkinfo.roguelike.GameWindow;
 import de.gmi.lkinfo.roguelike.util.Displayspecs;
 
 public class EndPanel extends AbstractPanel {
     private final int screenWidth;
     private final int screenHeight;
 
-    public EndPanel()
+    public EndPanel(GameWindow window)
     {
         GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
         GraphicsDevice gd = ge.getDefaultScreenDevice();
@@ -34,14 +35,14 @@ public class EndPanel extends AbstractPanel {
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
-        MenuLabel title = new MenuLabel(this.getFont(), "Game Over, du Lusche!");
+        MenuLabel title = new MenuLabel(this.getFont(), "Game Over, " + window.getWaves() + " waves survived");
         title.setFont(titleFont);
         title.setMaximumSize(new Dimension(screenWidth, screenHeight / 4));
         this.add(title);
         
         this.add(Box.createRigidArea(new Dimension(0, screenHeight / 16)));
         
-        MenuButton restartButton = new MenuButton(this.getFont(), "Neustart");
+        MenuButton restartButton = new MenuButton(this.getFont(), "Restart");
         restartButton.setFont(buttonFont);
         restartButton.setMaximumSize(new Dimension(screenWidth / 2, screenHeight / 8));
         restartButton.setBorderThickness(buttonBorderTickness);
@@ -55,7 +56,7 @@ public class EndPanel extends AbstractPanel {
         
         this.add(Box.createRigidArea(new Dimension(0, screenHeight / 16)));
         
-        MenuButton exitButton = new MenuButton(this.getFont(), "Beenden");
+        MenuButton exitButton = new MenuButton(this.getFont(), "Quit");
         exitButton.setVisible(true);
         exitButton.setFont(buttonFont);
         exitButton.setMaximumSize(new Dimension(screenWidth / 2, screenHeight / 8));

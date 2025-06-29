@@ -51,13 +51,13 @@ public class MenuPanel extends AbstractPanel {
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
-        MenuLabel title = new MenuLabel(this.getFont(), "Menü");
+        MenuLabel title = new MenuLabel(this.getFont(), "Menu");
         title.setFont(titleFont);
         title.setMaximumSize(new Dimension(screenWidth, screenHeight / 4));
         title.setForeground(this.getForeground());
         this.add(title);
         
-        MenuButton backButton = new MenuButton(this.getFont(), "Zurück");
+        MenuButton backButton = new MenuButton(this.getFont(), "Back to game");
         backButton.setFont(buttonFont);
         backButton.setMaximumSize(new Dimension(screenWidth / 2, screenHeight / 8));
         backButton.setForeground(btnForegrColor);
@@ -75,7 +75,7 @@ public class MenuPanel extends AbstractPanel {
         
         this.add(Box.createRigidArea(new Dimension(0, screenHeight / 16)));
         
-        MenuButton restartButton = new MenuButton(this.getFont(), "Neustart");
+        MenuButton restartButton = new MenuButton(this.getFont(), "Restart");
         restartButton.setFont(buttonFont);
         restartButton.setMaximumSize(new Dimension(screenWidth / 2, screenHeight / 8));
         restartButton.setForeground(btnForegrColor);
@@ -93,7 +93,7 @@ public class MenuPanel extends AbstractPanel {
         
         this.add(Box.createRigidArea(new Dimension(0, screenHeight / 16)));
         
-        MenuButton exitButton = new MenuButton(this.getFont(), "Beenden");
+        MenuButton exitButton = new MenuButton(this.getFont(), "Quit");
         exitButton.setVisible(true);
         exitButton.setFont(buttonFont);
         exitButton.setMaximumSize(new Dimension(screenWidth / 2, screenHeight / 8));

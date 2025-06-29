@@ -4,6 +4,7 @@ import de.gmi.lkinfo.roguelike.model.entities.Enemy;
 import de.gmi.lkinfo.roguelike.model.entities.Hitbox;
 import de.gmi.lkinfo.roguelike.model.entities.Player;
 import de.gmi.lkinfo.roguelike.model.entities.Projectile;
+import de.gmi.lkinfo.roguelike.model.entities.Weapon;
 import de.gmi.lkinfo.roguelike.util.list.List;
 
 import java.awt.*;
@@ -17,11 +18,10 @@ public class Room {
 
     private Player player;
 
-    public Room(Player player) {
+    public Room() {
         enemies = new List();
         projectiles = new List();
-
-        this.player = player;
+        this.player = buildStandardPlayer(600, 400);
     }
 
     public void insertProjectile(Projectile projectile) {
@@ -46,6 +46,10 @@ public class Room {
 
     public int getProjectileCount() {
         return projectiles.getLength();
+    }
+
+    public Player getPlayer(){
+        return player;
     }
 
     public void updateEntities() {
@@ -129,4 +133,22 @@ public class Room {
         }
     }
 
+    public Player buildStandardPlayer(int x, int y) {
+        Player player = new Player();
+        player.setX(x);
+        player.setY(y);
+        return player;
+    }
+
+
+    public void buildEnemy(int x, int y) {
+        Enemy enemy = new Enemy();
+        enemy.setSpeed(3);
+        enemy.setWidth(150);
+        enemy.setHealth(3);
+        enemy.setX(x);
+        enemy.setY(y);
+        enemy.setWeapon(new Weapon(1, 500, 30, this));
+        insertEnemy(enemy);
+    }
 }

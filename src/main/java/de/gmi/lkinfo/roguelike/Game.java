@@ -15,15 +15,13 @@ public class Game implements Runnable
     Thread gameThread;
     Player player;
     Room room;
-    
+    int waves = 0;
+
     private Game()
     {
-        player = buildStandardPlayer(600, 400);
-        room = new Room(player);
+        room = new Room();
+        player = room.getPlayer();
         player.setWeapon(new Weapon(1, 500, 30, room));
-        room.insertEnemy(buildEnemy(150, 300));
-        room.insertEnemy(buildEnemy(300, 150));
-
         gameWindow = new GameWindow(player, room);
         lastFrameTime = System.currentTimeMillis();
         startGameThread();
@@ -38,7 +36,7 @@ public class Game implements Runnable
     public void update()
     {
         this.gameWindow.update();
-        if (gameWindow.running && !gameWindow.gameOver){
+        if (gameWindow.getRunning() && !gameWindow.getGameOver()){
         room.updateEntities();
         }
     }
@@ -93,23 +91,5 @@ public class Game implements Runnable
                 timer = 0;
             }
         }
-    }
-
-    public Player buildStandardPlayer(int x, int y) {
-        Player player = new Player();
-        player.setX(x);
-        player.setY(y);
-        return player;
-    }
-
-    public Enemy buildEnemy(int x, int y) {
-        Enemy enemy = new Enemy();
-        enemy.setSpeed(3);
-        enemy.setWidth(150);
-        enemy.setHealth(3);
-        enemy.setX(x);
-        enemy.setY(y);
-        enemy.setWeapon(new Weapon(1, 500, 30, room));
-        return enemy;
     }
 }

@@ -1,4 +1,5 @@
 package de.gmi.lkinfo.roguelike.util;
+import java.lang.Math;
 
 public class Mathe {
     
@@ -35,4 +36,11 @@ public class Mathe {
         }
         return normalized;
     }
+
+    public static int randomThreshold(int min, int max){
+        int diff = max - min;
+        double toadd = diff * Math.random();
+        return min + (int)toadd;
+    }
+
 }

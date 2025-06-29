@@ -17,6 +17,8 @@ import de.gmi.lkinfo.roguelike.view.AbstractPanel;
 import de.gmi.lkinfo.roguelike.view.EndPanel;
 import de.gmi.lkinfo.roguelike.view.GamePanel;
 import de.gmi.lkinfo.roguelike.view.MenuPanel;
+import de.gmi.lkinfo.roguelike.util.Displayspecs;
+import de.gmi.lkinfo.roguelike.util.Mathe;
 
 public class GameWindow extends JFrame
 {
@@ -27,13 +29,14 @@ public class GameWindow extends JFrame
     private final Player player;
     private Room room;
     private Enemy enemy;
-    public boolean running = true;
-    public boolean gameOver = false;
+    private boolean running = true;
+    private boolean gameOver = false;
+    private int waves = 0;
 
     public GameWindow(Player player, Room room) {
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setResizable(false);
-        this.setTitle("Der zerbrochene Zeigestab");
+        this.setTitle("The most epic game of all time, achieved by AI supercharging");
 
         this.player = player;
         this.room = room;
@@ -53,7 +56,7 @@ public class GameWindow extends JFrame
     private void initializePanels() {
         gamePanel = new GamePanel(this.player, this.room);
         menuPanel = new MenuPanel(this);
-        endPanel  = new EndPanel();
+        endPanel  = new EndPanel(this);
     }
 
     private void setupKeyBindings() {
@@ -113,6 +116,12 @@ public class GameWindow extends JFrame
                 showEndPanel();
             }
         }
+        if (room.getEnemyCount() == 0){
+            for (int i = 0; i <= waves; i++){
+            room.buildEnemy(Mathe.randomThreshold(0, Displayspecs.getWidth()), Mathe.randomThreshold(0, Displayspecs.getHeight()));
+            }
+            waves++;
+        }
         currentPanel.update();
     }
 
@@ -130,5 +139,17 @@ public class GameWindow extends JFrame
 
     public void updateFPS(int fps) {
         this.gamePanel.updateFPS(fps);
+    }
+
+    public boolean getGameOver(){
+        return gameOver;
+    }
+
+    public boolean getRunning(){
+        return running;
+    }
+
+    public int getWaves(){
+        return waves;
     }
 }
