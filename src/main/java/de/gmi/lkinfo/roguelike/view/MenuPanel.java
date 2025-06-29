@@ -26,6 +26,22 @@ public class MenuPanel extends AbstractPanel {
         screenWidth = Displayspecs.getWidth();     // standardisierte screen größe bis window scaling implementiert
         screenHeight = Displayspecs.getHeight();
 
+        final Color backgrColor = new Color(0xDED6DE);
+        final Color foregrColor = new Color(0x392C31);
+        final Color btnNormalColor = new Color(0x697269);
+        final Color btnHoverColor = new Color(0x83918B);
+        final Color btnPressedColor = new Color(0x5A555A);
+        final Color btnForegrColor = new Color(0x392C31);
+        final Color btnExitNormalColor = new Color(0x6C4C44);
+        final Color btnExitHoverColor = new Color(0x806058);
+        final Color btnExitPressedColor = new Color(0x583C48);
+        
+        this.setBackground(backgrColor);
+        this.setForeground(foregrColor);
+        // SCHRIFTART: Für das Screenshot hab ich Perfect DOS VGA 437 Win benutzt
+        // wir müssen halt noch was ordentliches aussuchen und dann auch mit dem Programm mitliefern
+        this.setFont(new Font(this.getFont().getName(), Font.PLAIN, this.getFont().getSize()));
+        
         int titleFontSize = Math.round((float)screenHeight / (float)7.2);
         int buttonFontSize = Math.round((float)screenHeight / (float)10);
         int buttonBorderTickness = Math.round((float)screenHeight / (float)72);
@@ -38,19 +54,20 @@ public class MenuPanel extends AbstractPanel {
         MenuLabel title = new MenuLabel(this.getFont(), "Menü");
         title.setFont(titleFont);
         title.setMaximumSize(new Dimension(screenWidth, screenHeight / 4));
+        title.setForeground(this.getForeground());
         this.add(title);
         
         MenuButton backButton = new MenuButton(this.getFont(), "Zurück");
         backButton.setFont(buttonFont);
         backButton.setMaximumSize(new Dimension(screenWidth / 2, screenHeight / 8));
-        backButton.setBackgroundNormal(Color.ORANGE);
-        backButton.setBackgroundHover(Color.GREEN);
-        backButton.setBackgroundPressed(Color.BLUE);
-        backButton.setForeground(Color.BLACK);
+        backButton.setForeground(btnForegrColor);
+        backButton.setBackgroundNormal(btnNormalColor);
+        backButton.setBackgroundHover(btnHoverColor);
+        backButton.setBackgroundPressed(btnPressedColor);
         backButton.setBorderThickness(buttonBorderTickness);
         backButton.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
-            public void mouseClicked(MouseEvent e) {
+            public void mousePressed(MouseEvent e) {
                 
             }
         });
@@ -61,6 +78,10 @@ public class MenuPanel extends AbstractPanel {
         MenuButton restartButton = new MenuButton(this.getFont(), "Neustart");
         restartButton.setFont(buttonFont);
         restartButton.setMaximumSize(new Dimension(screenWidth / 2, screenHeight / 8));
+        restartButton.setForeground(btnForegrColor);
+        restartButton.setBackgroundNormal(btnNormalColor);
+        restartButton.setBackgroundHover(btnHoverColor);
+        restartButton.setBackgroundPressed(btnPressedColor);
         restartButton.setBorderThickness(buttonBorderTickness);
         restartButton.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
@@ -76,10 +97,14 @@ public class MenuPanel extends AbstractPanel {
         exitButton.setVisible(true);
         exitButton.setFont(buttonFont);
         exitButton.setMaximumSize(new Dimension(screenWidth / 2, screenHeight / 8));
+        exitButton.setForeground(btnForegrColor);
+        exitButton.setBackgroundNormal(btnExitNormalColor);
+        exitButton.setBackgroundHover(btnExitHoverColor);
+        exitButton.setBackgroundPressed(btnExitPressedColor);
         exitButton.setBorderThickness(buttonBorderTickness);
         exitButton.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
-            public void mouseClicked(MouseEvent e) {
+            public void mousePressed(MouseEvent e) {
                 System.exit(0);
             }
         });
