@@ -1,6 +1,7 @@
 package de.gmi.lkinfo.roguelike.model.entities;
 
 import de.gmi.lkinfo.roguelike.model.levels.Room;
+import de.gmi.lkinfo.roguelike.view.SoundManager;
 public class Weapon
 {
     private int damage;
@@ -22,6 +23,7 @@ public class Weapon
             lastshot = System.currentTimeMillis();
             Projectile projectiletmp = new Projectile(x, y, direction, damage, speed);
             room.insertProjectile(projectiletmp);
+            SoundManager.getInstance().playSoundeffect(2);
             //System.out.println("schuss");
             return projectiletmp;
         } else {

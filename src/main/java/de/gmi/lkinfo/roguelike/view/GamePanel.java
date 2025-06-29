@@ -126,13 +126,9 @@ public class GamePanel extends AbstractPanel {
     
         double relativeMouseX = absoluteMouseX - (windowLocation.x + player.getX()*scale);
         double relativeMouseY = absoluteMouseY - (windowLocation.y + player.getY()*scale);
-    
-
+        
         if (pressedKeys.contains("SPACE")){
             Projectile projectiletmp = player.attack(Mathe.normalize(new double[]{relativeMouseX, relativeMouseY}));
-            if (projectiletmp != null){
-                sound.playSoundeffect(2);
-            }
         }
     }   
     

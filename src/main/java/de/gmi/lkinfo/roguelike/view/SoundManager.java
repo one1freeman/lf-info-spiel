@@ -9,6 +9,7 @@ import javax.sound.sampled.Clip;
 
 public class SoundManager
 {
+    private static volatile SoundManager sound = null;
     Clip clip;      //Variable für den jeweiligen Sound
     ArrayList<URL> soundURL = new ArrayList<>();    //Arraylist zum veralten der Sounds
 
@@ -52,6 +53,14 @@ public class SoundManager
     {
         clip.stop();
     }
+
+    public static SoundManager getInstance(){
+        if (sound == null){
+            sound = new SoundManager();
+        }
+        return sound;
+    }
+
 
     private void setFile(int i)      //Sound aus ArrayList laden  
     {
