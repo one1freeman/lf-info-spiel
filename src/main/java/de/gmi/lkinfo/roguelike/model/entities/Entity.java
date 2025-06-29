@@ -42,8 +42,8 @@ public abstract class Entity implements DataElement{
         setX(x + direction[0] * speed);
         setY(y += direction[1] * speed);
         //out of bounds überprüfung
-        double newX = Math.max(GameBoundaries.softXMin, Math.min(GameBoundaries.softXMax, this.getX()));
-        double newY = Math.max(GameBoundaries.softYMin, Math.min(GameBoundaries.softYMax, this.getY()));
+        double newX = Mathe.inBounds(getX(), GameBoundaries.softXMin, GameBoundaries.softXMax);
+        double newY = Mathe.inBounds(getY(), GameBoundaries.softYMin, GameBoundaries.softYMax);
         if (newX != this.getX() || newY != this.getY()){
             this.setX(newX);
             this.setY(newY);
@@ -85,7 +85,8 @@ public abstract class Entity implements DataElement{
 
     public Hitbox getHitbox() {
         return hitbox;
-    }    
+    }
+
     public int getHealth() {
         return health;
     }

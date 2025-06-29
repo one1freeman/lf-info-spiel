@@ -32,13 +32,17 @@ import de.gmi.lkinfo.roguelike.util.Mathe;
 public class GamePanel extends AbstractPanel {
     private BufferedImage background;
     private final Set<String> pressedKeys = new HashSet<>();
-    private final Player player;
+    private Player player;
     private Room room;
     private final int screenWidth;
     private final int screenHeight;
     private final double scale;
     private final GraphicsEntity healthBar;
+    private final GraphicsEntity health;
     private SoundManager sound;
+    private int healthbardimension;
+    private int healthbarx;
+    private int healthbary;
     
     private int fps;
 
@@ -54,9 +58,12 @@ public class GamePanel extends AbstractPanel {
         screenHeight = DisplaySpecs.getHeight();
         scale = DisplaySpecs.getScale();
         healthBar = new GraphicsEntity();
-        healthBar.setImage("Healthbar.png");
-        healthBar.setScale(2);
+        healthBar.setImage("Healthbarempty.png");
         healthBar.setVisible(true);
+        health = new GraphicsEntity();
+        health.setImage("Rot.png");
+        health.setDimensions(90*healthbardimension,6*healthbardimension);
+        health.setVisible(true);
         sound = new SoundManager();
 
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
@@ -134,16 +141,9 @@ public class GamePanel extends AbstractPanel {
         
     public void paintHealthBar(Graphics g)
     {
-        
-        if(player.getHealth() >= 3){
-            healthBar.setImage("Healthbar.png");
-        }
-
-        if(player.getHealth() <= 0){
-            healthBar.setImage("Healthbarempty.png");
-        }
-
-        healthBar.paint(103,50,g);
+        health.setWidth((player.getHealth()* 0.9) * healthbardimension);
+        healthBar.paint(healthbarx,healthbary,g);
+        health.paintNotCenteredx(healthbarx * 0.2, healthbary * 0.72, g);
     }
 
     private void paintFPS(Graphics g)
@@ -169,7 +169,8 @@ public class GamePanel extends AbstractPanel {
         }
 
         room.paintEntities(g);
-        
+
+
         this.paintFPS(g);
         this.paintHealthBar(g);
     }

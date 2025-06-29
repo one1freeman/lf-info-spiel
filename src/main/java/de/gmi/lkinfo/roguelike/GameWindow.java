@@ -17,6 +17,8 @@ import de.gmi.lkinfo.roguelike.view.AbstractPanel;
 import de.gmi.lkinfo.roguelike.view.EndPanel;
 import de.gmi.lkinfo.roguelike.view.GamePanel;
 import de.gmi.lkinfo.roguelike.view.MenuPanel;
+import de.gmi.lkinfo.roguelike.util.Displayspecs;
+import de.gmi.lkinfo.roguelike.util.Mathe;
 
 public class GameWindow extends JFrame
 {
@@ -24,21 +26,19 @@ public class GameWindow extends JFrame
     private MenuPanel menuPanel;
     private EndPanel endPanel;
     private AbstractPanel currentPanel;
-    private final Player player;
-    private Room room;
-    public boolean running = true;
-    public boolean gameOver = false;
+    private Player player = null;
+    private Room room = null;
+    private Enemy enemy;
+    private boolean running = true;
+    private boolean gameOver = false;
+    private int waves = -1;
 
-    public GameWindow(Player player, Room room) {
+    public GameWindow() {
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setResizable(false);
-        this.setTitle("Der zerbrochene Zeigestab");
+        this.setTitle("The most epic game of all time implementing next-gen AI supercharging");
 
-        this.player = player;
-        this.room = room;
-        initializePanels();
         setupKeyBindings();
-        showGamePanel();
 
         this.pack();
         this.setLocationRelativeTo(null);
@@ -54,7 +54,7 @@ public class GameWindow extends JFrame
     private void initializePanels() {
         gamePanel = new GamePanel(this.player, this.room);
         menuPanel = new MenuPanel(this);
-        endPanel  = new EndPanel();
+        showGamePanel();
     }
 
     private void setupKeyBindings() {
@@ -108,13 +108,22 @@ public class GameWindow extends JFrame
     }
 
     public void update() {
-        if (!gameOver){
-            if (player.getHealth() <= 0){
-                gameOver = true;
-                showEndPanel();
+        if (room != null){
+            if (!gameOver){
+                if (player.getHealth() <= 0){
+                    endPanel  = new EndPanel(this);
+                    gameOver = true;
+                    showEndPanel();
+                }
             }
+            if (room.getEnemyCount() == 0){
+                waves++;
+                for (int i = 0; i <= waves; i++){
+                room.buildEnemy(Mathe.randomThreshold(0, Displayspecs.getWidth()), Mathe.randomThreshold(0, Displayspecs.getHeight()));
+                }
+            }
+            currentPanel.update();
         }
-        currentPanel.update();
     }
 
     public boolean isGameActive() {
@@ -131,5 +140,25 @@ public class GameWindow extends JFrame
 
     public void updateFPS(int fps) {
         this.gamePanel.updateFPS(fps);
+    }
+
+    public boolean getGameOver(){
+        return gameOver;
+    }
+
+    public boolean getRunning(){
+        return running;
+    }
+
+    public int getWaves(){
+        return waves;
+    }
+
+    public void setNew(Player player, Room room){
+        this.player = player;
+        this.room = room;
+        waves = -1;
+        gameOver = false;
+        initializePanels();
     }
 }

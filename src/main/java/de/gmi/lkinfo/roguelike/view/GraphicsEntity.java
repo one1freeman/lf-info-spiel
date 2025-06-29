@@ -54,4 +54,18 @@ public class GraphicsEntity {
         this.width =  (int)Math.round(image.getWidth() * DisplaySpecs.getScale() * scale);
         this.height = (int)Math.round(image.getHeight() * DisplaySpecs.getScale() * scale);
     }
+
+    public void setWidth(double width){
+        this.width = width;
+    }
+
+    public void paintNotCenteredx(double x, double y, Graphics g){
+        int nx = (int)x/2;
+        int ny = (int)y;
+        int nwidth = (int)width;
+        int nheight = (int)height;
+        if (visible) {
+            g.drawImage(image, nx, ny - nheight/2, nwidth, nheight, null);
+        }
+    }
 }
