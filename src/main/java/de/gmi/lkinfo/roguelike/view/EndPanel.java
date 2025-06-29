@@ -26,7 +26,7 @@ public class EndPanel extends AbstractPanel {
         screenWidth = DisplaySpecs.getWidth();     // standardisierte screen größe bis window scaling implementiert
         screenHeight = DisplaySpecs.getHeight();
 
-        int titleFontSize = Math.round((float)screenHeight / (float)10);
+        int titleFontSize = Math.round((float)screenHeight / (float)7.2);
         int buttonFontSize = Math.round((float)screenHeight / (float)10);
         int buttonBorderTickness = Math.round((float)screenHeight / (float)72);
         Font titleFont = new Font(this.getFont().getName(), Font.PLAIN, titleFontSize);
@@ -35,10 +35,15 @@ public class EndPanel extends AbstractPanel {
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
-        MenuLabel title = new MenuLabel(this.getFont(), "Game Over, " + window.getWaves() + " waves survived");
+        MenuLabel title = new MenuLabel(this.getFont(), "Game Over, Fettsack");
         title.setFont(titleFont);
         title.setMaximumSize(new Dimension(screenWidth, screenHeight / 4));
         this.add(title);
+
+        MenuLabel waves = new MenuLabel(this.getFont(), "You survived " + window.getWaves() + " waves");
+        waves.setFont(buttonFont);
+        waves.setMaximumSize(new Dimension(screenWidth, screenHeight / 4));
+        this.add(waves);
         
         this.add(Box.createRigidArea(new Dimension(0, screenHeight / 16)));
         
