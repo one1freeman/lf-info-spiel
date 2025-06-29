@@ -11,13 +11,13 @@ import javax.swing.Box;
 import javax.swing.BoxLayout;
 
 import de.gmi.lkinfo.roguelike.Game;
+import de.gmi.lkinfo.roguelike.GameWindow;
 import de.gmi.lkinfo.roguelike.util.Displayspecs;
-
 public class MenuPanel extends AbstractPanel {
     private final int screenWidth;
     private final int screenHeight;
 
-    public MenuPanel()
+    public MenuPanel(GameWindow window)
     {
         GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
         GraphicsDevice gd = ge.getDefaultScreenDevice();
@@ -68,7 +68,7 @@ public class MenuPanel extends AbstractPanel {
         backButton.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
             public void mousePressed(MouseEvent e) {
-                
+                window.showGamePanel();
             }
         });
         this.add(backButton);

@@ -52,7 +52,7 @@ public class GameWindow extends JFrame
 
     private void initializePanels() {
         gamePanel = new GamePanel(this.player, this.room);
-        menuPanel = new MenuPanel();
+        menuPanel = new MenuPanel(this);
         endPanel  = new EndPanel();
     }
 
@@ -67,9 +67,7 @@ public class GameWindow extends JFrame
                 if(!gameOver){
                     if (currentPanel == gamePanel) {
                         showMenuPanel();
-                        running = false;
                     } else {
-                        running = true;
                         showGamePanel();
                     }
                 }
@@ -78,14 +76,17 @@ public class GameWindow extends JFrame
     }
 
     public void showGamePanel() {
+        running = true;
         switchToPanel(gamePanel);
     }
 
     public void showMenuPanel() {
         switchToPanel(menuPanel);
+        running = false;
     }
 
     public void showEndPanel(){
+        running = false;
         switchToPanel(endPanel);
     }
 
@@ -106,12 +107,11 @@ public class GameWindow extends JFrame
     }
 
     public void update() {
-        if (player.getHealth() <= 0){
-            if (!gameOver){
+        if (!gameOver){
+            if (player.getHealth() <= 0){
+                gameOver = true;
                 showEndPanel();
             }
-            gameOver = true;
-            running = false;
         }
         currentPanel.update();
     }
