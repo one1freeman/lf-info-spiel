@@ -40,10 +40,10 @@ public class GamePanel extends AbstractPanel {
     private final GraphicsEntity healthBar;
     private final GraphicsEntity health;
     private SoundManager sound;
-    private int healthbardimension;
-    private int healthbarx;
-    private int healthbary;
-    
+    private int healthBarx = 100;
+    private int healthBary = 50;
+    private int healthBarScale = 2;
+
     private int fps;
 
     public GamePanel(Player player, Room room) {
@@ -60,9 +60,12 @@ public class GamePanel extends AbstractPanel {
         healthBar = new GraphicsEntity();
         healthBar.setImage("Healthbarempty.png");
         healthBar.setVisible(true);
+        healthBar.setScale(healthBarScale);
         health = new GraphicsEntity();
         health.setImage("Rot.png");
         health.setVisible(true);
+        health.setScale(healthBarScale);
+        health.setHeight(6);
         sound = new SoundManager();
 
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
@@ -140,9 +143,9 @@ public class GamePanel extends AbstractPanel {
         
     public void paintHealthBar(Graphics g)
     {
-        health.setWidth((player.getHealth()* 0.9) * healthbardimension);
-        healthBar.paint(healthbarx,healthbary,g);
-        health.paintNotCenteredx(healthbarx * 0.2, healthbary * 0.72, g);
+        health.setWidth(player.getHealth() * 0.9075);
+        healthBar.paint(healthBarx,healthBary,g);
+        health.paintNotCenteredx(healthBarx * 0.18, healthBary * 0.71, g);
     }
 
     private void paintFPS(Graphics g)

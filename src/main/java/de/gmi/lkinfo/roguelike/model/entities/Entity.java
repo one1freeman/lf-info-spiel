@@ -2,8 +2,6 @@ package de.gmi.lkinfo.roguelike.model.entities;
 
 import java.awt.Graphics;
 
-import de.gmi.lkinfo.roguelike.Game;
-import de.gmi.lkinfo.roguelike.util.DisplaySpecs;
 import de.gmi.lkinfo.roguelike.util.GameBoundaries;
 import de.gmi.lkinfo.roguelike.util.Mathe;
 import de.gmi.lkinfo.roguelike.util.list.DataElement;

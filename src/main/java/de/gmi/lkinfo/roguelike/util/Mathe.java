@@ -1,5 +1,4 @@
 package de.gmi.lkinfo.roguelike.util;
-import java.lang.Math;
 
 public class Mathe{
     

@@ -50,18 +50,25 @@ public class GraphicsEntity {
         setDimensions();
     }
     
+    public double getScale(){
+        return scale;
+    }
+
     private void setDimensions(){
-        this.width =  (int)Math.round(image.getWidth() * DisplaySpecs.getScale() * scale);
+        this.width  = (int)Math.round(image.getWidth()  * DisplaySpecs.getScale() * scale);
         this.height = (int)Math.round(image.getHeight() * DisplaySpecs.getScale() * scale);
     }
 
-    public void setWidth(double width){
-        this.width = (int)Math.round(width);
+    public void setWidth(double nwidth){
+        this.width = (int)Math.round(nwidth  * DisplaySpecs.getScale() * scale);
     }
 
+    public void setHeight(double nheight){
+        this.height = (int)Math.round(nheight * DisplaySpecs.getScale() * scale);
+    }
     public void paintNotCenteredx(double x, double y, Graphics g){
-        int nx = (int)x/2;
-        int ny = (int)y;
+        int nx = (int)(x/2 * DisplaySpecs.getScale());
+        int ny = (int)(y   * DisplaySpecs.getScale());
         int nwidth = (int)width;
         int nheight = (int)height;
         if (visible) {
