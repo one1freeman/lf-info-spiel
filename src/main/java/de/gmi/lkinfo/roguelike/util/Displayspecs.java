@@ -6,10 +6,10 @@ public class DisplaySpecs {
     private static volatile int width = height*16/9;
     private static volatile double scale = (double)height/(double)720;
 
-    public static void setResolution(int height) {
-        DisplaySpecs.height = height;
-        DisplaySpecs.width = height*16/9;
-        DisplaySpecs.scale = (double)height/720;
+    public static void setResolution(int newHeight) {
+        DisplaySpecs.height = newHeight;
+        DisplaySpecs.width  = newHeight*16/9;
+        DisplaySpecs.scale  = (double)newHeight/(double)720;
     }
 
     public static int getWidth() {
