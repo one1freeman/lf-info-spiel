@@ -6,6 +6,7 @@ import de.gmi.lkinfo.roguelike.model.entities.Player;
 import de.gmi.lkinfo.roguelike.model.entities.Projectile;
 import de.gmi.lkinfo.roguelike.model.entities.Weapon;
 import de.gmi.lkinfo.roguelike.util.list.List;
+import de.gmi.lkinfo.roguelike.view.SoundManager;
 
 import java.awt.*;
 import java.util.ArrayList;
@@ -17,6 +18,7 @@ public class Room {
     private List projectiles;
 
     private Player player;
+    private long lastScratch = 0;
 
     public Room() {
         enemies = new List();
@@ -118,7 +120,11 @@ public class Room {
             }
 
         if (enemy.getHitbox().collision(player.getHitbox())) {
-            player.receiveDamage(1);
+            if (System.currentTimeMillis() - lastScratch > 5000){
+                lastScratch = System.currentTimeMillis();
+                player.receiveDamage(10);
+                SoundManager.getInstance().playSoundeffect(0);
+            }
         }
         
         
