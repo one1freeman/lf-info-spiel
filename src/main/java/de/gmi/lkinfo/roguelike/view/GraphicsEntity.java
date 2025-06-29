@@ -7,8 +7,8 @@ import java.io.File;
 import javax.imageio.ImageIO;
 
 public class GraphicsEntity {
-    private int width;
-    private int height;
+    private double width;
+    private double height;
     private boolean visible;
 
     private BufferedImage image;
@@ -23,9 +23,13 @@ public class GraphicsEntity {
         this.visible = visible;
     }
 
-    public void paint(int x, int y, Graphics g) {
+    public void paint(double x, double y, Graphics g) {
+        int nx = (int)x;
+        int ny = (int)y;
+        int nwidth = (int)width;
+        int nheight = (int)height;
         if (visible) {
-            g.drawImage(image, x - width/2, y - height/2, width, height, null);
+            g.drawImage(image, nx - nwidth/2, ny - nheight/2, nwidth, nheight, null);
         }
     }
 
@@ -40,7 +44,7 @@ public class GraphicsEntity {
         this.width =  image.getWidth() * scale;
         this.height = image.getHeight() * scale;
     }
-    public void setDimensions(int width, int height) {
+    public void setDimensions(double width, double height) {
         this.width = width;
         this.height = height;
     }

@@ -2,9 +2,9 @@ package de.gmi.lkinfo.roguelike.model.entities;
 
 public class Hitbox { 
     //Hitbox ist ein Kreis mit Attributen Koordinaten und radius
-    private int x;
-    private int y;
-    private int radius;
+    private double x;
+    private double y;
+    private double radius;
 
 
     public Hitbox() {
@@ -17,9 +17,9 @@ public class Hitbox {
     public boolean collision(Hitbox target) {
         //Kollision zwischen zwei Hitboxen wird untersucht
         
-        int targetX = target.getX();
-        int targetY = target.getY();
-        int targetRadius = target.getRadius();
+        double targetX = target.getX();
+        double targetY = target.getY();
+        double targetRadius = target.getRadius();
         
         //Kollision findet statt, wenn nach Satz des Pythagoras:
         // x Distanz der Objekte zum quadrat + y Distanz der Objekte zum quadrat kleiner gleich Summe der Radien zum Quadrat ist 
@@ -30,27 +30,27 @@ public class Hitbox {
         return false;
     }
     
-    public int getX() {
+    public double getX() {
         return this.x;
     }
     
-    public int getY() {
+    public double getY() {
         return this.y;
     }
     
-    public int getRadius() {
+    public double getRadius() {
         return this.radius;
     }
 
-    public void setX(int x){
+    public void setX(double x){
         this.x = x;
     }
     
-    public void setY(int y){
+    public void setY(double y){
         this.y = y;
     }
 
-    public void setRadius(int radius) {
+    public void setRadius(double radius) {
         this.radius = radius;
     }
 }

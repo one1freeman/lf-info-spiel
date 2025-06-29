@@ -112,7 +112,7 @@ public class GamePanel extends AbstractPanel {
         if (pressedKeys.contains("D")) dx +=  1;
 
         if (dx != 0 || dy != 0) {
-            player.move(new int[]{dx, dy}, screenWidth,screenHeight,titleSize);
+            player.move(new double[]{dx, dy}, screenWidth,screenHeight,titleSize);
         }
         Point windowLocation = this.getLocationOnScreen();
         double absoluteMouseX = MouseInfo.getPointerInfo().getLocation().getX();
@@ -123,7 +123,7 @@ public class GamePanel extends AbstractPanel {
     
 
         if (pressedKeys.contains("SPACE")){
-            Projectile projectiletmp = player.attack(Mathe.normalize(new int[]{(int)relativeMouseX, (int)relativeMouseY}));
+            Projectile projectiletmp = player.attack(Mathe.normalize(new double[]{relativeMouseX, relativeMouseY}));
             if (projectiletmp != null){
                 sound.playSoundeffect(2);
             }

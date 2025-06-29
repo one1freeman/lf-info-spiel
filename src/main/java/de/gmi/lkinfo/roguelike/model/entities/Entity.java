@@ -7,11 +7,11 @@ import de.gmi.lkinfo.roguelike.util.list.DataElement;
 import de.gmi.lkinfo.roguelike.view.GraphicsEntity;        
 
 public abstract class Entity implements DataElement{
-    protected int x;
-    protected int y;
+    protected double x;
+    protected double y;
     protected int health;
     protected int speed;
-    protected int width;
+    protected double width;
     protected boolean enabled;
 
     protected Hitbox hitbox;
@@ -31,7 +31,7 @@ public abstract class Entity implements DataElement{
     }
 
     //mitgeben der Attribute ist noch ass. weiß nicht wie ichs machen sollte
-    public void move(int[] direction, int width, int height, int titleSize){
+    public void move(double[] direction, int width, int height, int titleSize){
         //mitgeben der Attribute ist noch ass. weiß nicht wie ichs machen sollte
         //mitgegebener vektor auf einheitslänge 1 reduzieren
         direction = Mathe.normalize(direction);
@@ -39,8 +39,8 @@ public abstract class Entity implements DataElement{
         setX(x + direction[0] * speed);
         setY(y += direction[1] * speed);
         //out of bounds überprüfung
-        int newX = Math.max(90, Math.min(width - titleSize + 10, this.getX()));
-        int newY = Math.max(50, Math.min(height - titleSize - 60, this.getY()));
+        double newX = Math.max(90, Math.min(width - titleSize + 10, this.getX()));
+        double newY = Math.max(50, Math.min(height - titleSize - 60, this.getY()));
         if (newX != this.getX() || newY != this.getY()){
             this.setX(newX);
             this.setY(newY);
@@ -50,24 +50,6 @@ public abstract class Entity implements DataElement{
     public void paint(Graphics g) {
         graphics.paint(x, y, g);
     }
-
-    private int [] reducevector(int[] direction) {
-        // vektorlänge
-        double vecval = Math.sqrt(direction[0] * direction[0] + direction[1] * direction[1]);
-        
-        // problem mit 0 umgehen(teilen durch 0)
-        if (vecval == 0) {
-            return new int[]{0, 0};
-        }
-        
-        // Create new array for normalized vector (double precision)
-        double[] normalizedraw = new double[2];
-        for (int i = 0; i < 2; i++) {
-            normalizedraw[i] = direction[i] / vecval;  // Proper division
-        }
-        return new int[]{(int)Math.round(normalizedraw[0]), (int)Math.round(normalizedraw[1])};
-    }
-
 
     public void receiveDamage(int damage){
         this.health -= damage;
@@ -90,11 +72,11 @@ public abstract class Entity implements DataElement{
         System.gc();
     }
     
-    public int getX() {
+    public double getX() {
         return x;
     }
     
-    public int getY() {
+    public double getY() {
         return y;
     }
 
@@ -105,12 +87,12 @@ public abstract class Entity implements DataElement{
         return health;
     }
 
-    public void setX(int x) {
+    public void setX(double x) {
         this.x = x;
         this.hitbox.setX(x);
     }
 
-    public void setY(int y) {
+    public void setY(double y) {
         this.y = y;
         this.hitbox.setY(y);
     }
@@ -123,7 +105,7 @@ public abstract class Entity implements DataElement{
         this.speed = speed;
     }
 
-    public void setWidth(int width) {
+    public void setWidth(double width) {
         this.width = width;
         this.hitbox.setRadius(width/2);
         this.graphics.setDimensions(width, width);

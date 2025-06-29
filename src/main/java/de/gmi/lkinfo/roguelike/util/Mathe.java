@@ -2,7 +2,7 @@ package de.gmi.lkinfo.roguelike.util;
 
 public class Mathe {
     
-    public static int [] normalize(int[] direction) {
+    public static int [] normalizeint(int[] direction) {
         // vektorlänge
         double vecval = Math.sqrt(direction[0] * direction[0] + direction[1] * direction[1]);
         
@@ -17,5 +17,22 @@ public class Mathe {
             normalizedraw[i] = direction[i] / vecval;  // Proper division
         }
         return new int[]{(int)Math.round(normalizedraw[0]), (int)Math.round(normalizedraw[1])};
+    }
+
+    public static double [] normalize(double[] direction) {
+        // vektorlänge
+        double vecval = Math.sqrt(direction[0] * direction[0] + direction[1] * direction[1]);
+        
+        // problem mit 0 umgehen(teilen durch 0)
+        if (vecval == 0) {
+            return new double[]{0, 0};
+        }
+        
+        // Create new array for normalized vector (double precision)
+        double[] normalized = new double[2];
+        for (int i = 0; i < 2; i++) {
+            normalized[i] = direction[i] / vecval;  // Proper division
+        }
+        return normalized;
     }
 }

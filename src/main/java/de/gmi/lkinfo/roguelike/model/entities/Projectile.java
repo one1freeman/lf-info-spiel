@@ -3,10 +3,10 @@ package de.gmi.lkinfo.roguelike.model.entities;
 import de.gmi.lkinfo.roguelike.util.Mathe;
 
 public class Projectile extends Entity {
-    private int [] direction; //direction als vector, 1.platz = dx; 2.platz = dy
+    private double [] direction; //direction als vector, 1.platz = dx; 2.platz = dy
     private int damage;
     
-    public Projectile(int x, int y, int[] direction, int damage)
+    public Projectile(double x, double y, double[] direction, int damage)
     {
         super();
         setX(x);
@@ -27,7 +27,7 @@ public class Projectile extends Entity {
         return super.update();
     }
 
-    public void move(int[] direction){
+    public void move(double[] direction){
         //mitgegebener vektor auf einheitslänge 1 reduzieren
         direction = Mathe.normalize(direction);
         //entity bewegen

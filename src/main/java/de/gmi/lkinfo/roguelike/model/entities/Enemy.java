@@ -20,16 +20,16 @@ public class Enemy extends Character
 
         if(super.update()) {
             //Überprüfe, ob Player nah
-            int playerx = player.x;
-            int playery = player.y;
-            int diffx = playerx - x;
-            int diffy = playery - y;
+            double playerx = player.x;
+            double playery = player.y;
+            double diffx = playerx - x;
+            double diffy = playery - y;
             double vectorlength = Math.sqrt(diffx * diffx + diffy * diffy);
 
             if (vectorlength < detectionRadius) {
                 //Richtung rausbekommen
-                int[] directionmove = pathfind(diffx, diffy, playerx, playery);
-                int[] directionshoot = new int[]{diffx, diffy};
+                double[] directionmove = pathfind(diffx, diffy, playerx, playery);
+                double[] directionshoot = new double[]{diffx, diffy};
                 //in richtige richtung laufen
                 this.move(directionmove, width, height, titlesize);
                 //in richtige richtung schießen
@@ -41,11 +41,11 @@ public class Enemy extends Character
         }
     }
 
-    public int[] pathfind(int diffx, int diffy, int playerx, int playery) {
-        int[] direction;
+    public double[] pathfind(double diffx, double diffy, double playerx, double playery) {
+        double[] direction;
         if(this.weapon==null){
             //wenn man keine Waffe hat auf den Spieler zurennen
-            direction = new int[]{diffx, diffy};
+            direction = new double[]{diffx, diffy};
             return direction;
         } else {
             direction = findnewgoal(playerx, playery);
@@ -53,30 +53,30 @@ public class Enemy extends Character
         }
     }
 
-    public int[] findnewgoal(int playerx, int playery){
+    public double[] findnewgoal(double playerx, double playery){
         //findet den nächsten Zielpunkt des Gegners
-        int[][] possiblepos = getpossiblepos(playerx, playery);
-        int[] direction = new int[2];
+        double[][] possiblepos = getpossiblepos(playerx, playery);
+        double[] direction = new double[2];
         double shortestpathlength = 0;
         for (int i = 0; i<possiblepos.length; i++){
             //länge zwischen möglichen zielpunkt und aktueller Position
-            int diffx = possiblepos[i][0] - this.x;
-            int diffy = possiblepos[i][1] - this.y;
+            double diffx = possiblepos[i][0] - this.x;
+            double diffy = possiblepos[i][1] - this.y;
             double vectorlength = Math.sqrt(diffx * diffx + diffy * diffy);
             if(vectorlength<shortestpathlength || i == 0) {
                 //aktualisiert aktuellen Zielpunkt wenn neuer kürzer ist
                 shortestpathlength = vectorlength;
-                direction = new int[]{diffx, diffy};
+                direction = new double[]{diffx, diffy};
             }
         }
         return direction;
     }
 
-    public int[][] getpossiblepos(int playerx, int playery) {
+    public double[][] getpossiblepos(double playerx, double playery) {
         //findet position die 200 pixel von Spieler entfernt sind und von wo getroffen werden kann
         int distance = 400;
-        int angledistance= (int) Math.round(distance/1.4);
-        int[][] possiblepos = new int[8][2];
+        double angledistance = Math.round(distance/1.4);
+        double[][] possiblepos = new double[8][2];
         //kann man vielleicht schöner machen;
         possiblepos[0][0] = playerx;
         possiblepos[0][1] = playery - distance;
