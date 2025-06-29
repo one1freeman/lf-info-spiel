@@ -56,7 +56,7 @@ public class GraphicsEntity {
     }
 
     public void setWidth(double width){
-        this.width = width;
+        this.width = (int)Math.round(width);
     }
 
     public void paintNotCenteredx(double x, double y, Graphics g){

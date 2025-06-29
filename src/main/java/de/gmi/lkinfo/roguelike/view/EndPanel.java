@@ -11,7 +11,7 @@ import javax.swing.BoxLayout;
 
 import de.gmi.lkinfo.roguelike.Game;
 import de.gmi.lkinfo.roguelike.GameWindow;
-import de.gmi.lkinfo.roguelike.util.Displayspecs;
+import de.gmi.lkinfo.roguelike.util.DisplaySpecs;
 
 public class EndPanel extends AbstractPanel {
     private final int screenWidth;

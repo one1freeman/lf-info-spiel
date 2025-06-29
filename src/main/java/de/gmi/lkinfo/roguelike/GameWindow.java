@@ -17,7 +17,7 @@ import de.gmi.lkinfo.roguelike.view.AbstractPanel;
 import de.gmi.lkinfo.roguelike.view.EndPanel;
 import de.gmi.lkinfo.roguelike.view.GamePanel;
 import de.gmi.lkinfo.roguelike.view.MenuPanel;
-import de.gmi.lkinfo.roguelike.util.Displayspecs;
+import de.gmi.lkinfo.roguelike.util.DisplaySpecs;
 import de.gmi.lkinfo.roguelike.util.Mathe;
 
 public class GameWindow extends JFrame
@@ -28,7 +28,6 @@ public class GameWindow extends JFrame
     private AbstractPanel currentPanel;
     private Player player = null;
     private Room room = null;
-    private Enemy enemy;
     private boolean running = true;
     private boolean gameOver = false;
     private int waves = -1;
@@ -119,7 +118,7 @@ public class GameWindow extends JFrame
             if (room.getEnemyCount() == 0){
                 waves++;
                 for (int i = 0; i <= waves; i++){
-                room.buildEnemy(Mathe.randomThreshold(0, Displayspecs.getWidth()), Mathe.randomThreshold(0, Displayspecs.getHeight()));
+                room.buildEnemy(Mathe.randomThreshold(0, DisplaySpecs.getWidth()), Mathe.randomThreshold(0, DisplaySpecs.getHeight()));
                 }
             }
             currentPanel.update();

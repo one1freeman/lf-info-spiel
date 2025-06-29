@@ -43,7 +43,7 @@ public class Mathe{
         return min + (int)toadd;
     }
 
-    public static double inBounds(double value, int min, int max){
+    public static double inBounds(double value, double min, double max){
         if(value < min){
             value = min;
         } else if (value > max){

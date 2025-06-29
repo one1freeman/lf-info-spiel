@@ -62,7 +62,6 @@ public class GamePanel extends AbstractPanel {
         healthBar.setVisible(true);
         health = new GraphicsEntity();
         health.setImage("Rot.png");
-        health.setDimensions(90*healthbardimension,6*healthbardimension);
         health.setVisible(true);
         sound = new SoundManager();
 
