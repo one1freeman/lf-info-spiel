@@ -43,6 +43,7 @@ public class GamePanel extends AbstractPanel {
     private int healthBarx = 100;
     private int healthBary = 50;
     private int healthBarScale = 2;
+    private double widthParam = 90.75;
 
     private int fps;
 
@@ -66,6 +67,7 @@ public class GamePanel extends AbstractPanel {
         health.setVisible(true);
         health.setScale(healthBarScale);
         health.setHeight(6);
+        health.setWidth(widthParam);
         sound = new SoundManager();
 
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
@@ -126,7 +128,7 @@ public class GamePanel extends AbstractPanel {
     
         double relativeMouseX = absoluteMouseX - (windowLocation.x + player.getX()*scale);
         double relativeMouseY = absoluteMouseY - (windowLocation.y + player.getY()*scale);
-        
+
         if (pressedKeys.contains("SPACE")){
             Projectile projectiletmp = player.attack(Mathe.normalize(new double[]{relativeMouseX, relativeMouseY}));
         }
@@ -139,7 +141,7 @@ public class GamePanel extends AbstractPanel {
         
     public void paintHealthBar(Graphics g)
     {
-        health.setWidth(player.getHealth() * 0.9075);
+        health.setWidth(widthParam * ((double)player.getHealth()/(double)player.getmaxHealth()));
         healthBar.paint(healthBarx,healthBary,g);
         health.paintNotCenteredx(healthBarx * 0.18, healthBary * 0.71, g);
     }

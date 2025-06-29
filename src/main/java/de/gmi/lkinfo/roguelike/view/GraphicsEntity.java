@@ -66,6 +66,7 @@ public class GraphicsEntity {
     public void setHeight(double nheight){
         this.height = (int)Math.round(nheight * DisplaySpecs.getScale() * scale);
     }
+    
     public void paintNotCenteredx(double x, double y, Graphics g){
         int nx = (int)(x/2 * DisplaySpecs.getScale());
         int ny = (int)(y   * DisplaySpecs.getScale());

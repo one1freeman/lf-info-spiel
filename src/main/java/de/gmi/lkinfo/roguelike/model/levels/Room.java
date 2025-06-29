@@ -120,7 +120,7 @@ public class Room {
             }
 
         if (enemy.getHitbox().collision(player.getHitbox())) {
-            if (System.currentTimeMillis() - lastScratch > 5000){
+            if (System.currentTimeMillis() - lastScratch > 2500){
                 lastScratch = System.currentTimeMillis();
                 player.receiveDamage(10);
                 SoundManager.getInstance().playSoundeffect(0);

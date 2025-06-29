@@ -11,6 +11,7 @@ public abstract class Entity implements DataElement{
     protected double x;
     protected double y;
     protected int health;
+    protected int maxHealth;
     protected int speed;
     protected double width;
     protected boolean enabled;
@@ -89,6 +90,10 @@ public abstract class Entity implements DataElement{
         return health;
     }
 
+    public int getmaxHealth(){
+        return maxHealth;
+    }
+
     public void setX(double x) {
         this.x = x;
         this.hitbox.setX(x);
@@ -101,6 +106,7 @@ public abstract class Entity implements DataElement{
 
     public void setHealth(int health) {
         this.health = health;
+        this.maxHealth = health;
     }
 
     public void setSpeed(int speed) {

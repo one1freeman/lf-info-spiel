@@ -33,8 +33,10 @@ public class Enemy extends Character
                 double[] directionshoot = new double[]{diffx, diffy};
                 //in richtige richtung laufen
                 this.move(directionmove);
-                //in richtige richtung schießen
-                this.attack(Mathe.normalize(directionshoot));
+                //in richtige richtung schießen, aber nur wenn genug entfernt
+                if (vectorlength > width){
+                    this.attack(Mathe.normalize(directionshoot));
+                }
             }
             return true;
         } else {
