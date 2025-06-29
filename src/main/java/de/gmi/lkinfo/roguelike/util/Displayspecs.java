@@ -9,7 +9,7 @@ public class DisplaySpecs {
     public static void setResolution(int height) {
         DisplaySpecs.height = height;
         DisplaySpecs.width = height*16/9;
-        DisplaySpecs.scale = height/720;
+        DisplaySpecs.scale = (double)height/720;
     }
 
     public static int getWidth() {

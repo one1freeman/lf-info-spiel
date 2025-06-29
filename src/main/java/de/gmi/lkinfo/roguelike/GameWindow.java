@@ -2,6 +2,7 @@ package de.gmi.lkinfo.roguelike;
 
 import java.awt.GraphicsDevice;
 import java.awt.GraphicsEnvironment;
+import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 
 import javax.swing.AbstractAction;
@@ -34,9 +35,8 @@ public class GameWindow extends JFrame
     private int waves = -1;
 
     public GameWindow() {
-        GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
-        GraphicsDevice gd = ge.getDefaultScreenDevice();
-        DisplaySpecs.setResolution(gd.getDisplayMode().getHeight());
+        int screenHeight = (int)Toolkit.getDefaultToolkit().getScreenSize().getHeight();
+        DisplaySpecs.setResolution(screenHeight);
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setResizable(false);
         this.setUndecorated(true);
@@ -50,7 +50,6 @@ public class GameWindow extends JFrame
         ImageIcon img = new ImageIcon("src/main/java/de/gmi/lkinfo/roguelike/graphics/icon.png");
         setIconImage(img.getImage());
         this.setExtendedState(this.getExtendedState()|JFrame.MAXIMIZED_BOTH);
-        //gd.setFullScreenWindow(this);
     }
 
     private void initializePanels() {
