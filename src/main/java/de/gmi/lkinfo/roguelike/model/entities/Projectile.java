@@ -1,6 +1,6 @@
 package de.gmi.lkinfo.roguelike.model.entities;
 
-import de.gmi.lkinfo.roguelike.util.Mathe;
+import de.gmi.lkinfo.roguelike.util.Mathematics;
 
 public class Projectile extends Entity {
     private double [] direction; //direction als vector, 1.platz = dx; 2.platz = dy
@@ -17,7 +17,7 @@ public class Projectile extends Entity {
         this.direction = direction;
         this.damage = damage;
         this.friendly = friendly;
-        
+
         if (friendly){
             setWidth(graphics.setImage("projektil_rot.png"));
         } else {
@@ -28,23 +28,40 @@ public class Projectile extends Entity {
     }
 
 
-    public boolean update(Player player) {
+    /** 
+     * Update Projektil
+     * @param player
+     * @return boolean
+     */
+    public boolean update() {
         this.move(direction);
         return super.update();
     }
 
+    /** 
+     * Bewegung ohne bounds für Projektil
+     * @param direction
+     */
     public void move(double[] direction){
         //mitgegebener vektor auf einheitslänge 1 reduzieren
-        direction = Mathe.normalize(direction);
+        direction = Mathematics.normalize(direction);
         //entity bewegen
         setX(x + direction[0] * speed);
         setY(y += direction[1] * speed);
     }
 
+    /** 
+     * Friendly-Getter
+     * @return boolean
+     */
     public boolean getFriendly(){
         return friendly;
     }
 
+    /** 
+     * Damage-Getter
+     * @return int
+     */
     public int getDamage() {
         return damage;
     }

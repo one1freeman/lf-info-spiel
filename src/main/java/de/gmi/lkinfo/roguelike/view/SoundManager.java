@@ -20,6 +20,10 @@ public class SoundManager
         soundURL.add(getClass().getResource("Sound/plug.wav"));
     }
 
+    /** 
+     * Spielt Musik konstant ab
+     * @param i
+     */
     private void prePlayMusic(int i)        //Methode um Musik abzuspielen
     {
         try{
@@ -30,11 +34,19 @@ public class SoundManager
             System.out.println(e);
         }
     }
+    /** 
+     * Musik in extra Thread verlagern
+     * @param i
+     */
     public void playMusic(int i)        //abspielen von Musik in einem eigenen Thread
     {
         new Thread(() -> prePlayMusic(i)).start();
     }
 
+    /** 
+     * Spielt Sound-Effekt einmal ab
+     * @param i
+     */
     private void prePlaySoundeffect(int i)      //Methode um einen Soundeffekt abzuspielen
     {
         try{
@@ -44,16 +56,28 @@ public class SoundManager
             System.out.println(e);
         }
     }
+    /** 
+     * Sound in extra Thread verlagern
+     * @param i
+     */
     public void playSoundeffect(int i)        //abspielen eines Soundeffekts in einem eigenen Thread
     {
         new Thread(() -> prePlaySoundeffect(i)).start();
     }
 
+    /** 
+     * Stoppt Musik
+     * @return SoundManager
+     */
     public void stopMusic()         // Methode um Musik wieder zu beenden
     {
         clip.stop();
     }
 
+    /** 
+     * Singleton
+     * @return SoundManager
+     */
     public static SoundManager getInstance(){
         if (sound == null){
             sound = new SoundManager();
@@ -62,6 +86,10 @@ public class SoundManager
     }
 
 
+    /** 
+     * Setzt fest, welche Datei abgespielt werden soll
+     * @param i
+     */
     private void setFile(int i)      //Sound aus ArrayList laden  
     {
         try{

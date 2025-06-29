@@ -24,6 +24,10 @@ public class Game implements Runnable
         startGameThread();
     }
 
+    /** 
+     * Singleton
+     * @return Game
+     */
     public static Game getInstance()
     {
         if (game == null){
@@ -32,6 +36,9 @@ public class Game implements Runnable
         return game;
     }
     
+    /** 
+     * Updatet Fenster und Spiel, solange es soll
+     */
     public void update()
     {
         this.gameWindow.update();
@@ -39,17 +46,11 @@ public class Game implements Runnable
         room.updateEntities();
         }
     }
-    
-    public void checkCollision()
-    {
-        System.out.println("check collision");
-    }
-    
-    public void checkGameOver()
-    {
-        System.out.println("check game over");
-    }
-    
+
+    /** 
+     * Setzt Game-Werte fest, für Init und Neustart zu gebrauchen
+     * @return Game
+     */    
     public void setGame()
     {
         room = new Room();
@@ -58,11 +59,17 @@ public class Game implements Runnable
         gameWindow.setNew(player, room);
     }
 
+    /** 
+     * Erstellt einen Spiel-Thread
+     */
     public void startGameThread() {
         gameThread = new Thread(this);
         gameThread.start();
     }
 
+    /** 
+     * Run-loop
+     */
     @Override
     public void run() {
         int FPS = 60;

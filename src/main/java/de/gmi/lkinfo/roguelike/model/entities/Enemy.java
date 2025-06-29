@@ -1,6 +1,6 @@
 package de.gmi.lkinfo.roguelike.model.entities;
 
-import de.gmi.lkinfo.roguelike.util.Mathe;
+import de.gmi.lkinfo.roguelike.util.Mathematics;
 
 public class Enemy extends Character
 {
@@ -17,6 +17,11 @@ public class Enemy extends Character
     }
 
     
+    /** 
+     * Update funktion inkl. Attacke und "KI" movements    
+     * @param player
+     * @return boolean
+     */
     public boolean update(Player player){
 
         if(super.update()) {
@@ -35,7 +40,7 @@ public class Enemy extends Character
                 this.move(directionmove);
                 //in richtige richtung schießen, aber nur wenn genug entfernt
                 if (vectorlength > width){
-                    this.attack(Mathe.normalize(directionshoot));
+                    this.attack(Mathematics.normalize(directionshoot));
                 }
             }
             return true;
@@ -44,6 +49,14 @@ public class Enemy extends Character
         }
     }
 
+    /** 
+     * Pathfinding-Algorythmus
+     * @param diffx
+     * @param diffy
+     * @param playerx
+     * @param playery
+     * @return double[]
+     */
     private double[] pathfind(double diffx, double diffy, double playerx, double playery) {
         double[] direction;
         if(this.weapon==null){
@@ -56,6 +69,12 @@ public class Enemy extends Character
         }
     }
 
+    /** 
+     * Findet Zielpunkt für KI
+     * @param playerx
+     * @param playery
+     * @return double[]
+     */
     public double[] findnewgoal(double playerx, double playery){
         //findet den nächsten Zielpunkt des Gegners
         double[][] possiblepos = getpossiblepos(playerx, playery);
@@ -75,6 +94,12 @@ public class Enemy extends Character
         return direction;
     }
 
+    /** 
+     * Ermittelt mögliche Positionen für Gegner
+     * @param playerx
+     * @param playery
+     * @return double[][]
+     */
     public double[][] getpossiblepos(double playerx, double playery) {
         //findet position die 200 pixel von Spieler entfernt sind und von wo getroffen werden kann
         int distance = 400;

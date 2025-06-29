@@ -27,7 +27,7 @@ import de.gmi.lkinfo.roguelike.model.entities.Player;
 import de.gmi.lkinfo.roguelike.model.entities.Projectile;
 import de.gmi.lkinfo.roguelike.model.levels.Room;
 import de.gmi.lkinfo.roguelike.util.DisplaySpecs;
-import de.gmi.lkinfo.roguelike.util.Mathe;
+import de.gmi.lkinfo.roguelike.util.Mathematics;
 
 public class GamePanel extends AbstractPanel {
     private BufferedImage background;
@@ -88,6 +88,9 @@ public class GamePanel extends AbstractPanel {
         fps = 0;
     }
 
+    /** 
+     * Key-Setup
+     */
     private void setupKeys() {
         InputMap im = getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW); // Changed for better focus handling
         ActionMap am = getActionMap();
@@ -110,6 +113,9 @@ public class GamePanel extends AbstractPanel {
         }
     }
 
+    /** 
+     * Key-Update
+     */
     public void updateKeys() {
         int dx = 0, dy = 0;
         int dY = 0, dX = 0;
@@ -130,15 +136,23 @@ public class GamePanel extends AbstractPanel {
         double relativeMouseY = absoluteMouseY - (windowLocation.y + player.getY()*scale);
 
         if (pressedKeys.contains("SPACE")){
-            Projectile projectiletmp = player.attack(Mathe.normalize(new double[]{relativeMouseX, relativeMouseY}));
+            Projectile projectiletmp = player.attack(Mathematics.normalize(new double[]{relativeMouseX, relativeMouseY}));
         }
     }   
     
+    /** 
+     * Updatet FPS
+     * @param fps
+     */
     public void updateFPS(int fps)
     {
         this.fps = fps;
     }
         
+    /** 
+     * Zeichnet Health-Bar
+     * @param g
+     */
     public void paintHealthBar(Graphics g)
     {
         health.setWidth(widthParam * ((double)player.getHealth()/(double)player.getmaxHealth()));
@@ -146,6 +160,10 @@ public class GamePanel extends AbstractPanel {
         health.paintNotCenteredx(healthBarx * 0.18, healthBary * 0.71, g);
     }
 
+    /** 
+     * Zeichnet FPS-Counter
+     * @param g
+     */
     private void paintFPS(Graphics g)
     {
         String fpsString = Integer.toString(fps);
@@ -160,6 +178,9 @@ public class GamePanel extends AbstractPanel {
         g.drawString(fpsString + " FPS", (int)(scale*10), (int)(scale*10) + metrics.getAscent());
     }
     
+    /** 
+     * Zeichnet alles
+     */
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
@@ -170,17 +191,22 @@ public class GamePanel extends AbstractPanel {
 
         room.paintEntities(g);
 
-
         this.paintFPS(g);
         this.paintHealthBar(g);
     }
 
+    /** 
+     * Notifier
+     */
     @Override
     public void addNotify() {
         super.addNotify();
         this.requestFocusInWindow();
     }
 
+     /** 
+     * Update
+     */
     public void update(){
         updateKeys();
         this.repaint();

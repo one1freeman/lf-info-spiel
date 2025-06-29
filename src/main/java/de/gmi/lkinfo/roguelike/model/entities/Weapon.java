@@ -19,6 +19,13 @@ public class Weapon
         this.friendly = friendly;
     }
     
+    /** 
+     * Lässt die Waffe nach cooldown schießen
+     * @param x
+     * @param y
+     * @param direction
+     * @return Projectile
+     */
     public Projectile shoot(double x, double y, double [] direction){
         // Ein Projektil losschießen, wenn der Cooldown seit dem letzten Schuss bereits abgelaufen ist
         if (System.currentTimeMillis() - lastshot > coolDown){
@@ -26,7 +33,6 @@ public class Weapon
             Projectile projectiletmp = new Projectile(x, y, direction, damage, speed, friendly);
             room.insertProjectile(projectiletmp);
             SoundManager.getInstance().playSoundeffect(2);
-            //System.out.println("schuss");
             return projectiletmp;
         } else {
             return null;

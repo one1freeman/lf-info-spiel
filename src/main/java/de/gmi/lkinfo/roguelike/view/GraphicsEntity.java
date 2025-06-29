@@ -23,10 +23,20 @@ public class GraphicsEntity {
         this.visible = false;
     }
 
+    /** 
+     * Lässt Objekt sichtbar werden
+     * @param visible
+     */
     public void setVisible(boolean visible) {
         this.visible = visible;
     }
 
+    /** 
+     * Zeichnet Objekt
+     * @param x
+     * @param y
+     * @param g
+     */
     public void paint(double x, double y, Graphics g) {
         int nx = (int)(x * DisplaySpecs.getScale());
         int ny = (int)(y * DisplaySpecs.getScale());
@@ -35,6 +45,11 @@ public class GraphicsEntity {
         }
     }
     
+    /** 
+     * Legt Bild fest
+     * @param fileName
+     * @return int
+     */
     public int setImage(String fileName) {
         try {
             this.image = ImageIO.read(new File("src/main/java/de/gmi/lkinfo/roguelike/graphics/"+ fileName));
@@ -45,28 +60,54 @@ public class GraphicsEntity {
         return width;
     }
 
+    /** 
+     * Legt Skalierung fest
+     * @param scale
+     */
     public void setScale(double scale) {
         this.scale = scale;
         setDimensions();
     }
     
+    /** 
+     * Skalierungs-Getter
+     * @return double
+     */
     public double getScale(){
         return scale;
     }
 
+    /** 
+     * Legt Dimensionen anhand der Bildgröße fest
+     * @param nheight
+     */
     private void setDimensions(){
         this.width  = (int)Math.round(image.getWidth()  * DisplaySpecs.getScale() * scale);
         this.height = (int)Math.round(image.getHeight() * DisplaySpecs.getScale() * scale);
     }
 
+    /** 
+     * Legt Breite inzeln anhand extra Parameter fest
+     * @param nwidth
+     */
     public void setWidth(double nwidth){
         this.width = (int)Math.round(nwidth  * DisplaySpecs.getScale() * scale);
     }
 
+    /** 
+     * Legt Höhe inzeln anhand extra Parameter fest
+     * @param nheight
+     */
     public void setHeight(double nheight){
         this.height = (int)Math.round(nheight * DisplaySpecs.getScale() * scale);
     }
     
+    /** 
+     * Zeichnet startend mit dem linken Rand
+     * @param x
+     * @param y
+     * @param g
+     */
     public void paintNotCenteredx(double x, double y, Graphics g){
         int nx = (int)(x/2 * DisplaySpecs.getScale());
         int ny = (int)(y   * DisplaySpecs.getScale());

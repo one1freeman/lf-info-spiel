@@ -3,7 +3,7 @@ package de.gmi.lkinfo.roguelike.model.entities;
 import java.awt.Graphics;
 
 import de.gmi.lkinfo.roguelike.util.GameBoundaries;
-import de.gmi.lkinfo.roguelike.util.Mathe;
+import de.gmi.lkinfo.roguelike.util.Mathematics;
 import de.gmi.lkinfo.roguelike.util.list.DataElement;
 import de.gmi.lkinfo.roguelike.view.GraphicsEntity;        
 
@@ -32,34 +32,48 @@ public abstract class Entity implements DataElement{
         this.setWidth(201);
     }
 
-    //mitgeben der Attribute ist noch ass. weiß nicht wie ichs machen sollte
+    
+    /** 
+     * Bewegen von Entities
+     * @param direction
+     */
     public void move(double[] direction){
-        //mitgeben der Attribute ist noch ass. weiß nicht wie ichs machen sollte
         //mitgegebener vektor auf einheitslänge 1 reduzieren
-        direction = Mathe.normalize(direction);
+        direction = Mathematics.normalize(direction);
         //entity bewegen
         setX(x + direction[0] * speed);
         setY(y += direction[1] * speed);
         //out of bounds überprüfung
-        double newX = Mathe.inBounds(getX(), GameBoundaries.softXMin, GameBoundaries.softXMax);
-        double newY = Mathe.inBounds(getY(), GameBoundaries.softYMin, GameBoundaries.softYMax);
-        /*        double newX = Math.max(GameBoundaries.softXMin, Math.min(GameBoundaries.softXMax, this.getX()));
-        double newY = Math.max(GameBoundaries.softYMin, Math.min(GameBoundaries.softYMax, this.getY())); */
+        double newX = Mathematics.inBounds(getX(), GameBoundaries.softXMin, GameBoundaries.softXMax);
+        double newY = Mathematics.inBounds(getY(), GameBoundaries.softYMin, GameBoundaries.softYMax);
+
         if (newX != this.getX() || newY != this.getY()){
             this.setX(newX);
             this.setY(newY);
         }
     }
 
+    /** 
+     * Zeichnen
+     * @param g
+     */
     public void paint(Graphics g) {
         graphics.paint(x, y, g);
     }
 
+    /** 
+     * Schaden nehmen
+     * @param damage
+     */
     public void receiveDamage(int damage){
         this.health -= damage;
 
     }
 
+    /** 
+     * Update-Funktion (räumt sie alle auf)
+     * @return boolean
+     */
     public boolean update(){
         boolean outOfBounds = x < -100 || x > 5000 || y < -100 || y > 5000;
 
@@ -70,56 +84,103 @@ public abstract class Entity implements DataElement{
         return true;
     }
 
+    /** 
+     * Süßer, süßer Tod...
+     * @param en
+     */
     public void die(Entity en){
         // aktionen beim tod, z.b. Animation, ...
         en = null;
         System.gc();
     }
     
+    /** 
+     * X-Getter
+     * @return double
+     */
     public double getX() {
         return x;
     }
     
+    /** Y-Getter
+     * @return double
+     */
     public double getY() {
         return y;
     }
 
+    /** 
+     * Hitbox-Getter
+     * @return Hitbox
+     */
     public Hitbox getHitbox() {
         return hitbox;
     }
 
+    /** 
+     * Health-Getter
+     * @return int
+     */
     public int getHealth() {
         return health;
     }
 
+    /** 
+     * MaxHealth-Getter
+     * @return int
+     */
     public int getmaxHealth(){
         return maxHealth;
     }
 
+    /** 
+     * X-Setzer
+     * @param x
+     */
     public void setX(double x) {
         this.x = x;
         this.hitbox.setX(x);
     }
 
+    /** 
+     * Y-Setzer
+     * @param y
+     */
     public void setY(double y) {
         this.y = y;
         this.hitbox.setY(y);
     }
 
+    /** 
+     * Setzt Anfangs Health sowie Maxhealth
+     * @param health
+     */
     public void setHealth(int health) {
         this.health = health;
         this.maxHealth = health;
     }
 
+    /** 
+     * Geschwindigkeits-Setter
+     * @param speed
+     */
     public void setSpeed(int speed) {
         this.speed = speed;
     }
 
+    /** 
+     * Breiten-Setzer
+     * @param width
+     */
     public void setWidth(double width) {
         this.width = width;
         this.hitbox.setRadius(width/2);
     }
 
+    /** 
+     * Aktiviert Entity
+     * @param enabled
+     */
     public void enable(boolean enabled) {
         this.enabled = enabled;
         graphics.setVisible(enabled);

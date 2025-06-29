@@ -26,40 +26,74 @@ public class Room {
         this.player = buildStandardPlayer(600, 400);
     }
 
+    /** 
+     * Fügt Projektile ein
+     * @param projectile
+     */
     public void insertProjectile(Projectile projectile) {
         projectiles.addEnd(projectile);
     }
 
+    /** 
+     * Fügt Gegner ein
+     * @param enemy
+     */
     public void insertEnemy(Enemy enemy) {
         enemies.addEnd(enemy);
     }
 
+    /** 
+     * Projektil-Getter
+     * @return List
+     */
     public List getProjectiles() {
         return projectiles;
     }
 
+    /** 
+     * Listen-Getter
+     * @return List
+     */
     public List getEnemies() {
         return enemies;
     }
 
+    /** 
+     * Wie viele Gegner sind hier?
+     * @return int
+     */
     public int getEnemyCount() {
         return enemies.getLength();
     }
 
+    /** Wie viele Projektile sind hier?
+     * @return int
+     */
     public int getProjectileCount() {
         return projectiles.getLength();
     }
 
+    /** 
+     * Spieler-Getter
+     * @return Player
+     */
     public Player getPlayer(){
         return player;
     }
 
+    /** 
+     * Entities updaten
+     */
     public void updateEntities() {
         updateProjectiles();
         updateEnemies();
         player.update();
     }
 
+    /** 
+     * Entities rendern
+     * @param g
+     */
     public void paintEntities(Graphics g) {
         for (int i = 0; i < projectiles.getLength(); i++) {
             Projectile projectile = (Projectile) projectiles.get(i);
@@ -74,6 +108,9 @@ public class Room {
         player.paint(g);
     }
 
+    /** 
+     * Projektile updaten
+     */
     private void updateProjectiles() {
         ArrayList<Integer> removables = new ArrayList<Integer>();
 
@@ -98,7 +135,7 @@ public class Room {
                 player.receiveDamage(projectile.getDamage());
             }
 
-            if (!projectile.update(player)) { // entfernt Tote enemies
+            if (!projectile.update()) { // entfernt Tote enemies
                 removables.add(i);
             }
         }
@@ -109,6 +146,9 @@ public class Room {
         }
     }
 
+    /** 
+     * Gegner updaten
+     */
     private void updateEnemies() {
         ArrayList<Integer> removables = new ArrayList<Integer>();
 
@@ -136,6 +176,12 @@ public class Room {
         }
     }
 
+    /** 
+     * Standard-Spieler erstellen
+     * @param x
+     * @param y
+     * @return Player
+     */
     public Player buildStandardPlayer(int x, int y) {
         Player player = new Player();
         player.setX(x);
@@ -144,6 +190,11 @@ public class Room {
     }
 
 
+    /** 
+     * Standard-Gegner erstellen
+     * @param x
+     * @param y
+     */
     public void buildEnemy(int x, int y) {
         Enemy enemy = new Enemy();
         enemy.setSpeed(3);

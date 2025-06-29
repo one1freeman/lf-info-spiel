@@ -11,6 +11,11 @@ public abstract class Character extends Entity // "Figur", aus Konsistenzgründe
         super();
     }
     
+    /** 
+     * Schießt in angegebene Richtung
+     * @param direction
+     * @return Projectile
+     */
     public Projectile attack(double [] direction)
     {
         // Falls eine Waffe vorhanden, mit ihr schießen
@@ -22,6 +27,10 @@ public abstract class Character extends Entity // "Figur", aus Konsistenzgründe
         return null;
     }
 
+    /** 
+     * Setzt Waffe fest
+     * @param weapon
+     */
     public void setWeapon(Weapon weapon) {
         this.weapon = weapon;
     }

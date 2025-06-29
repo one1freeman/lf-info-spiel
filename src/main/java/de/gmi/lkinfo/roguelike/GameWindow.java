@@ -1,7 +1,5 @@
 package de.gmi.lkinfo.roguelike;
 
-import java.awt.GraphicsDevice;
-import java.awt.GraphicsEnvironment;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 
@@ -16,7 +14,7 @@ import javax.swing.KeyStroke;
 import de.gmi.lkinfo.roguelike.model.entities.Player;
 import de.gmi.lkinfo.roguelike.model.levels.Room;
 import de.gmi.lkinfo.roguelike.util.DisplaySpecs;
-import de.gmi.lkinfo.roguelike.util.Mathe;
+import de.gmi.lkinfo.roguelike.util.Mathematics;
 import de.gmi.lkinfo.roguelike.view.AbstractPanel;
 import de.gmi.lkinfo.roguelike.view.EndPanel;
 import de.gmi.lkinfo.roguelike.view.GamePanel;
@@ -52,12 +50,18 @@ public class GameWindow extends JFrame
         this.setExtendedState(this.getExtendedState()|JFrame.MAXIMIZED_BOTH);
     }
 
+    /** 
+     * Init Panels und zeigt Spiel-Panel an
+     */
     private void initializePanels() {
         gamePanel = new GamePanel(this.player, this.room);
         menuPanel = new MenuPanel(this);
         showGamePanel();
     }
 
+    /** 
+     * Toggled Spiel- und MenüPanel während Spiel
+     */
     private void setupKeyBindings() {
         InputMap inputMap = getRootPane().getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW);
         ActionMap actionMap = getRootPane().getActionMap();
@@ -77,21 +81,34 @@ public class GameWindow extends JFrame
         });
     }
 
+    /** 
+     * zeigt Game-Panel
+     */
     public void showGamePanel() {
         running = true;
         switchToPanel(gamePanel);
     }
 
+    /** 
+     * zeigt Menü-Panel
+     */
     public void showMenuPanel() {
         switchToPanel(menuPanel);
         running = false;
     }
 
+    /** 
+     * zeigt Game-Over-Panel
+     */
     public void showEndPanel(){
         running = false;
         switchToPanel(endPanel);
     }
 
+    /** 
+     * Wechselt zu gegebenem Panel
+     * @param newPanel
+     */
     private void switchToPanel(AbstractPanel newPanel) {
         if (currentPanel != null) {
             this.remove(currentPanel);
@@ -108,6 +125,9 @@ public class GameWindow extends JFrame
         this.pack();
     }
 
+    /** 
+     * Updatet Panels, Game-Over-Check und Gegnerwellen
+     */
     public void update() {
         if (room != null){
             if (!gameOver){
@@ -120,41 +140,74 @@ public class GameWindow extends JFrame
             if (room.getEnemyCount() == 0){
                 waves++;
                 for (int i = 0; i <= waves; i++){
-                room.buildEnemy(Mathe.randomThreshold(0, DisplaySpecs.getWidth()), Mathe.randomThreshold(0, DisplaySpecs.getHeight()));
+                room.buildEnemy(Mathematics.randomThreshold(0, DisplaySpecs.getWidth()), Mathematics.randomThreshold(0, DisplaySpecs.getHeight()));
                 }
             }
             currentPanel.update();
         }
     }
 
+    /** 
+     * Sind wir im Spiel?
+     * @return boolean
+     */
     public boolean isGameActive() {
         return currentPanel == gamePanel;
     }
 
+    /** 
+     * Sind wir im Menü?
+     * @return boolean
+     */
     public boolean isMenuActive() {
         return currentPanel == menuPanel;
     }
 
+    /** 
+     * Sind wir am Ende?
+     * @return boolean
+     */
     public boolean isEndActive() {
         return currentPanel == endPanel;
     }
 
+    /** 
+     * Update des FPS-Counters
+     * @param fps
+     */
     public void updateFPS(int fps) {
         this.gamePanel.updateFPS(fps);
     }
 
+    /** 
+     * Ist das Spiel vorbei?
+     * @return boolean
+     */
     public boolean getGameOver(){
         return gameOver;
     }
 
+    /** 
+     * Ist das Spiel unterbrochen?
+     * @return boolean
+     */
     public boolean getRunning(){
         return running;
     }
 
+    /** 
+     * Wie viele Wellen wurden besiegt?
+     * @return int
+     */
     public int getWaves(){
         return waves;
     }
 
+    /** 
+     * Setzt bei Neustart Parameter zurück/tauscht Objekte aus und initialisiert Panels neu
+     * @param player
+     * @param room
+     */
     public void setNew(Player player, Room room){
         this.player = player;
         this.room = room;

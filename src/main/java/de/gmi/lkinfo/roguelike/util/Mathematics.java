@@ -1,7 +1,12 @@
 package de.gmi.lkinfo.roguelike.util;
 
-public class Mathe{
+public class Mathematics{
     
+    /** 
+     * Normalisiert einen int-Vektor
+     * @param direction
+     * @return int[]
+     */
     public static int [] normalizeint(int[] direction) {
         // vektorlänge
         double vecval = Math.sqrt(direction[0] * direction[0] + direction[1] * direction[1]);
@@ -11,14 +16,18 @@ public class Mathe{
             return new int[]{0, 0};
         }
         
-        // Create new array for normalized vector (double precision)
         double[] normalizedraw = new double[2];
         for (int i = 0; i < 2; i++) {
-            normalizedraw[i] = direction[i] / vecval;  // Proper division
+            normalizedraw[i] = direction[i] / vecval;  //normalisieren
         }
         return new int[]{(int)Math.round(normalizedraw[0]), (int)Math.round(normalizedraw[1])};
     }
 
+    /** 
+     * Normalisiert einen double-Vektor
+     * @param direction
+     * @return double[]
+     */
     public static double [] normalize(double[] direction) {
         // vektorlänge
         double vecval = Math.sqrt(direction[0] * direction[0] + direction[1] * direction[1]);
@@ -28,20 +37,32 @@ public class Mathe{
             return new double[]{0, 0};
         }
         
-        // Create new array for normalized vector (double precision)
         double[] normalized = new double[2];
         for (int i = 0; i < 2; i++) {
-            normalized[i] = direction[i] / vecval;  // Proper division
+            normalized[i] = direction[i] / vecval;  //normalisieren
         }
         return normalized;
     }
 
+    /** 
+     * Gibt Zufallszahl in einem bestimmten Bereich an
+     * @param min
+     * @param max
+     * @return int
+     */
     public static int randomThreshold(int min, int max){
         int diff = max - min;
         double toadd = diff * Math.random();
         return min + (int)toadd;
     }
 
+    /** 
+     * Begrenzt einen Wert in einem angegebenen Bereich
+     * @param value
+     * @param min
+     * @param max
+     * @return double
+     */
     public static double inBounds(double value, double min, double max){
         if(value < min){
             value = min;

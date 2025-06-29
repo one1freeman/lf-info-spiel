@@ -14,6 +14,12 @@ public class Hitbox {
     }
 
     
+    /** 
+     * Kollisions-Check
+     * @author Miles
+     * @param target
+     * @return boolean
+     */
     public boolean collision(Hitbox target) {
         //Kollision zwischen zwei Hitboxen wird untersucht
         
@@ -30,26 +36,49 @@ public class Hitbox {
         return false;
     }
     
+    /** 
+     * X-Getter
+     * @return double
+     */
     public double getX() {
         return this.x;
     }
     
+    /** 
+     * Y-Getter
+     * @return double
+     */
     public double getY() {
         return this.y;
     }
     
+    /** 
+     * Radius-Getter
+     * @return double
+     */
     public double getRadius() {
         return this.radius;
     }
 
+    /** 
+     * X-Setzer
+     * @param x
+     */
     public void setX(double x){
         this.x = x;
     }
     
+    /** 
+     * Y-Setzer
+     * @param y
+     */
     public void setY(double y){
         this.y = y;
     }
 
+    /** Radius-Setzer
+     * @param radius
+     */
     public void setRadius(double radius) {
         this.radius = radius;
     }
