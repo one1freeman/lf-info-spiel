@@ -2,6 +2,7 @@ package de.gmi.lkinfo.roguelike.model.entities;
 
 import java.awt.Graphics;
 
+import de.gmi.lkinfo.roguelike.util.Displayspecs;
 import de.gmi.lkinfo.roguelike.util.Mathe;
 import de.gmi.lkinfo.roguelike.util.list.DataElement;
 import de.gmi.lkinfo.roguelike.view.GraphicsEntity;        
@@ -31,7 +32,7 @@ public abstract class Entity implements DataElement{
     }
 
     //mitgeben der Attribute ist noch ass. weiß nicht wie ichs machen sollte
-    public void move(double[] direction, int width, int height, int titleSize){
+    public void move(double[] direction){
         //mitgeben der Attribute ist noch ass. weiß nicht wie ichs machen sollte
         //mitgegebener vektor auf einheitslänge 1 reduzieren
         direction = Mathe.normalize(direction);
@@ -39,8 +40,8 @@ public abstract class Entity implements DataElement{
         setX(x + direction[0] * speed);
         setY(y += direction[1] * speed);
         //out of bounds überprüfung
-        double newX = Math.max(90, Math.min(width - titleSize + 10, this.getX()));
-        double newY = Math.max(50, Math.min(height - titleSize - 60, this.getY()));
+        double newX = Math.max(90, Math.min(Displayspecs.getWidth() - Displayspecs.getTitle() + 10, this.getX()));
+        double newY = Math.max(50, Math.min(Displayspecs.getHeight() - Displayspecs.getTitle() - 60, this.getY()));
         if (newX != this.getX() || newY != this.getY()){
             this.setX(newX);
             this.setY(newY);

@@ -31,7 +31,7 @@ public class Enemy extends Character
                 double[] directionmove = pathfind(diffx, diffy, playerx, playery);
                 double[] directionshoot = new double[]{diffx, diffy};
                 //in richtige richtung laufen
-                this.move(directionmove, width, height, titlesize);
+                this.move(directionmove);
                 //in richtige richtung schießen
                 this.attack(Mathe.normalize(directionshoot));
             }
