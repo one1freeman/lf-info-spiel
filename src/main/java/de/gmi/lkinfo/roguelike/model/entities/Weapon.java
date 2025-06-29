@@ -23,7 +23,7 @@ public class Weapon
             lastshot = System.currentTimeMillis();
             Projectile projectiletmp = new Projectile(x, y, direction, damage);
             room.insertProjectile(projectiletmp);
-            System.out.println("schuss");
+            //System.out.println("schuss");
             return projectiletmp;
         } else {
             return null;

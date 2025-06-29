@@ -1,7 +1,5 @@
 package de.gmi.lkinfo.roguelike.util.list;
 
-import javax.xml.crypto.Data;
-
 /**
  * Abschluss einer Liste
  * @author Daniel, Roman
@@ -36,13 +34,13 @@ class ListTerminator extends ListElement {
 
     @Override
     public ListElement remove(int i) {
-        System.err.println("remove: Index out of bounds!");
+        //System.err.println("remove: Index out of bounds!");
         return this;
     }
 
     @Override
     public ListElement removeDElement(DataElement oldelement) {
-        System.err.println("remove: Index out of bounds!");
+        //System.err.println("remove: Index out of bounds!");
         return this;
     }
 
@@ -68,7 +66,7 @@ class ListTerminator extends ListElement {
 
     @Override
     public DataElement get(int i) {
-        System.err.println("get: Index out of bounds!");
+        //System.err.println("get: Index out of bounds!");
         return null;
     }
 
