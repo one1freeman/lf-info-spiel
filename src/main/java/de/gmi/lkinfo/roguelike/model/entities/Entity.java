@@ -58,7 +58,7 @@ public abstract class Entity implements DataElement{
      * @param g
      */
     public void paint(Graphics g) {
-        graphics.paint(x, y, g);
+        graphics.paintCenter(x, y, g);
     }
 
     /** 

@@ -114,9 +114,11 @@ public class GamePanel extends AbstractPanel {
     }
 
     /** 
-     * Key-Update
+     * überprüft alle relevanten Tasteninputs
+     * (aktuell: W,A,S,D : Spieler bewegen
+     *           Space: Spieler greift an in Richtung der Mausposition
      */
-    public void updateKeys() {
+    private void updateKeys() {
         int dx = 0, dy = 0;
         int dY = 0, dX = 0;
 
@@ -128,15 +130,15 @@ public class GamePanel extends AbstractPanel {
         if (dx != 0 || dy != 0) {
             player.move(new double[]{dx, dy});
         }
-        Point windowLocation = this.getLocationOnScreen();
-        double absoluteMouseX = MouseInfo.getPointerInfo().getLocation().getX();
-        double absoluteMouseY = MouseInfo.getPointerInfo().getLocation().getY();
-    
-        double relativeMouseX = absoluteMouseX - (windowLocation.x + player.getX()*scale);
-        double relativeMouseY = absoluteMouseY - (windowLocation.y + player.getY()*scale);
-
+        
         if (pressedKeys.contains("SPACE")){
-            Projectile projectiletmp = player.attack(Mathematics.normalize(new double[]{relativeMouseX, relativeMouseY}));
+            Point windowLocation = this.getLocationOnScreen();
+            double absoluteMouseX = MouseInfo.getPointerInfo().getLocation().getX();
+            double absoluteMouseY = MouseInfo.getPointerInfo().getLocation().getY();
+        
+            double relativeMouseX = absoluteMouseX - (windowLocation.x + player.getX()*scale);
+            double relativeMouseY = absoluteMouseY - (windowLocation.y + player.getY()*scale);
+            player.attack(Mathematics.normalize(new double[]{relativeMouseX, relativeMouseY}));
         }
     }   
     
@@ -156,8 +158,8 @@ public class GamePanel extends AbstractPanel {
     public void paintHealthBar(Graphics g)
     {
         health.setWidth(widthParam * ((double)player.getHealth()/(double)player.getmaxHealth()));
-        healthBar.paint(healthBarx,healthBary,g);
-        health.paintNotCenteredx(healthBarx * 0.18, healthBary * 0.72, g);
+        healthBar.paintCenter(healthBarx,healthBary,g);
+        health.paintLeftEdge(healthBarx * 0.18, healthBary * 0.72, g);
     }
 
     /** 

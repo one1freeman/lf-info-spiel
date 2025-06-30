@@ -8,6 +8,9 @@ import javax.imageio.ImageIO;
 
 import de.gmi.lkinfo.roguelike.util.DisplaySpecs;
 
+/**
+ * Beinhaltet eine Grafik und kann diese skaliert zeichnen.
+ */
 public class GraphicsEntity {
     private int width;
     private int height;
@@ -23,36 +26,56 @@ public class GraphicsEntity {
         this.visible = false;
     }
 
-    /** 
-     * Lässt Objekt sichtbar werden
+    /**
+     * Lässt Objekt sichtbar werden, effektiv nach nächstem repaint.
+     * 
      * @param visible
      */
     public void setVisible(boolean visible) {
         this.visible = visible;
     }
 
-    /** 
-     * Zeichnet Objekt
+    /**
+     * Zeichnet Grafik relativ zur Mitte
+     * 
      * @param x
      * @param y
      * @param g
      */
-    public void paint(double x, double y, Graphics g) {
-        int nx = (int)(x * DisplaySpecs.getScale());
-        int ny = (int)(y * DisplaySpecs.getScale());
+    public void paintCenter(double x, double y, Graphics g) {
+        int nx = (int) (x * DisplaySpecs.getScale());
+        int ny = (int) (y * DisplaySpecs.getScale());
         if (visible) {
-            g.drawImage(image, nx - width/2, ny - height/2, width, height, null);
+            g.drawImage(image, nx - width / 2, ny - height / 2, width, height, null);
         }
     }
-    
-    /** 
+
+    /**
+     * Zeichnet Grafik relativ zum linken Rand
+     * 
+     * @param x
+     * @param y
+     * @param g
+     */
+    public void paintLeftEdge(double x, double y, Graphics g) {
+        int nx = (int) (x / 2 * DisplaySpecs.getScale());
+        int ny = (int) (y * DisplaySpecs.getScale());
+        int nwidth = (int) width;
+        int nheight = (int) height;
+        if (visible) {
+            g.drawImage(image, nx, ny - nheight / 2, nwidth, nheight, null);
+        }
+    }
+
+    /**
      * Legt Bild fest
+     * 
      * @param fileName
-     * @return int
+     * @return Breite des Bilds
      */
     public int setImage(String fileName) {
         try {
-            this.image = ImageIO.read(new File("src/main/java/de/gmi/lkinfo/roguelike/graphics/"+ fileName));
+            this.image = ImageIO.read(new File("src/main/java/de/gmi/lkinfo/roguelike/graphics/" + fileName));
             setDimensions();
         } catch (Exception e) {
             e.printStackTrace();
@@ -60,61 +83,44 @@ public class GraphicsEntity {
         return width;
     }
 
-    /** 
-     * Legt Skalierung fest
-     * @param scale
+    /**
+     * Setzt zusätzliche Skalierung zur Standartskalierung der Grafik.
+     * 
+     * @param Skalierung
      */
     public void setScale(double scale) {
         this.scale = scale;
         setDimensions();
     }
-    
-    /** 
-     * Skalierungs-Getter
-     * @return double
+
+    /**
+     * Legt Dimensionen automatisch anhand der Bildgröße und der Skalierung fest.
      */
-    public double getScale(){
+    private void setDimensions() {
+        this.width = (int) Math.round(image.getWidth() * DisplaySpecs.getScale() * scale);
+        this.height = (int) Math.round(image.getHeight() * DisplaySpecs.getScale() * scale);
+    }
+    
+    /**
+     * @param nwidth neue Breite unabhängig von der Breite des Bilds untereinbezug
+     *               der Skalierung.
+     */
+    public void setWidth(double nwidth) {
+        this.width = (int) Math.round(nwidth * DisplaySpecs.getScale() * scale);
+    }
+    
+    /**
+     * @param nheight neue Höhe unabhängig von der Breite des Bilds untereinbezug
+     *                der Skalierung.
+     */
+    public void setHeight(double nheight) {
+        this.height = (int) Math.round(nheight * DisplaySpecs.getScale() * scale);
+    }
+
+    /**
+     * @return zusätzliche Skalierung zur Standartskalierung der Grafik
+     */
+    public double getScale() {
         return scale;
-    }
-
-    /** 
-     * Legt Dimensionen anhand der Bildgröße fest
-     * @param nheight
-     */
-    private void setDimensions(){
-        this.width  = (int)Math.round(image.getWidth()  * DisplaySpecs.getScale() * scale);
-        this.height = (int)Math.round(image.getHeight() * DisplaySpecs.getScale() * scale);
-    }
-
-    /** 
-     * Legt Breite inzeln anhand extra Parameter fest
-     * @param nwidth
-     */
-    public void setWidth(double nwidth){
-        this.width = (int)Math.round(nwidth  * DisplaySpecs.getScale() * scale);
-    }
-
-    /** 
-     * Legt Höhe inzeln anhand extra Parameter fest
-     * @param nheight
-     */
-    public void setHeight(double nheight){
-        this.height = (int)Math.round(nheight * DisplaySpecs.getScale() * scale);
-    }
-    
-    /** 
-     * Zeichnet startend mit dem linken Rand
-     * @param x
-     * @param y
-     * @param g
-     */
-    public void paintNotCenteredx(double x, double y, Graphics g){
-        int nx = (int)(x/2 * DisplaySpecs.getScale());
-        int ny = (int)(y   * DisplaySpecs.getScale());
-        int nwidth = (int)width;
-        int nheight = (int)height;
-        if (visible) {
-            g.drawImage(image, nx, ny - nheight/2, nwidth, nheight, null);
-        }
     }
 }
