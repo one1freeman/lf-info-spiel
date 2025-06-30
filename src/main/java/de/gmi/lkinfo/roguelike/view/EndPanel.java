@@ -35,7 +35,7 @@ public class EndPanel extends AbstractPanel {
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
-        MenuLabel title = new MenuLabel(this.getFont(), "Game Over, Fettsack");
+        MenuLabel title = new MenuLabel(this.getFont(), "Game Over");
         title.setFont(titleFont);
         title.setMaximumSize(new Dimension(screenWidth, screenHeight / 4));
         this.add(title);

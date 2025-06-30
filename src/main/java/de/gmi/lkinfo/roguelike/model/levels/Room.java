@@ -126,7 +126,9 @@ public class Room {
 
                 if (hitbox.collision(curHitbox)) { // Bei Kollision: Schaden verteilen an Projektil und Gegner
                     projectile.receiveDamage(1);
-                    enemy.receiveDamage(projectile.getDamage());
+                    if (projectile.getFriendly()){
+                        enemy.receiveDamage(projectile.getDamage());
+                    }
                 }
             }
 
