@@ -31,7 +31,8 @@ public class GameWindow extends JFrame
     private Room room = null;
     private boolean running = true;
     private boolean gameOver = false;
-    private int waves = -1;
+    private int waves = 0;
+    private boolean transit = false;
 
     public GameWindow() {
         int screenHeight = (int)Toolkit.getDefaultToolkit().getScreenSize().getHeight();
@@ -127,24 +128,63 @@ public class GameWindow extends JFrame
     }
 
     /** 
-     * Updatet Panels, Game-Over-Check und Gegnerwellen
+     * Updatet Panels, Game-Over-Check und Transit/Gegnerwellen
      */
     public void update() {
-        if (room != null){
-            if (!gameOver){
-                if (player.getHealth() <= 0){
-                    endPanel  = new EndPanel(this);
-                    gameOver = true;
-                    showEndPanel();
-                }
-            }
+        if (!gameOver){
+            checkGameOver();
+        }
+        if(!transit){
             if (room.getEnemyCount() == 0){
+                // Setzt transition zu nächstem Raum
+                transit(true);
+            }
+        } else {
+            //Beendet transitionstate, sobald spieler an Tür steht -> nächste Welle geht in nächstem Raum los
+            if(Mathematics.isInBounds(player.getX(), GameBoundaries.doorXMin, GameBoundaries.width) && Mathematics.isInBounds(player.getY(), GameBoundaries.doorYMin, GameBoundaries.doorYMax)){
+                transit(false);
                 waves++;
                 for (int i = 0; i <= waves; i++){
                 room.buildEnemy(Mathematics.randomThreshold(0, GameBoundaries.softXMax), Mathematics.randomThreshold(0, GameBoundaries.softYMax));
                 }
             }
-            currentPanel.update();
+        }
+        //update
+        updateAll();
+    }
+          
+
+    /** 
+     * Überprüft, ob Spiel vorbei und setzt wenn ja den Endscreen
+     */
+    public void checkGameOver(){
+        if (player.getHealth() <= 0){
+            endPanel  = new EndPanel(this);
+            gameOver = true;
+            showEndPanel();
+        }
+    }
+
+    /** 
+     * Updatet das Panel sowie alle Entitäten
+     */
+    public void updateAll(){
+        if(running){
+            room.updateEntities();
+        }
+        currentPanel.update();
+    }
+
+    /** 
+     * Setzt TransitBild und setzt spieler im nächsten Raum an die Eingangstür, sobald Transit wieder vorbei
+     * @param transition
+     */
+    public void transit(boolean transition){
+        transit = transition;
+        gamePanel.setTransit(transition);
+        if(!transition){
+            player.setX(GameBoundaries.softXMin);
+            player.setY(GameBoundaries.height/2);
         }
     }
 
@@ -212,8 +252,9 @@ public class GameWindow extends JFrame
     public void setNew(Player player, Room room){
         this.player = player;
         this.room = room;
-        waves = -1;
+        waves = 0;
         gameOver = false;
+        room.buildEnemy(Mathematics.randomThreshold(0, GameBoundaries.softXMax), Mathematics.randomThreshold(0, GameBoundaries.softYMax));
         initializePanels();
     }
 }

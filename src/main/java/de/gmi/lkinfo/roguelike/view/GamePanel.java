@@ -24,7 +24,6 @@ import javax.swing.JComponent;
 import javax.swing.KeyStroke;
 
 import de.gmi.lkinfo.roguelike.model.entities.Player;
-import de.gmi.lkinfo.roguelike.model.entities.Projectile;
 import de.gmi.lkinfo.roguelike.model.levels.Room;
 import de.gmi.lkinfo.roguelike.util.DisplaySpecs;
 import de.gmi.lkinfo.roguelike.util.Mathematics;
@@ -73,7 +72,7 @@ public class GamePanel extends AbstractPanel {
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
 
         try {
-            this.background = ImageIO.read(new File("src/main/java/de/gmi/lkinfo/roguelike/graphics/background.png"));
+            this.background = ImageIO.read(new File("src/main/java/de/gmi/lkinfo/roguelike/graphics/Arena_rechte_Tür_zu.png"));
         } catch(IOException e) {
             e.printStackTrace();
         }
@@ -212,6 +211,22 @@ public class GamePanel extends AbstractPanel {
     public void update(){
         updateKeys();
         this.repaint();
+    }
+
+    public void setTransit(boolean transit){
+        if(transit){
+            try {
+                this.background = ImageIO.read(new File("src/main/java/de/gmi/lkinfo/roguelike/graphics/Arena_mit_2_offenen_Türen.png"));
+            } catch(IOException e) {
+                e.printStackTrace();
+            }
+        } else if (!transit) {
+            try {
+                this.background = ImageIO.read(new File("src/main/java/de/gmi/lkinfo/roguelike/graphics/Arena_rechte_Tür_zu.png"));
+            } catch(IOException e) {
+                e.printStackTrace();
+            }
+        }
     }
 
 }

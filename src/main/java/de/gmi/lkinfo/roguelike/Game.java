@@ -42,11 +42,7 @@ public class Game implements Runnable
     public void update()
     {
         this.gameWindow.update();
-        if (gameWindow.getRunning() && !gameWindow.getGameOver()){
-        room.updateEntities();
-        }
     }
-
     /** 
      * Setzt Game-Werte fest, für Init und Neustart zu gebrauchen
      * @return Game

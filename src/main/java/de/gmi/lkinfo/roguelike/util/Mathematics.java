@@ -71,4 +71,12 @@ public class Mathematics{
         }
         return value;
     }
+
+    public static boolean isInBounds(double value, double min, double max){
+        if (value < max && value > min){
+            return true;
+        } else{
+            return false;
+        }
+    }
 }
