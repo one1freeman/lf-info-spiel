@@ -10,6 +10,8 @@ import java.awt.GraphicsEnvironment;
 import java.awt.MouseInfo;
 import java.awt.Point;
 import java.awt.event.ActionEvent;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
@@ -83,6 +85,7 @@ public class GamePanel extends AbstractPanel {
 
         //sound.playMusic(1);      //testweise abspielen einer temporären game Musik
         setupKeys();
+        MouseListener();
 
         fps = 0;
     }
@@ -117,6 +120,22 @@ public class GamePanel extends AbstractPanel {
      * (aktuell: W,A,S,D : Spieler bewegen
      *           Space: Spieler greift an in Richtung der Mausposition
      */
+
+     public void MouseListener() {
+        addMouseListener(new MouseAdapter() {
+            @Override
+            public void mousePressed(MouseEvent e) {
+                Point windowLocation = GamePanel.this.getLocationOnScreen();
+                double absoluteMouseX = MouseInfo.getPointerInfo().getLocation().getX();
+                double absoluteMouseY = MouseInfo.getPointerInfo().getLocation().getY();
+
+                double relativeMouseX = absoluteMouseX - (windowLocation.x + player.getX() * scale);
+                double relativeMouseY = absoluteMouseY - (windowLocation.y + player.getY() * scale);
+                player.attack(Mathematics.normalize(new double[]{relativeMouseX, relativeMouseY}));
+            }
+        });
+     }
+
     private void updateKeys() {
         int dx = 0, dy = 0;
         int dY = 0, dX = 0;
@@ -131,19 +150,12 @@ public class GamePanel extends AbstractPanel {
         }
 
         //Q ist nur als temporärer input bis wir was besseres finden
-        if (pressedKeys.contains("Q")) {
+        if (pressedKeys.contains("SPACE")) {
             player.dodge(new double[]{dx, dy});
         }
         
-        if (pressedKeys.contains("SPACE")){
-            Point windowLocation = this.getLocationOnScreen();
-            double absoluteMouseX = MouseInfo.getPointerInfo().getLocation().getX();
-            double absoluteMouseY = MouseInfo.getPointerInfo().getLocation().getY();
+        //if (pressedKeys.contains("F")) {
         
-            double relativeMouseX = absoluteMouseX - (windowLocation.x + player.getX()*scale);
-            double relativeMouseY = absoluteMouseY - (windowLocation.y + player.getY()*scale);
-            player.attack(Mathematics.normalize(new double[]{relativeMouseX, relativeMouseY}));
-        }
     }   
     
     /** 
