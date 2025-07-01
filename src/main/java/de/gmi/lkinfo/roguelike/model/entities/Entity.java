@@ -50,6 +50,7 @@ public abstract class Entity implements DataElement{
             this.setX(xtmp);
             this.setY(ytmp);
         }
+
         //out of bounds überprüfung
         double newX = Mathematics.inBounds(this.getX(), GameBoundaries.softXMin, GameBoundaries.softXMax);
         double newY = Mathematics.inBounds(this.getY(), GameBoundaries.softYMin, GameBoundaries.softYMax);
@@ -57,6 +58,30 @@ public abstract class Entity implements DataElement{
         if (newX != this.getX() || newY != this.getY()){
             this.setX(newX);
             this.setY(newY);
+        }
+    }
+
+    /**
+     * Schaut, ob es an den angegebenen Koordinaten eine Kollsion mit Mobs gibt
+     * @param x
+     * @param y
+     * @return boolean
+     */
+    public boolean willWeCollide(double x, double y){
+        if(room != null){
+            Hitbox tmp = new Hitbox();
+            tmp.setX(x);
+            tmp.setY(y);
+            tmp.setRadius(1);
+            for (int i = 0; i < room.getEnemyCount(); i++) {
+                Enemy enemy = (Enemy) room.getEnemies().get(i);
+                if(enemy.getHitbox().collision(tmp) && !enemy.equals(this)){
+                    return true;
+                }
+            }
+            return false;
+        } else{
+            return false;
         }
     }
 
@@ -69,12 +94,11 @@ public abstract class Entity implements DataElement{
     }
 
     /** 
-     * Schaden nehmen, health im gewollten Bereich halten
+     * Schaden nehmen
      * @param damage
      */
     public void receiveDamage(int damage){
         this.health -= damage;
-        this.health = (int)Mathematics.inBounds(health, 0, maxHealth);
 
     }
 
@@ -101,31 +125,6 @@ public abstract class Entity implements DataElement{
         en = null;
         System.gc();
     }
-    
-    /** 
-     * Schaut, ob es an den angegebenen Koordinaten eine Kollsion mit Mobs gibt
-     * @param x
-     * @param y
-     * @return boolean
-     */
-    public boolean willWeCollide(double x, double y){
-        if(room != null){
-            Hitbox tmp = new Hitbox();
-            tmp.setX(x);
-            tmp.setY(y);
-            tmp.setRadius(1);
-            for (int i = 0; i < room.getEnemyCount(); i++) {
-                Enemy enemy = (Enemy) room.getEnemies().get(i);
-                if(enemy.getHitbox().collision(tmp) && !enemy.equals(this)){
-                    return true;
-                }
-            }
-            return false;
-        } else{
-            return false;
-        }
-    }
-
     
     /** 
      * X-Getter
@@ -210,15 +209,6 @@ public abstract class Entity implements DataElement{
         this.hitbox.setRadius(width/2);
     }
 
-    
-    /** 
-     * Raum-setzer
-     * @param room
-     */
-    public void setRoom(Room room){
-        this.room = room;
-    }
-
     /** 
      * Aktiviert Entity
      * @param enabled
@@ -227,6 +217,16 @@ public abstract class Entity implements DataElement{
         this.enabled = enabled;
         graphics.setVisible(enabled);
     }
+
+    /**
+     * Raum-setzer
+     * @param room
+     */
+    public void setRoom(Room room){
+        this.room = room;
+    }
+
+
 
     //folgende Methoden müssen nach gebrauch angepasst werden
     public void print(){}

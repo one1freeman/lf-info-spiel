@@ -94,7 +94,7 @@ public class GamePanel extends AbstractPanel {
         InputMap im = getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW); // Changed for better focus handling
         ActionMap am = getActionMap();
 
-        String[] keys = {"W", "A", "S", "D", "UP", "DOWN", "LEFT", "RIGHT", "SPACE"};
+        String[] keys = {"W", "A", "S", "D", "UP", "DOWN", "LEFT", "RIGHT", "SPACE", "Q"};
         for (String key : keys) {
             im.put(KeyStroke.getKeyStroke("pressed " + key), key + "pressed");
             im.put(KeyStroke.getKeyStroke("released " + key), key + "released");
@@ -128,6 +128,11 @@ public class GamePanel extends AbstractPanel {
 
         if (dx != 0 || dy != 0) {
             player.move(new double[]{dx, dy});
+        }
+
+        //Q ist nur als temporärer input bis wir was besseres finden
+        if (pressedKeys.contains("Q")) {
+            player.dodge(new double[]{dx, dy});
         }
         
         if (pressedKeys.contains("SPACE")){
