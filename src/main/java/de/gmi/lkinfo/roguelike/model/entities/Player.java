@@ -53,16 +53,25 @@ public class Player extends Character
         direction = Mathematics.normalize(direction);
         //entity bewegen
         if(!dodging) {
-            setX(x += direction[0] * speed);
-            setY(y += direction[1] * speed);
+            double xtmp = (x + direction[0] * speed);
+            double ytmp = (y + direction[1] * speed);
+            //überprufen, ob an der stelle ein mob steht
+            if(!willWeCollide(xtmp, ytmp)){
+                this.setX(xtmp);
+                this.setY(ytmp);
+            }
+
         } else {
-            //konstante geschwindigkeit während des dodges
+            /*
+            *konstante geschwindigkeit während des dodges
+            *kann durch gegner Dodgen + wird bestraft wenn dodge im Gegner endet :)
+            */
             setX(x += dodgeDirection[0]);
             setY(y += dodgeDirection[1]);
         }
         //out of bounds überprüfung
-        double newX = Mathematics.inBounds(getX(), GameBoundaries.softXMin, GameBoundaries.softXMax);
-        double newY = Mathematics.inBounds(getY(), GameBoundaries.softYMin, GameBoundaries.softYMax);
+        double newX = Mathematics.inBounds(this.getX(), GameBoundaries.softXMin, GameBoundaries.softXMax);
+        double newY = Mathematics.inBounds(this.getY(), GameBoundaries.softYMin, GameBoundaries.softYMax);
 
         if (newX != this.getX() || newY != this.getY()){
             this.setX(newX);
