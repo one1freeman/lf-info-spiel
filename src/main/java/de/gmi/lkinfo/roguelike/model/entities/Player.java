@@ -86,10 +86,6 @@ public class Player extends Character
             this.health -= damage;
             this.health = (int)Mathematics.inBounds(health, 0, maxHealth);
         }
-
-        if(this.health>maxHealth){
-            this.health = this.maxHealth;
-        }
     }
 
     //setzt die dodgerichtung fest
