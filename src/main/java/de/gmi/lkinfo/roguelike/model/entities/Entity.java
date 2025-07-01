@@ -99,7 +99,7 @@ public abstract class Entity implements DataElement{
      */
     public void receiveDamage(int damage){
         this.health -= damage;
-
+        this.health = (int)Mathematics.inBounds(health, 0, maxHealth);
     }
 
     /** 

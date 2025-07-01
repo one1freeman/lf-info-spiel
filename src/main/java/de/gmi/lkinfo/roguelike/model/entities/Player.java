@@ -84,6 +84,7 @@ public class Player extends Character
     public void receiveDamage(int damage){
         if(!dodging) {
             this.health -= damage;
+            this.health = (int)Mathematics.inBounds(health, 0, maxHealth);
         }
     }
 
