@@ -1,5 +1,6 @@
 package de.gmi.lkinfo.roguelike.model.levels;
 
+import de.gmi.lkinfo.roguelike.model.entities.AlpacaTear;
 import de.gmi.lkinfo.roguelike.model.entities.Enemy;
 import de.gmi.lkinfo.roguelike.model.entities.Hitbox;
 import de.gmi.lkinfo.roguelike.model.entities.Player;
@@ -12,6 +13,7 @@ import java.awt.*;
 import java.util.ArrayList;
 
 import de.gmi.lkinfo.roguelike.util.DisplaySpecs;
+import de.gmi.lkinfo.roguelike.util.Mathematics;
 
 public class Room {
     private List enemies;
@@ -125,8 +127,8 @@ public class Room {
                 Hitbox curHitbox = enemy.getHitbox();
 
                 if (hitbox.collision(curHitbox)) { // Bei Kollision: Schaden verteilen an Projektil und Gegner
-                    projectile.receiveDamage(1);
                     if (projectile.getFriendly()){
+                        projectile.receiveDamage(1);
                         enemy.receiveDamage(projectile.getDamage());
                     }
                 }
@@ -137,7 +139,7 @@ public class Room {
                 player.receiveDamage(projectile.getDamage());
             }
 
-            if (!projectile.update()) { // entfernt Tote enemies
+            if (!projectile.update()) { // entfernt Projectiles
                 removables.add(i);
             }
         }
@@ -157,19 +159,20 @@ public class Room {
         for (int i = 0; i < getEnemyCount(); i++) {
             Enemy enemy = (Enemy) enemies.get(i);
 
-            if (!enemy.update(player)) { // entfernt Tote Gegner
+            if (!enemy.update(player)) { // entfernt Tote Gegner, und droppt mit gewisser chance Tränen
                 removables.add(i);
+                if(Mathematics.chance(0.5)){
+                    insertProjectile(new AlpacaTear(enemy.getX(), enemy.getY()));
+                }
             }
 
-        if (enemy.getHitbox().collision(player.getHitbox())) {
-            if (System.currentTimeMillis() - lastScratch > 2500){
-                lastScratch = System.currentTimeMillis();
-                player.receiveDamage(10);
-                SoundManager.getInstance().playSoundeffect(0);
+            if (enemy.getHitbox().collision(player.getHitbox())) {
+                if (System.currentTimeMillis() - lastScratch > 2500){
+                    lastScratch = System.currentTimeMillis();
+                    player.receiveDamage(10);
+                    SoundManager.getInstance().playSoundeffect(0);
+                }
             }
-        }
-        
-        
         }
 
         for (int i = 0; i < removables.size(); i++) {
@@ -188,6 +191,7 @@ public class Room {
         Player player = new Player();
         player.setX(x);
         player.setY(y);
+        player.setRoom(this);
         return player;
     }
 
@@ -205,6 +209,7 @@ public class Room {
         enemy.setX(x);
         enemy.setY(y);
         enemy.setWeapon(new Weapon(1, 500, 5, this, false));
+        enemy.setRoom(this);
         insertEnemy(enemy);
     }
 }

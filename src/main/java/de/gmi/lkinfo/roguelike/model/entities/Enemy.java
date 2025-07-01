@@ -1,5 +1,6 @@
 package de.gmi.lkinfo.roguelike.model.entities;
 
+import de.gmi.lkinfo.roguelike.model.levels.Room;
 import de.gmi.lkinfo.roguelike.util.Mathematics;
 
 public class Enemy extends Character

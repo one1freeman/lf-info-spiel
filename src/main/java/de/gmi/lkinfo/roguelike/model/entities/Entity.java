@@ -41,8 +41,13 @@ public abstract class Entity implements DataElement{
         //mitgegebener vektor auf einheitslänge 1 reduzieren
         direction = Mathematics.normalize(direction);
         //entity bewegen
-        setX(x += direction[0] * speed);
-        setY(y += direction[1] * speed);
+        double xtmp = (x + direction[0] * speed);
+        double ytmp = (y + direction[1] * speed);
+        //überprufen, ob an der stelle ein mob steht
+        if(!willWeCollide(xtmp, ytmp)){
+            this.setX(xtmp);
+            this.setY(ytmp);
+        }
         //out of bounds überprüfung
         double newX = Mathematics.inBounds(getX(), GameBoundaries.softXMin, GameBoundaries.softXMax);
         double newY = Mathematics.inBounds(getY(), GameBoundaries.softYMin, GameBoundaries.softYMax);

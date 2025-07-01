@@ -72,8 +72,29 @@ public class Mathematics{
         return value;
     }
 
+    /** 
+     * Überprüft, ob sich ein Wert in einem Bereich befindet
+     * @param value
+     * @param min
+     * @param max
+     * @return boolean
+     */
     public static boolean isInBounds(double value, double min, double max){
         if (value < max && value > min){
+            return true;
+        } else{
+            return false;
+        }
+    }
+
+    /** 
+     * Gibt mit angegebener chance(0-1) true aus, sonst false
+     * @param chance
+     * @return boolean
+     */
+    public static boolean chance (double chance){
+        chance = inBounds(chance, 0, 1);
+        if(chance > Math.random()){
             return true;
         } else{
             return false;

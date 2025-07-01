@@ -4,7 +4,6 @@ import de.gmi.lkinfo.roguelike.model.levels.Room;
 public abstract class Character extends Entity // "Figur", aus Konsistenzgründen auf Englisch
 {
     protected Weapon weapon;
-    private Room room;
     
     public Character()
     {   
