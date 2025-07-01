@@ -41,7 +41,7 @@ public abstract class Entity implements DataElement{
         //mitgegebener vektor auf einheitslänge 1 reduzieren
         direction = Mathematics.normalize(direction);
         //entity bewegen
-        setX(x + direction[0] * speed);
+        setX(x += direction[0] * speed);
         setY(y += direction[1] * speed);
         //out of bounds überprüfung
         double newX = Mathematics.inBounds(getX(), GameBoundaries.softXMin, GameBoundaries.softXMax);
