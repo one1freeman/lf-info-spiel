@@ -5,6 +5,10 @@ public class Hitbox {
     private double x;
     private double y;
     private double radius;
+    private double minX;
+    private double minY;
+    private double maxX;
+    private double maxY;
 
 
     public Hitbox() {
@@ -16,25 +20,28 @@ public class Hitbox {
     
     /** 
      * Kollisions-Check
-     * @author Miles
      * @param target
      * @return boolean
      */
     public boolean collision(Hitbox target) {
         //Kollision zwischen zwei Hitboxen wird untersucht
-        
+
         double targetX = target.getX();
         double targetY = target.getY();
         double targetRadius = target.getRadius();
+        double targetMinX = targetX - targetRadius;
+        double targetMinY = targetY - targetRadius;
+        double targetMaxX = targetX + targetRadius;
+        double targetMaxY = targetY + targetRadius;
         
-        //Kollision findet statt, wenn nach Satz des Pythagoras:
-        // x Distanz der Objekte zum quadrat + y Distanz der Objekte zum quadrat kleiner gleich Summe der Radien zum Quadrat ist 
+        //checke overlap der Hitboxxen
         
-        if (Math.pow((targetX-this.x), 2) + Math.pow(targetY-this.y, 2) <= Math.pow(this.radius+targetRadius, 2)) {
-            return true;
-        }
-        return false;
+        boolean overlapX = minX < targetMaxX && maxX > targetMinX;
+        boolean overlapY = minY < targetMaxY && maxY > targetMinY;
+
+        return overlapX && overlapY;
     }
+    
     
     /** 
      * X-Getter
@@ -66,6 +73,8 @@ public class Hitbox {
      */
     public void setX(double x){
         this.x = x;
+        minX = x-radius;
+        maxX = x+radius;
     }
     
     /** 
@@ -74,9 +83,12 @@ public class Hitbox {
      */
     public void setY(double y){
         this.y = y;
+        minY = y-radius;
+        maxY = y+radius;
     }
 
-    /** Radius-Setzer
+    /** 
+     * Radius-Setzer
      * @param radius
      */
     public void setRadius(double radius) {

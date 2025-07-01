@@ -56,9 +56,12 @@ public class Player extends Character
             double xtmp = (x + direction[0] * speed);
             double ytmp = (y + direction[1] * speed);
             //überprufen, ob an der stelle ein mob steht
-            if(!willWeCollide(xtmp, ytmp)){
+            if(!willWeCollide(xtmp, ytmp, 1)){
                 this.setX(xtmp);
                 this.setY(ytmp);
+            } else{
+                this.setX(x);
+                this.setY(y);
             }
 
         } else {

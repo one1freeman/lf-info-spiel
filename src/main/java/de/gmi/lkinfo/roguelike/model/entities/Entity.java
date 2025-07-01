@@ -6,7 +6,7 @@ import de.gmi.lkinfo.roguelike.model.levels.Room;
 import de.gmi.lkinfo.roguelike.util.GameBoundaries;
 import de.gmi.lkinfo.roguelike.util.Mathematics;
 import de.gmi.lkinfo.roguelike.util.list.DataElement;
-import de.gmi.lkinfo.roguelike.view.GraphicsEntity;        
+import de.gmi.lkinfo.roguelike.view.GraphicsEntity;   
 
 public abstract class Entity implements DataElement{
     protected double x;
@@ -32,7 +32,6 @@ public abstract class Entity implements DataElement{
         this.y = 300;
         this.health = 1;
         this.speed = 1;
-        this.setWidth(201);
     }
 
     
@@ -47,9 +46,12 @@ public abstract class Entity implements DataElement{
         double xtmp = (x + direction[0] * speed);
         double ytmp = (y + direction[1] * speed);
         //überprufen, ob an der stelle ein mob steht
-        if(!willWeCollide(xtmp, ytmp)){
+        if(!willWeCollide(xtmp, ytmp,1)){
             this.setX(xtmp);
             this.setY(ytmp);
+        } else{
+            this.setX(x);
+            this.setY(y);
         }
 
         //out of bounds überprüfung
@@ -68,15 +70,16 @@ public abstract class Entity implements DataElement{
      * @param y
      * @return boolean
      */
-    public boolean willWeCollide(double x, double y){
+    public boolean willWeCollide(double x, double y, double scale){
         if(room != null){
             Hitbox tmp = new Hitbox();
             tmp.setX(x);
             tmp.setY(y);
-            tmp.setRadius(1);
-            for (int i = 0; i < room.getEnemyCount(); i++) {
-                Enemy enemy = (Enemy) room.getEnemies().get(i);
-                if(enemy.getHitbox().collision(tmp) && !enemy.equals(this)){
+            tmp.setRadius((width*scale)/2);
+            for (int i = 0; i < room.getCharacterCount(); i++){
+                Entity en =  (Entity) room.getCharacters().get(i);
+                if(en.getHitbox().collision(tmp) && !en.equals(this)){
+                    System.out.println("collision");
                     return true;
                 }
             }
@@ -167,6 +170,14 @@ public abstract class Entity implements DataElement{
     }
 
     /** 
+     * Breiten-Getter
+     * @return double
+     */
+    public double getWidth(){
+        return width;
+    }
+
+    /** 
      * X-Setzer
      * @param x
      */
@@ -206,8 +217,8 @@ public abstract class Entity implements DataElement{
      * @param width
      */
     public void setWidth(double width) {
-        this.width = width;
-        this.hitbox.setRadius(width/2);
+        this.width = width/2;
+        this.hitbox.setRadius(this.width/2);
     }
 
     /** 

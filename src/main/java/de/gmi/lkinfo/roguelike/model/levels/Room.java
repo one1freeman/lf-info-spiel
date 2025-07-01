@@ -12,11 +12,14 @@ import de.gmi.lkinfo.roguelike.view.SoundManager;
 import java.awt.*;
 import java.util.ArrayList;
 
+import de.gmi.lkinfo.roguelike.model.entities.Entity;
+import de.gmi.lkinfo.roguelike.util.GameBoundaries;
 import de.gmi.lkinfo.roguelike.util.Mathematics;
 
 public class Room {
     private List enemies;
     private List projectiles;
+    private List characters;
 
     private Player player;
     private long lastScratch = 0;
@@ -24,6 +27,7 @@ public class Room {
     public Room() {
         enemies = new List();
         projectiles = new List();
+        characters = new List();
         this.player = buildStandardPlayer(600, 400);
     }
 
@@ -41,6 +45,7 @@ public class Room {
      */
     public void insertEnemy(Enemy enemy) {
         enemies.addEnd(enemy);
+        characters.addEnd(enemy);
     }
 
     /** 
@@ -59,6 +64,21 @@ public class Room {
         return enemies;
     }
 
+    /** 
+     * Spuckt die Charakter-Liste aus
+     * @return List
+     */
+    public List getCharacters(){
+        return characters;
+    }
+
+    /** 
+     * Wie viele Charaktere?
+     * @return int
+     */
+    public int getCharacterCount(){
+        return characters.getLength();
+    }
     /** 
      * Wie viele Gegner sind hier?
      * @return int
@@ -159,19 +179,19 @@ public class Room {
      * Gegner updaten
      */
     private void updateEnemies() {
-        ArrayList<Integer> removables = new ArrayList<Integer>();
+        ArrayList<Entity> removables = new ArrayList<Entity>();
 
         for (int i = 0; i < getEnemyCount(); i++) {
             Enemy enemy = (Enemy) enemies.get(i);
 
             if (!enemy.update(player)) { // entfernt Tote Gegner, und droppt mit gewisser chance Tränen
-                removables.add(i);
+                removables.add(enemy);
                 if(Mathematics.chance(0.5)){
                     insertProjectile(new AlpacaTear(enemy.getX(), enemy.getY()));
                 }
             }
 
-            if (enemy.getHitbox().collision(player.getHitbox())) {
+            if (Mathematics.getVectorLength(enemy.getX(), enemy.getY(), player.getX(), player.getY()) < player.getWidth()) {
                 if (System.currentTimeMillis() - lastScratch > 2500){
                     lastScratch = System.currentTimeMillis();
                     enemy.setMeele(true);
@@ -185,8 +205,9 @@ public class Room {
         }
 
         for (int i = 0; i < removables.size(); i++) {
-            int index = removables.get(i);
-            enemies.remove(index);
+            Entity index = removables.get(i);
+            enemies.removeDElement(index);
+            characters.removeDElement(index);
         }
     }
 
@@ -201,6 +222,7 @@ public class Room {
         player.setX(x);
         player.setY(y);
         player.setRoom(this);
+        characters.addEnd(player);
         return player;
     }
 
@@ -212,11 +234,15 @@ public class Room {
      */
     public void buildEnemy(int x, int y) {
         Enemy enemy = new Enemy();
+        if(enemy.willWeCollide(x, y, 3)){
+            buildEnemy(Mathematics.randomThreshold(0, GameBoundaries.softXMax), Mathematics.randomThreshold(0, GameBoundaries.softYMax));
+            return;
+        }
+        enemy.setX(x);
+        enemy.setY(y);
         enemy.setSpeed(3);
         enemy.setWidth(150);
         enemy.setHealth(3);
-        enemy.setX(x);
-        enemy.setY(y);
         if(Mathematics.chance(0.5)){
             int random = Mathematics.randomThreshold(1, 5);
             enemy.setWeapon(new Weapon(random, random, 5, this, false));

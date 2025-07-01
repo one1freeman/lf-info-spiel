@@ -72,6 +72,7 @@ public class Mathematics{
         return value;
     }
 
+    
     /** 
      * Überprüft, ob sich ein Wert in einem Bereich befindet
      * @param value
@@ -80,12 +81,13 @@ public class Mathematics{
      * @return boolean
      */
     public static boolean isInBounds(double value, double min, double max){
-        if (value < max && value > min){
+        if (value <= max && value >= min){
             return true;
-        } else{
-            return false;
         }
+        return false;
+
     }
+    
 
     /** 
      * Gibt mit angegebener chance(0-1) true aus, sonst false
@@ -99,5 +101,20 @@ public class Mathematics{
         } else{
             return false;
         }
+    }
+
+    /** 
+     * Gibt die Vektorlänge zwischen zwei angegebenen Punkten an
+     * @param x
+     * @param y
+     * @param targetX
+     * @param targetY
+     * @return double
+     */
+    public static double getVectorLength(double x, double y, double targetX, double targetY){
+            double diffx = targetX - x;
+            double diffy = targetY - y;
+            double vectorLength = Math.sqrt(diffx * diffx + diffy * diffy);
+            return vectorLength;
     }
 }
