@@ -12,7 +12,6 @@ import de.gmi.lkinfo.roguelike.view.SoundManager;
 import java.awt.*;
 import java.util.ArrayList;
 
-import de.gmi.lkinfo.roguelike.util.DisplaySpecs;
 import de.gmi.lkinfo.roguelike.util.Mathematics;
 
 public class Room {
