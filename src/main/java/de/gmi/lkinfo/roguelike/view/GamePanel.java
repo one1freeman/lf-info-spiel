@@ -39,10 +39,10 @@ public class GamePanel extends AbstractPanel {
     private final GraphicsEntity healthBar;
     private final GraphicsEntity health;
     private SoundManager sound;
-    private int healthBarx = 100;
-    private int healthBary = 50;
-    private int healthBarScale = 2;
-    private double widthParam = 86.5;
+    private static int HEALTHBAR_X = 15;
+    private static int HEALTHBAR_Y = 25;
+    private static int HEALTH_BAR_SCALE = 2;
+    private static double WIDTH_PARAM = 88;
 
     private int fps;
 
@@ -60,13 +60,13 @@ public class GamePanel extends AbstractPanel {
         healthBar = new GraphicsEntity();
         healthBar.setImage("Healthbarempty.png");
         healthBar.setVisible(true);
-        healthBar.setScale(healthBarScale);
+        healthBar.setScale(HEALTH_BAR_SCALE);
         health = new GraphicsEntity();
         health.setImage("Rot.png");
         health.setVisible(true);
-        health.setScale(healthBarScale);
+        health.setScale(HEALTH_BAR_SCALE);
         health.setHeight(7);
-        health.setWidth(widthParam);
+        health.setWidth(WIDTH_PARAM);
         sound = new SoundManager();
 
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
@@ -161,9 +161,10 @@ public class GamePanel extends AbstractPanel {
      */
     public void paintHealthBar(Graphics g)
     {
-        health.setWidth(widthParam * ((double)player.getHealth()/(double)player.getmaxHealth()));
-        healthBar.paintCenter(healthBarx,healthBary,g);
-        health.paintLeftEdge(healthBarx * 0.27, healthBary * 0.98, g);
+        double displayScale = DisplaySpecs.getScale();
+        health.setWidth(WIDTH_PARAM * ((double)player.getHealth()/(double)player.getmaxHealth()));
+        healthBar.paintLeftEdge(HEALTHBAR_X*displayScale, HEALTHBAR_Y*displayScale, g);
+        health.paintLeftEdge((HEALTHBAR_X + 17.5)*displayScale, HEALTHBAR_Y*displayScale, g);
     }
 
     /** 
