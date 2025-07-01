@@ -2,6 +2,7 @@ package de.gmi.lkinfo.roguelike.model.entities;
 
 import java.awt.Graphics;
 
+import de.gmi.lkinfo.roguelike.model.levels.Room;
 import de.gmi.lkinfo.roguelike.util.GameBoundaries;
 import de.gmi.lkinfo.roguelike.util.Mathematics;
 import de.gmi.lkinfo.roguelike.util.list.DataElement;
@@ -15,6 +16,7 @@ public abstract class Entity implements DataElement{
     protected int speed;
     protected double width;
     protected boolean enabled;
+    protected Room room;
 
     protected Hitbox hitbox;
     
@@ -41,11 +43,16 @@ public abstract class Entity implements DataElement{
         //mitgegebener vektor auf einheitslänge 1 reduzieren
         direction = Mathematics.normalize(direction);
         //entity bewegen
-        setX(x + direction[0] * speed);
-        setY(y += direction[1] * speed);
+        double xtmp = (x + direction[0] * speed);
+        double ytmp = (y + direction[1] * speed);
+        //überprufen, ob an der stelle ein mob steht
+        if(!willWeCollide(xtmp, ytmp)){
+            this.setX(xtmp);
+            this.setY(ytmp);
+        }
         //out of bounds überprüfung
-        double newX = Mathematics.inBounds(getX(), GameBoundaries.softXMin, GameBoundaries.softXMax);
-        double newY = Mathematics.inBounds(getY(), GameBoundaries.softYMin, GameBoundaries.softYMax);
+        double newX = Mathematics.inBounds(this.getX(), GameBoundaries.softXMin, GameBoundaries.softXMax);
+        double newY = Mathematics.inBounds(this.getY(), GameBoundaries.softYMin, GameBoundaries.softYMax);
 
         if (newX != this.getX() || newY != this.getY()){
             this.setX(newX);
@@ -94,6 +101,31 @@ public abstract class Entity implements DataElement{
         en = null;
         System.gc();
     }
+    
+    /** 
+     * Schaut, ob es an den angegebenen Koordinaten eine Kollsion mit Mobs gibt
+     * @param x
+     * @param y
+     * @return boolean
+     */
+    public boolean willWeCollide(double x, double y){
+        if(room != null){
+            Hitbox tmp = new Hitbox();
+            tmp.setX(x);
+            tmp.setY(y);
+            tmp.setRadius(1);
+            for (int i = 0; i < room.getEnemyCount(); i++) {
+                Enemy enemy = (Enemy) room.getEnemies().get(i);
+                if(enemy.getHitbox().collision(tmp) && !enemy.equals(this)){
+                    return true;
+                }
+            }
+            return false;
+        } else{
+            return false;
+        }
+    }
+
     
     /** 
      * X-Getter
@@ -176,6 +208,15 @@ public abstract class Entity implements DataElement{
     public void setWidth(double width) {
         this.width = width;
         this.hitbox.setRadius(width/2);
+    }
+
+    
+    /** 
+     * Raum-setzer
+     * @param room
+     */
+    public void setRoom(Room room){
+        this.room = room;
     }
 
     /** 

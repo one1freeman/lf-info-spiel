@@ -191,6 +191,7 @@ public class Room {
         Player player = new Player();
         player.setX(x);
         player.setY(y);
+        player.setRoom(this);
         return player;
     }
 
@@ -208,6 +209,7 @@ public class Room {
         enemy.setX(x);
         enemy.setY(y);
         enemy.setWeapon(new Weapon(1, 500, 5, this, false));
+        enemy.setRoom(this);
         insertEnemy(enemy);
     }
 }
