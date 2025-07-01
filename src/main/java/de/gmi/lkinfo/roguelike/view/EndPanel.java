@@ -40,7 +40,7 @@ public class EndPanel extends AbstractPanel {
         title.setMaximumSize(new Dimension(screenWidth, screenHeight / 4));
         this.add(title);
 
-        MenuLabel waves = new MenuLabel(this.getFont(), "You survived " + window.getWaves() + " waves");
+        MenuLabel waves = new MenuLabel(this.getFont(), "You survived " + window.getWaves() + " rooms");
         waves.setFont(buttonFont);
         waves.setMaximumSize(new Dimension(screenWidth, screenHeight / 4));
         this.add(waves);
