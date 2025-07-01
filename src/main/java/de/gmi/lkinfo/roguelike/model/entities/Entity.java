@@ -17,6 +17,7 @@ public abstract class Entity implements DataElement{
     protected double width;
     protected boolean enabled;
     protected Room room;
+    protected long lastMeeele;
 
     protected Hitbox hitbox;
     
@@ -225,7 +226,6 @@ public abstract class Entity implements DataElement{
     public void setRoom(Room room){
         this.room = room;
     }
-
 
 
     //folgende Methoden müssen nach gebrauch angepasst werden

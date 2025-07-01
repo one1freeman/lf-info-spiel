@@ -107,4 +107,12 @@ public class Player extends Character
             dodging = false;
         }
     }
+
+    public void setMeele(boolean meele){
+        if(meele){
+            setWidth(graphics.setImage("3.png"));
+        } else{
+            setWidth(graphics.setImage("3.png"));
+        }
+    }
 }

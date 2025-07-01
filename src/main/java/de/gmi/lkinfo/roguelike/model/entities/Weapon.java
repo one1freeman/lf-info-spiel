@@ -11,9 +11,9 @@ public class Weapon
     private Room room;
     private boolean friendly;
 
-    public Weapon(int damage, int coolDown, int speed, Room room, boolean friendly){
+    public Weapon(int damage, double coolDown, int speed, Room room, boolean friendly){
         this.damage = damage;
-        this.coolDown = coolDown;
+        this.coolDown = (int)(coolDown*1000);
         this.speed = speed;
         this.room = room;
         this.friendly = friendly;
