@@ -131,15 +131,13 @@ public class Room {
                 Enemy enemy = (Enemy) enemies.get(j);
                 Hitbox curHitbox = enemy.getHitbox();
 
-                if (hitbox.collision(curHitbox)) { // Bei Kollision: Schaden verteilen an Projektil und Gegner
-                    if (projectile.getFriendly()){
-                        projectile.receiveDamage(1);
-                        enemy.receiveDamage(projectile.getDamage());
-                    }
+                if (hitbox.collision(curHitbox) && projectile.getFriendly()) { // Bei Kollision: Schaden verteilen an Projektil und Gegner
+                    projectile.receiveDamage(1);
+                    enemy.receiveDamage(projectile.getDamage());
                 }
             }
 
-            if (hitbox.collision(player.getHitbox())) { // Kollision mit Spieler überprüfen
+            if (hitbox.collision(player.getHitbox()) && !projectile.getFriendly()) { // Kollision mit Spieler überprüfen
                 projectile.receiveDamage(1);
                 player.receiveDamage(projectile.getDamage());
             }
