@@ -13,7 +13,7 @@ public class Weapon
 
     public Weapon(int damage, double coolDown, int speed, Room room, boolean friendly){
         this.damage = damage;
-        this.coolDown = (int)coolDown*1000;
+        this.coolDown = (int)(coolDown*1000);
         this.speed = speed;
         this.room = room;
         this.friendly = friendly;

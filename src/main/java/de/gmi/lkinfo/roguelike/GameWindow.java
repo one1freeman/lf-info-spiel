@@ -142,6 +142,7 @@ public class GameWindow extends JFrame
         } else {
             //Beendet transitionstate, sobald spieler an Tür steht -> nächste Welle geht in nächstem Raum los
             if(Mathematics.isInBounds(player.getX(), GameBoundaries.doorXMin, GameBoundaries.width) && Mathematics.isInBounds(player.getY(), GameBoundaries.doorYMin, GameBoundaries.doorYMax)){
+                room.clearProjectiles();
                 transit(false);
                 waves++;
                 for (int i = 0; i <= waves; i++){
@@ -182,7 +183,6 @@ public class GameWindow extends JFrame
     public void transit(boolean transition){
         transit = transition;
         gamePanel.setTransit(transition);
-        room.clearProjectiles();
         if(!transition){
             player.setX(GameBoundaries.softXMin);
             player.setY(GameBoundaries.height/2);
