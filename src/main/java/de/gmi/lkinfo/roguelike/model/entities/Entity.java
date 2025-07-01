@@ -62,11 +62,12 @@ public abstract class Entity implements DataElement{
     }
 
     /** 
-     * Schaden nehmen
+     * Schaden nehmen, health im gewollten Bereich halten
      * @param damage
      */
     public void receiveDamage(int damage){
         this.health -= damage;
+        this.health = (int)Mathematics.inBounds(health, 0, maxHealth);
 
     }
 
