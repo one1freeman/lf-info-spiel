@@ -42,7 +42,7 @@ public class GamePanel extends AbstractPanel {
     private int healthBarx = 100;
     private int healthBary = 50;
     private int healthBarScale = 2;
-    private double widthParam = 90.75;
+    private double widthParam = 86.5;
 
     private int fps;
 
@@ -65,7 +65,7 @@ public class GamePanel extends AbstractPanel {
         health.setImage("Rot.png");
         health.setVisible(true);
         health.setScale(healthBarScale);
-        health.setHeight(6);
+        health.setHeight(7);
         health.setWidth(widthParam);
         sound = new SoundManager();
 
@@ -163,7 +163,7 @@ public class GamePanel extends AbstractPanel {
     {
         health.setWidth(widthParam * ((double)player.getHealth()/(double)player.getmaxHealth()));
         healthBar.paintCenter(healthBarx,healthBary,g);
-        health.paintLeftEdge(healthBarx * 0.18, healthBary * 0.72, g);
+        health.paintLeftEdge(healthBarx * 0.27, healthBary * 0.98, g);
     }
 
     /** 
