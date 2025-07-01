@@ -10,6 +10,8 @@ import java.awt.GraphicsEnvironment;
 import java.awt.MouseInfo;
 import java.awt.Point;
 import java.awt.event.ActionEvent;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
@@ -39,10 +41,10 @@ public class GamePanel extends AbstractPanel {
     private final GraphicsEntity healthBar;
     private final GraphicsEntity health;
     private SoundManager sound;
-    private int healthBarx = 100;
-    private int healthBary = 50;
-    private int healthBarScale = 2;
-    private double widthParam = 86.5;
+    private static int HEALTHBAR_X = 15;
+    private static int HEALTHBAR_Y = 25;
+    private static int HEALTH_BAR_SCALE = 2;
+    private static double WIDTH_PARAM = 88;
 
     private int fps;
 
@@ -60,13 +62,13 @@ public class GamePanel extends AbstractPanel {
         healthBar = new GraphicsEntity();
         healthBar.setImage("Healthbarempty.png");
         healthBar.setVisible(true);
-        healthBar.setScale(healthBarScale);
+        healthBar.setScale(HEALTH_BAR_SCALE);
         health = new GraphicsEntity();
         health.setImage("Rot.png");
         health.setVisible(true);
-        health.setScale(healthBarScale);
+        health.setScale(HEALTH_BAR_SCALE);
         health.setHeight(7);
-        health.setWidth(widthParam);
+        health.setWidth(WIDTH_PARAM);
         sound = new SoundManager();
 
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
@@ -83,6 +85,7 @@ public class GamePanel extends AbstractPanel {
 
         //sound.playMusic(1);      //testweise abspielen einer temporären game Musik
         setupKeys();
+        MouseListener();
 
         fps = 0;
     }
@@ -117,6 +120,22 @@ public class GamePanel extends AbstractPanel {
      * (aktuell: W,A,S,D : Spieler bewegen
      *           Space: Spieler greift an in Richtung der Mausposition
      */
+
+     public void MouseListener() {
+        addMouseListener(new MouseAdapter() {
+            @Override
+            public void mousePressed(MouseEvent e) {
+                Point windowLocation = GamePanel.this.getLocationOnScreen();
+                double absoluteMouseX = MouseInfo.getPointerInfo().getLocation().getX();
+                double absoluteMouseY = MouseInfo.getPointerInfo().getLocation().getY();
+
+                double relativeMouseX = absoluteMouseX - (windowLocation.x + player.getX() * scale);
+                double relativeMouseY = absoluteMouseY - (windowLocation.y + player.getY() * scale);
+                player.attack(Mathematics.normalize(new double[]{relativeMouseX, relativeMouseY}));
+            }
+        });
+     }
+
     private void updateKeys() {
         int dx = 0, dy = 0;
         int dY = 0, dX = 0;
@@ -131,19 +150,12 @@ public class GamePanel extends AbstractPanel {
         }
 
         //Q ist nur als temporärer input bis wir was besseres finden
-        if (pressedKeys.contains("Q")) {
+        if (pressedKeys.contains("SPACE")) {
             player.dodge(new double[]{dx, dy});
         }
         
-        if (pressedKeys.contains("SPACE")){
-            Point windowLocation = this.getLocationOnScreen();
-            double absoluteMouseX = MouseInfo.getPointerInfo().getLocation().getX();
-            double absoluteMouseY = MouseInfo.getPointerInfo().getLocation().getY();
+        //if (pressedKeys.contains("F")) {
         
-            double relativeMouseX = absoluteMouseX - (windowLocation.x + player.getX()*scale);
-            double relativeMouseY = absoluteMouseY - (windowLocation.y + player.getY()*scale);
-            player.attack(Mathematics.normalize(new double[]{relativeMouseX, relativeMouseY}));
-        }
     }   
     
     /** 
@@ -161,9 +173,10 @@ public class GamePanel extends AbstractPanel {
      */
     public void paintHealthBar(Graphics g)
     {
-        health.setWidth(widthParam * ((double)player.getHealth()/(double)player.getmaxHealth()));
-        healthBar.paintCenter(healthBarx,healthBary,g);
-        health.paintLeftEdge(healthBarx * 0.27, healthBary * 0.98, g);
+        double displayScale = DisplaySpecs.getScale();
+        health.setWidth(WIDTH_PARAM * ((double)player.getHealth()/(double)player.getmaxHealth()));
+        healthBar.paintLeftEdge(HEALTHBAR_X*displayScale, HEALTHBAR_Y*displayScale, g);
+        health.paintLeftEdge((HEALTHBAR_X + 17.5)*displayScale, HEALTHBAR_Y*displayScale, g);
     }
 
     /** 
