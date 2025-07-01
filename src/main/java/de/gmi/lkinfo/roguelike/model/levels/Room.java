@@ -189,7 +189,7 @@ public class Room {
                 }
             }
 
-            if (Mathematics.getVectorLength(enemy.getX(), enemy.getY(), player.getX(), player.getY()) < player.getWidth()) {
+            if (Mathematics.getVectorLength(enemy.getX(), enemy.getY(), player.getX(), player.getY()) < enemy.getWidth()) {
                 if (System.currentTimeMillis() - lastScratch > 2500){
                     lastScratch = System.currentTimeMillis();
                     enemy.setMeele(true);

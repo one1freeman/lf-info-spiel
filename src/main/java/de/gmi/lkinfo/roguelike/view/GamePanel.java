@@ -44,7 +44,7 @@ public class GamePanel extends AbstractPanel {
     private static int HEALTHBAR_X = 15;
     private static int HEALTHBAR_Y = 25;
     private static int HEALTH_BAR_SCALE = 2;
-    private static double WIDTH_PARAM = 88;
+    private static double WIDTH_PARAM = 86;
 
     private int fps;
 
@@ -131,7 +131,11 @@ public class GamePanel extends AbstractPanel {
 
                 double relativeMouseX = absoluteMouseX - (windowLocation.x + player.getX() * scale);
                 double relativeMouseY = absoluteMouseY - (windowLocation.y + player.getY() * scale);
+                if(e.getButton() == MouseEvent.BUTTON1){
                 player.attack(Mathematics.normalize(new double[]{relativeMouseX, relativeMouseY}));
+                } else if (e.getButton() == MouseEvent.BUTTON3){
+                    //player.meeleAttack(direction);
+                }
             }
         });
      }
@@ -176,7 +180,7 @@ public class GamePanel extends AbstractPanel {
         double displayScale = DisplaySpecs.getScale();
         health.setWidth(WIDTH_PARAM * ((double)player.getHealth()/(double)player.getmaxHealth()));
         healthBar.paintLeftEdge(HEALTHBAR_X*displayScale, HEALTHBAR_Y*displayScale, g);
-        health.paintLeftEdge((HEALTHBAR_X + 17.5)*displayScale, HEALTHBAR_Y*displayScale, g);
+        health.paintLeftEdge((HEALTHBAR_X + 18)*displayScale, (HEALTHBAR_Y - 1)*displayScale, g);
     }
 
     /** 
