@@ -182,6 +182,7 @@ public class GameWindow extends JFrame
     public void transit(boolean transition){
         transit = transition;
         gamePanel.setTransit(transition);
+        room.clearProjectiles();
         if(!transition){
             player.setX(GameBoundaries.softXMin);
             player.setY(GameBoundaries.height/2);

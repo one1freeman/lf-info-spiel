@@ -74,6 +74,12 @@ public class Room {
         return projectiles.getLength();
     }
 
+    public void clearProjectiles(){
+        for(int i = 0; i < projectiles.getLength(); i++){
+            projectiles.remove(1);
+        }
+    }
+
     /** 
      * Spieler-Getter
      * @return Player
