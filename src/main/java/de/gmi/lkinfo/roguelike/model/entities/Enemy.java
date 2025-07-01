@@ -124,4 +124,12 @@ public class Enemy extends Character
         possiblepos[7][1] = playery - angledistance;
         return possiblepos;
     }
+
+    public void setMeele(boolean meele){
+        if(meele){
+            setWidth(graphics.setImage("kratzer.png"));
+        } else{
+            setWidth(graphics.setImage("1.png"));
+        }
+    }
 }

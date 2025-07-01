@@ -168,9 +168,13 @@ public class Room {
             if (enemy.getHitbox().collision(player.getHitbox())) {
                 if (System.currentTimeMillis() - lastScratch > 2500){
                     lastScratch = System.currentTimeMillis();
+                    enemy.setMeele(true);
                     player.receiveDamage(10);
                     SoundManager.getInstance().playSoundeffect(0);
-                }
+                } 
+            }
+            if (System.currentTimeMillis() - lastScratch > 1000){
+                enemy.setMeele(false);
             }
         }
 
@@ -207,7 +211,10 @@ public class Room {
         enemy.setHealth(3);
         enemy.setX(x);
         enemy.setY(y);
-        enemy.setWeapon(new Weapon(1, 500, 5, this, false));
+        if(Mathematics.chance(0.5)){
+            int random = Mathematics.randomThreshold(1, 5);
+            enemy.setWeapon(new Weapon(random, random, 5, this, false));
+        }
         enemy.setRoom(this);
         insertEnemy(enemy);
     }
