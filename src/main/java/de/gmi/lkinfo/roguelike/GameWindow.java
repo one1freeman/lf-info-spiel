@@ -35,8 +35,7 @@ public class GameWindow extends JFrame
     private boolean transit = false;
 
     public GameWindow() {
-        int screenHeight = (int)Toolkit.getDefaultToolkit().getScreenSize().getHeight();
-        DisplaySpecs.setResolution(screenHeight);
+        DisplaySpecs.setResolution();
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setResizable(false);
         this.setUndecorated(true);
