@@ -1,5 +1,7 @@
 package de.gmi.lkinfo.roguelike.util;
 
+import java.awt.Toolkit;
+
 public class DisplaySpecs {
 
     private static volatile int height = 1000;
@@ -10,10 +12,17 @@ public class DisplaySpecs {
      * Setzt Auflösung fest
      * @param newHeight
      */
-    public static void setResolution(int newHeight) {
-        DisplaySpecs.height = newHeight;
-        DisplaySpecs.width  = newHeight*16/9;
-        DisplaySpecs.scale  = (double)newHeight/(double)720;
+    public static void setResolution() {
+        int screenWidth = (int)Toolkit.getDefaultToolkit().getScreenSize().getWidth();
+        int screenHeight = (int)Toolkit.getDefaultToolkit().getScreenSize().getHeight();
+        DisplaySpecs.height = screenHeight;
+        DisplaySpecs.width  = screenHeight*16/9;
+        if (DisplaySpecs.width > screenWidth)
+        {
+            DisplaySpecs.width = screenWidth;
+            DisplaySpecs.height = screenWidth * 9 / 16;
+        }
+        DisplaySpecs.scale  = (double)DisplaySpecs.height/(double)720;
     }
 
     /** 

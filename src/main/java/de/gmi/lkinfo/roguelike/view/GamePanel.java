@@ -199,7 +199,7 @@ public class GamePanel extends AbstractPanel {
         g.setColor(Color.WHITE);
         
         FontMetrics metrics = g.getFontMetrics();
-        g.drawString(fpsString + " FPS", (int)(scale*10), (int)(scale*10) + metrics.getAscent());
+        g.drawString(fpsString + " FPS", (int)(scale*10), (int)(scale*50) + metrics.getAscent());
     }
     
     /** 
@@ -215,8 +215,8 @@ public class GamePanel extends AbstractPanel {
 
         room.paintEntities(g);
 
-        this.paintFPS(g);
         this.paintHealthBar(g);
+        this.paintFPS(g);
     }
 
     /** 
