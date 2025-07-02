@@ -17,7 +17,9 @@ public abstract class Entity implements DataElement{
     protected double width;
     protected boolean enabled;
     protected Room room;
-    protected long lastMeeele;
+    protected long lastMeele;
+    protected long meeleCooldown;
+    protected int meeleDamage;
 
     protected Hitbox hitbox;
     
@@ -89,6 +91,22 @@ public abstract class Entity implements DataElement{
         }
     }
 
+    public Entity willCollide(double x, double y){
+        if(room != null){
+            Hitbox tmp = new Hitbox();
+            tmp.setX(x);
+            tmp.setY(y);
+            tmp.setRadius(width*2);
+            for (int i = 0; i < room.getCharacterCount(); i++){
+                Entity en =  (Entity) room.getCharacters().get(i);
+                if(en.getHitbox().collision(tmp) && !en.equals(this)){
+                    System.out.println("collision");
+                    return en;
+                }
+            }
+        } 
+        return null;
+    }
     /** 
      * Zeichnen
      * @param g
@@ -178,6 +196,30 @@ public abstract class Entity implements DataElement{
     }
 
     /** 
+     * Letzter Nahkampf-Getter
+     * @return long
+     */
+    public long getLastMeele(){
+        return lastMeele;
+    }
+
+    /** 
+     * Gibt Meele-Countdown
+     * @return long
+     */
+    public long getMeeleCooldown(){
+        return meeleCooldown;
+    }
+
+    /** 
+     * Gibt Meele-Damage
+     * @return double
+     */
+    public int getMeeleDamage(){
+        return meeleDamage;
+    }
+
+    /** 
      * X-Setzer
      * @param x
      */
@@ -236,6 +278,30 @@ public abstract class Entity implements DataElement{
      */
     public void setRoom(Room room){
         this.room = room;
+    }
+
+    /** 
+     * Meele-Cooldown setzer
+     * @param coolDown
+     */
+    public void setMeeleCooldown(long coolDown){
+        this.meeleCooldown = coolDown;
+    }
+
+    /** 
+     * Setzt den letzten Nahkampf
+     * @param time
+     */
+    public void setLastMeele(long time){
+        this.lastMeele = time;
+    }
+
+    /** 
+     * Setzt Nahkampf-Schaden
+     * @param damage
+     */
+    public void setMeeleDamage(int damage){
+        this.meeleDamage = damage;
     }
 
 

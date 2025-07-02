@@ -118,4 +118,14 @@ public class Player extends Character
             setWidth(graphics.setImage("3.png"));
         }
     }
+
+    public void meeleAttack(double[] direction){
+        if (System.currentTimeMillis() - lastMeele > meeleCooldown){
+            setLastMeele(System.currentTimeMillis());
+            Entity en = willCollide(x + (direction[0]*width) , y + (direction[1]*width));
+            if(en != null){
+                en.receiveDamage(meeleDamage);
+            }
+        }
+    }
 }

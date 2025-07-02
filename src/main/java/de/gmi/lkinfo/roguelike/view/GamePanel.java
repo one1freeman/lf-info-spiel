@@ -131,10 +131,11 @@ public class GamePanel extends AbstractPanel {
 
                 double relativeMouseX = absoluteMouseX - (windowLocation.x + player.getX() * scale);
                 double relativeMouseY = absoluteMouseY - (windowLocation.y + player.getY() * scale);
+                double direction[] = Mathematics.normalize(new double[]{relativeMouseX, relativeMouseY});
                 if(e.getButton() == MouseEvent.BUTTON1){
-                player.attack(Mathematics.normalize(new double[]{relativeMouseX, relativeMouseY}));
+                player.attack(direction);
                 } else if (e.getButton() == MouseEvent.BUTTON3){
-                    //player.meeleAttack(direction);
+                    player.meeleAttack(direction);
                 }
             }
         });

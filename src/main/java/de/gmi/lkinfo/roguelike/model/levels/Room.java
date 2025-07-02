@@ -190,10 +190,10 @@ public class Room {
             }
 
             if (Mathematics.getVectorLength(enemy.getX(), enemy.getY(), player.getX(), player.getY()) < enemy.getWidth()) {
-                if (System.currentTimeMillis() - lastScratch > 2500){
-                    lastScratch = System.currentTimeMillis();
+                if (System.currentTimeMillis() - enemy.getLastMeele() > enemy.getMeeleCooldown()){
+                    enemy.setLastMeele(System.currentTimeMillis());
                     enemy.setMeele(true);
-                    player.receiveDamage(10);
+                    player.receiveDamage(enemy.getMeeleDamage());
                     SoundManager.getInstance().playSoundeffect(0);
                 } 
             }
@@ -220,6 +220,8 @@ public class Room {
         player.setX(x);
         player.setY(y);
         player.setRoom(this);
+        player.setMeeleCooldown(1000);
+        player.setMeeleDamage(10);
         characters.addEnd(player);
         return player;
     }
@@ -241,6 +243,8 @@ public class Room {
         enemy.setSpeed(3);
         enemy.setWidth(150);
         enemy.setHealth(3);
+        enemy.setMeeleCooldown(2500);
+        enemy.setMeeleDamage(10);
         if(Mathematics.chance(0.5)){
             int random = Mathematics.randomThreshold(1, 5);
             enemy.setWeapon(new Weapon(random, random, 5, this, false));
