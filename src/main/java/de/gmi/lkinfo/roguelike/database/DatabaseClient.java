@@ -26,11 +26,14 @@ public class DatabaseClient {
     }
 
     /**
+     * Holt die Highscoretabelle vom Server
      * 
      * @param username
      * @param password
      * @return Fehlercode (0 - Dateneinholung erfolgreich
-     *                   | 1 - Verbindung nicht möglich)
+     *                   | 1 - Verbindung nicht möglich
+     *                   | 2 - Fehler auf dem Server
+     *                   | 3 - Fehler im Client)
      */
     public int updateData() {
         int error = 0;
@@ -41,38 +44,40 @@ public class DatabaseClient {
             return 1;
         }
 
-        String line = "";
-
-        // Anfrage senden
+        
         try {
+            // Anfrage senden
             output.writeUTF("$start");
             output.writeUTF("$getdata");
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-
-        // Antwort verarbeiten
-        try {
+            
             allUsernames.clear();
             allHighscores.clear();
-
+            
+            String line = "";
             line = input.readUTF();
-            while (!line.equals("$endusernames")) {
-                System.out.println(line);
-                allUsernames.add(line);
 
+            // Fehler falls Fehler auf Server
+            if (line.equals("1002")) {
+                error = 2;
+            } else {
+                while (!line.equals("$endusernames")) {
+                    System.out.println(line);
+                    allUsernames.add(line);
+    
+                    line = input.readUTF();
+                }
+    
                 line = input.readUTF();
-            }
-
-            line = input.readUTF();
-            while (!line.equals("$endhighscores")) {
-                System.out.println(line);
-                allHighscores.add(Integer.parseInt(line));
-
-                line = input.readUTF();
+                while (!line.equals("$endhighscores")) {
+                    System.out.println(line);
+                    allHighscores.add(Integer.parseInt(line));
+    
+                    line = input.readUTF();
+                }
             }
         } catch (Exception e) {
             e.printStackTrace();
+            error = 3;
         }
 
         // Verbindung schließen
@@ -82,46 +87,45 @@ public class DatabaseClient {
             socket.close();
         } catch (Exception e) {
             e.printStackTrace();
+            return 3;
         }
 
         return error;
     }
 
     /**
-     * Registriert einen neuen Benutzer, insofern kein Benutzer mit diesem
-     * Benutzernamen existiert.
+     * Fragt eine Highscoresetzung auf einen bestimmten Nickname an
      * 
      * @param username
-     * @param password
+     * @param newHighscore
      * @return Fehlercode (0 - Highscore setzen erfolgreich
      *                   | 1 - Verbindung nicht möglich
-     *                   | 2 - Nickname hat bereits höheren Highscore)
+     *                   | 2 - Fehler auf dem Server
+     *                   | 3 - Fehler im Client
+     *                   | 4 - Nickname ist bereits höherer Highscore zugeordnet)
      */
-    public int setHighscore(String username, int newHighscore) {
+    public int setHighscore(String username, int newHighscore) {// Fehler falls verbindung nicht möglich
         int error = 0;
-
+        
         // Fehler falls verbindung nicht möglich
         if (!connect(1)) {
             System.out.println("Failed to connect to Server at: " + HOST);
             return 1;
         }
-
         
-        // Anfrage senden
         try {
+            // Anfrage senden
             output.writeUTF("$start");
             output.writeUTF("$sethighscore");
             output.writeUTF(username);
             output.writeUTF(String.valueOf(newHighscore));
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
 
-        try {
+            // Antwort verarbeiten
             String line = input.readUTF();
-            error = Integer.parseInt(line) - 200;
+            error = Integer.parseInt(line) - 1000;
         } catch (Exception e) {
             e.printStackTrace();
+            error = 3;
         }
 
         // Verbindung schließen
@@ -131,6 +135,7 @@ public class DatabaseClient {
             socket.close();
         } catch (Exception e) {
             e.printStackTrace();
+            return 3;
         }
 
         return error;
