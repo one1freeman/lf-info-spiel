@@ -6,6 +6,7 @@ public class Test {
         String password = "test";
 
         DatabaseClient db = new DatabaseClient();
-        db.updateData("Brochacho", "amogus");
+        db.updateData();
+        System.out.println(db.getUsersAmount());
     }
 }
