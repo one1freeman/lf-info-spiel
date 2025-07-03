@@ -39,12 +39,19 @@ public class GamePanel extends AbstractPanel {
     private final int screenHeight;
     private final double scale;
     private final GraphicsEntity healthBar;
+    private final GraphicsEntity cooldownbar;
     private final GraphicsEntity health;
+    private final GraphicsEntity cooldown;
     private SoundManager sound;
     private static int HEALTHBAR_X = 15;
     private static int HEALTHBAR_Y = 25;
     private static int HEALTH_BAR_SCALE = 2;
     private static double WIDTH_PARAM = 86;
+    private static int COOLDOWNBAR_X = 305;
+    private static int COOLDOWNBAR_Y = 45;
+    private static int COOLDOWN_BAR_SCALE = 2;
+    private static double maxBarHeight = 46;
+    private static double ratio = 0;
 
     private int fps;
 
@@ -61,14 +68,24 @@ public class GamePanel extends AbstractPanel {
         scale = DisplaySpecs.getScale();
         healthBar = new GraphicsEntity();
         healthBar.setImage("Healthbarempty.png");
+        cooldownbar = new GraphicsEntity();
+        cooldownbar.setImage("cooldownbar.png");
         healthBar.setVisible(true);
         healthBar.setScale(HEALTH_BAR_SCALE);
         health = new GraphicsEntity();
-        health.setImage("Rot.png");
+        cooldown = new GraphicsEntity();
+        health.setImage("rot.png");
+        cooldown.setImage("cooldown.png");
         health.setVisible(true);
         health.setScale(HEALTH_BAR_SCALE);
         health.setHeight(7);
         health.setWidth(WIDTH_PARAM);
+        cooldownbar.setVisible(true);
+        cooldownbar.setScale(COOLDOWN_BAR_SCALE);
+        cooldownbar.setWidth(10);
+        cooldown.setVisible(true);
+        cooldown.setScale(COOLDOWN_BAR_SCALE);
+        cooldown.setWidth(8);
         sound = new SoundManager();
 
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
@@ -184,6 +201,19 @@ public class GamePanel extends AbstractPanel {
         health.paintLeftEdge((HEALTHBAR_X + 18)*displayScale, (HEALTHBAR_Y - 1)*displayScale, g);
     }
 
+    public void paintCooldown(Graphics g){
+
+        double displayScale = DisplaySpecs.getScale();
+        cooldownbar.paintLeftEdge(COOLDOWNBAR_X*displayScale, COOLDOWNBAR_Y*displayScale, g);
+        ratio = (double)player.gettimeSinceDodge() / (double)player.getdodgeCoolDown();
+        double barHeight = maxBarHeight * Math.min(ratio, 1.0);
+        double topY = (COOLDOWNBAR_Y + maxBarHeight) * displayScale;
+        double bottomY = topY - barHeight * displayScale;
+        cooldownbar.setHeight(50);
+        cooldown.setHeight(barHeight);
+        cooldown.paintLeftEdge((COOLDOWNBAR_X + 3)*displayScale, bottomY, g);
+    }
+
     /** 
      * Zeichnet FPS-Counter
      * @param g
@@ -216,6 +246,7 @@ public class GamePanel extends AbstractPanel {
         room.paintEntities(g);
 
         this.paintHealthBar(g);
+        this.paintCooldown(g);
         this.paintFPS(g);
     }
 

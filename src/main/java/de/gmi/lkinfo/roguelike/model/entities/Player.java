@@ -21,7 +21,7 @@ public class Player extends Character
         setWidth(100);
         setHealth(100);
         dodging = false;
-        dodgeCoolDown = 1000;
+        dodgeCoolDown = 5000;
         dodgelength = 150;
         dodgeDirection = new double[]{0,0};
         dodgeMultiplier = 30;
@@ -101,6 +101,16 @@ public class Player extends Character
             dodgeDirection[1] = direction[1] * dodgeMultiplier;
             System.out.println("dodged");
         }
+    }
+
+    public long getdodgeCoolDown(){
+
+        return dodgeCoolDown;
+    }
+
+    public long gettimeSinceDodge(){
+
+        return timeSinceDodge;
     }
 
     //Stop dodging wenn genug Zeit vergangen ist
