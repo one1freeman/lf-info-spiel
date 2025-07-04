@@ -15,9 +15,9 @@ public class SoundManager
 
     public SoundManager()
     {
-        soundURL.add(getClass().getResource("Sound/Kratzen.wav"));     //intitialisieren der einzelnen Sounds in der Array List
-        soundURL.add(getClass().getResource("Sound/Fluffing-a-Duck(chosic.com).wav"));
-        soundURL.add(getClass().getResource("Sound/plug.wav"));
+        soundURL.add(getClass().getResource("/Kratzen.wav"));     //intitialisieren der einzelnen Sounds in der Array List
+        soundURL.add(getClass().getResource("/Fluffing-a-Duck(chosic.com).wav"));
+        soundURL.add(getClass().getResource("/plug.wav"));
     }
 
     /** 
@@ -67,7 +67,6 @@ public class SoundManager
 
     /** 
      * Stoppt Musik
-     * @return SoundManager
      */
     public void stopMusic()         // Methode um Musik wieder zu beenden
     {

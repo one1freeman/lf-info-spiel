@@ -20,9 +20,11 @@ import de.gmi.lkinfo.roguelike.view.AbstractPanel;
 import de.gmi.lkinfo.roguelike.view.EndPanel;
 import de.gmi.lkinfo.roguelike.view.GamePanel;
 import de.gmi.lkinfo.roguelike.view.MenuPanel;
+import de.gmi.lkinfo.roguelike.view.StartPanel;
 
 public class GameWindow extends JFrame
 {
+    private StartPanel startPanel;
     private GamePanel gamePanel;
     private MenuPanel menuPanel;
     private EndPanel endPanel;
@@ -55,6 +57,7 @@ public class GameWindow extends JFrame
      * Init Panels und zeigt Spiel-Panel an
      */
     private void initializePanels() {
+        startPanel = new StartPanel(this);
         gamePanel = new GamePanel(this.player, this.room);
         menuPanel = new MenuPanel(this);
         showGamePanel();
@@ -80,6 +83,14 @@ public class GameWindow extends JFrame
                 }
             }
         });
+    }
+
+    /** 
+     * zeigt Start-Panel
+     */
+    public void showStartPanel() {
+        running = false;
+        switchToPanel(startPanel);
     }
 
     /** 

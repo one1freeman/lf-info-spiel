@@ -99,8 +99,8 @@ public class GamePanel extends AbstractPanel {
         this.setDoubleBuffered(true);
         this.setFocusable(true);
         this.requestFocusInWindow();
-
-        //sound.playMusic(1);      //testweise abspielen einer temporären game Musik
+        
+        sound.playMusic(1);      //testweise abspielen einer temporären game Musik
         setupKeys();
         MouseListener();
 
@@ -225,11 +225,11 @@ public class GamePanel extends AbstractPanel {
         {
             fpsString = "0" + fpsString;
         }
-        g.setFont(new Font(this.getFont().getFamily(), Font.PLAIN, (int)(this.getFont().getSize()*scale)));
+        g.setFont(new Font(MenuLayout.getFont().getFamily(), Font.PLAIN, (int)(this.getFont().getSize()*scale*2)));
         g.setColor(Color.WHITE);
         
         FontMetrics metrics = g.getFontMetrics();
-        g.drawString(fpsString + " FPS", (int)(scale*10), (int)(scale*50) + metrics.getAscent());
+        g.drawString(fpsString + " FPS", (int)(scale*15), (int)(scale*15) + metrics.getAscent());
     }
     
     /** 
