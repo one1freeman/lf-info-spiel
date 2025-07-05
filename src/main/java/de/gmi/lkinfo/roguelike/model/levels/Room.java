@@ -192,13 +192,13 @@ public class Room {
             if (Mathematics.getVectorLength(enemy.getX(), enemy.getY(), player.getX(), player.getY()) < enemy.getWidth()) {
                 if (System.currentTimeMillis() - enemy.getLastMeele() > enemy.getMeeleCooldown()){
                     enemy.setLastMeele(System.currentTimeMillis());
-                    enemy.setMeele(true);
+                    enemy.setMelee(true);
                     player.receiveDamage(enemy.getMeeleDamage());
                     SoundManager.getInstance().playSoundeffect(0);
                 } 
             }
             if (System.currentTimeMillis() - lastScratch > 1000){
-                enemy.setMeele(false);
+                enemy.setMelee(false);
             }
         }
 
@@ -241,7 +241,7 @@ public class Room {
         enemy.setX(x);
         enemy.setY(y);
         enemy.setSpeed(3);
-        enemy.setWidth(150);
+        enemy.setWidth(120);
         enemy.setHealth(3);
         enemy.setMeeleCooldown(2500);
         enemy.setMeeleDamage(10);

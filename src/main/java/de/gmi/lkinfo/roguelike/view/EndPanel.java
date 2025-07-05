@@ -4,7 +4,6 @@ import de.gmi.lkinfo.roguelike.Game;
 import de.gmi.lkinfo.roguelike.GameWindow;
 import de.gmi.lkinfo.roguelike.util.DisplaySpecs;
 import java.awt.Dimension;
-import java.awt.Font;
 import java.awt.event.MouseEvent;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
@@ -39,9 +38,9 @@ public class EndPanel extends AbstractPanel {
         this.add(title);
 
         String wavesText;
-        if (window.getWaves() == 1) 
+        if (window.getWave() == 1)
             wavesText = "You survived 1 room";
-        else wavesText = "You survived " + window.getWaves() + " rooms";
+        else wavesText = "You survived " + window.getWave() + " rooms";
         MenuLabel waves = new MenuLabel(MenuLayout.getButtonFont(), wavesText);
         waves.setFont(MenuLayout.getButtonFont());
         waves.setMaximumSize(new Dimension(screenWidth, screenHeight / 8));

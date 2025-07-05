@@ -12,12 +12,12 @@ public class Enemy extends Character
         this.detectionRadius = 1000;
 
         setWidth(graphics.setImage("1.png"));
-        graphics.setScale(3);
+        graphics.setScale(2.5);
         graphics.setVisible(true);
     }
 
-    
-    /** 
+
+    /**
      * Update funktion inkl. Attacke und "KI" movements    
      * @param player
      * @return boolean
@@ -26,21 +26,21 @@ public class Enemy extends Character
 
         if(super.update()) {
             //Überprüfe, ob Player nah
-            double playerx = player.x;
-            double playery = player.y;
-            double diffx = playerx - x;
-            double diffy = playery - y;
-            double vectorlength = Math.sqrt(diffx * diffx + diffy * diffy);
+            double playerX = player.x;
+            double playerY = player.y;
+            double diffX = playerX - x;
+            double diffY = playerY - y;
+            double vectorLength = Math.sqrt(diffX * diffX + diffY * diffY);
 
-            if (vectorlength < detectionRadius) {
+            if (vectorLength < detectionRadius) {
                 //Richtung rausbekommen
-                double[] directionmove = pathfind(diffx, diffy, playerx, playery);
-                double[] directionshoot = new double[]{diffx, diffy};
+                double[] directionMove = pathFind(diffX, diffY, playerX, playerY);
+                double[] directionShoot = new double[]{diffX, diffY};
                 //in richtige richtung laufen
-                this.move(directionmove);
+                this.move(directionMove);
                 //in richtige richtung schießen, aber nur wenn genug entfernt
-                if (vectorlength > width){
-                    this.attack(Mathematics.normalize(directionshoot));
+                if (vectorLength > width){
+                    this.attack(Mathematics.normalize(directionShoot));
                 }
             }
             return true;
@@ -49,84 +49,78 @@ public class Enemy extends Character
         }
     }
 
-    /** 
+    /**
      * Pathfinding-Algorythmus
-     * @param diffx
-     * @param diffy
-     * @param playerx
-     * @param playery
+     * @param diffX
+     * @param diffY
+     * @param playerX
+     * @param playerY
      * @return double[]
      */
-    private double[] pathfind(double diffx, double diffy, double playerx, double playery) {
+    private double[] pathFind(double diffX, double diffY, double playerX, double playerY) {
         double[] direction;
         if(this.weapon==null){
             //wenn man keine Waffe hat auf den Spieler zurennen
-            direction = new double[]{diffx, diffy};
+            direction = new double[]{diffX, diffY};
             return direction;
         } else {
-            direction = findnewgoal(playerx, playery);
+            direction = findNewGoal(playerX, playerY);
             return direction;
         }
     }
 
-    /** 
+    /**
      * Findet Zielpunkt für KI
-     * @param playerx
-     * @param playery
+     * @param playerX
+     * @param playerY
      * @return double[]
      */
-    public double[] findnewgoal(double playerx, double playery){
+    public double[] findNewGoal(double playerX, double playerY){
         //findet den nächsten Zielpunkt des Gegners
-        double[][] possiblepos = getpossiblepos(playerx, playery);
+        double[][] possiblePositions = getPossiblePositions(playerX, playerY);
         double[] direction = new double[2];
-        double shortestpathlength = 0;
-        for (int i = 0; i<possiblepos.length; i++){
+        double shortestPathLength = 0;
+        for (int i = 0; i < possiblePositions.length; i++){
             //länge zwischen möglichen zielpunkt und aktueller Position
-            double diffx = possiblepos[i][0] - this.x;
-            double diffy = possiblepos[i][1] - this.y;
-            double vectorlength = Math.sqrt(diffx * diffx + diffy * diffy);
-            if(vectorlength<shortestpathlength || i == 0) {
-                //aktualisiert aktuellen Zielpunkt wenn neuer kürzer ist
-                shortestpathlength = vectorlength;
-                direction = new double[]{diffx, diffy};
+            double diffX = possiblePositions[i][0] - this.x;
+            double diffY = possiblePositions[i][1] - this.y;
+            double vectorLength = Math.sqrt(diffX * diffX + diffY * diffY);
+            if(vectorLength < shortestPathLength || i == 0) {
+                //aktualisiert aktuellen Zielpunkt, wenn neuer kürzer ist
+                shortestPathLength = vectorLength;
+                direction = new double[]{diffX, diffY};
             }
         }
         return direction;
     }
 
-    /** 
+    /**
      * Ermittelt mögliche Positionen für Gegner
-     * @param playerx
-     * @param playery
+     * @param playerX
+     * @param playerY
      * @return double[][]
      */
-    public double[][] getpossiblepos(double playerx, double playery) {
-        //findet position die 200 pixel von Spieler entfernt sind und von wo getroffen werden kann
-        int distance = 400;
-        double angledistance = Math.round(distance/1.4);
-        double[][] possiblepos = new double[8][2];
-        //kann man vielleicht schöner machen;
-        possiblepos[0][0] = playerx;
-        possiblepos[0][1] = playery - distance;
-        possiblepos[1][0] = playerx + angledistance;
-        possiblepos[1][1] = playery - angledistance;
-        possiblepos[2][0] = playerx + distance;
-        possiblepos[2][1] = playery;
-        possiblepos[3][0] = playerx + angledistance;
-        possiblepos[3][1] = playery + angledistance;
-        possiblepos[4][0] = playerx;
-        possiblepos[4][1] = playery + distance;
-        possiblepos[5][0] = playerx - angledistance;
-        possiblepos[5][1] = playery + angledistance;
-        possiblepos[6][0] = playerx -distance;
-        possiblepos[6][1] = playery;
-        possiblepos[7][0] = playerx - angledistance;
-        possiblepos[7][1] = playery - angledistance;
-        return possiblepos;
+    public double[][] getPossiblePositions(double playerX, double playerY) {
+        // Findet 8 Positionen im Abstand von 400 Pixeln um den Spieler herum
+        final int DISTANCE = 400;
+        final double DIAGONAL_DISTANCE = DISTANCE / Math.sqrt(2); // Genauer als distance/1.4
+
+        // Definiere die 8 Richtungen als Winkel (0°, 45°, 90°, 135°, 180°, 225°, 270°, 315°)
+        final double[] angles = {0, Math.PI/4, Math.PI/2, 3*Math.PI/4, Math.PI, 5*Math.PI/4, 3*Math.PI/2, 7*Math.PI/4};
+
+        double[][] possiblePositions = new double[8][2];
+
+        for (int i = 0; i < angles.length; i++) {
+            double distance = (i % 2 == 0) ? DISTANCE : DIAGONAL_DISTANCE;
+            possiblePositions[i][0] = playerX + distance * Math.cos(angles[i]);
+            possiblePositions[i][1] = playerY + distance * Math.sin(angles[i]);
+        }
+
+        return possiblePositions;
     }
 
-    public void setMeele(boolean meele){
-        if(meele){
+    public void setMelee(boolean melee){
+        if(melee){
             setWidth(graphics.setImage("kratzer.png"));
         } else{
             setWidth(graphics.setImage("1.png"));

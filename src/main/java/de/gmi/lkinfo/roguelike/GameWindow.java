@@ -1,6 +1,5 @@
 package de.gmi.lkinfo.roguelike;
 
-import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 
 import javax.swing.AbstractAction;
@@ -33,7 +32,7 @@ public class GameWindow extends JFrame
     private Room room = null;
     private boolean running = true;
     private boolean gameOver = false;
-    private int waves = 0;
+    private int wave = 0;
     private boolean transit = false;
 
     public GameWindow() {
@@ -137,6 +136,39 @@ public class GameWindow extends JFrame
         this.pack();
     }
 
+    private void createNewWave() {
+        int[][] enemyPos = new int[wave + 1][2];
+        int minDistanceSquared = 150 * 150; //to avoid sqrt
+
+        for (int i = 0; i <= wave; i++){
+            int x, y;
+            boolean validPosition = false;
+
+            do {
+                // mindestens 250 abstand zwischen player/tür und gegnern
+                x = Mathematics.randomThreshold(250, GameBoundaries.softXMax);
+                y = Mathematics.randomThreshold(GameBoundaries.softYMin, GameBoundaries.softYMax);
+
+                validPosition = true;
+
+                for (int j = 0; j < i; j++) {
+                    int dx = x - enemyPos[j][0];
+                    int dy = y - enemyPos[j][1];
+                    int distanceSquared = dx * dx + dy * dy;
+
+                    if (distanceSquared < minDistanceSquared) {
+                        validPosition = false;
+                        break;
+                    }
+                }
+            } while (!validPosition);
+
+            enemyPos[i][0] = x;
+            enemyPos[i][1] = y;
+            room.buildEnemy(x, y);
+        }
+    }
+
     /** 
      * Updatet Panels, Game-Over-Check und Transit/Gegnerwellen
      */
@@ -154,10 +186,8 @@ public class GameWindow extends JFrame
             if(Mathematics.isInBounds(player.getX(), GameBoundaries.doorXMin, GameBoundaries.width) && Mathematics.isInBounds(player.getY(), GameBoundaries.doorYMin, GameBoundaries.doorYMax)){
                 transit(false);
                 room.clearProjectiles();
-                waves++;
-                for (int i = 0; i <= waves; i++){
-                room.buildEnemy(Mathematics.randomThreshold(0, GameBoundaries.softXMax), Mathematics.randomThreshold(0, GameBoundaries.softYMax));
-                }
+                wave++;
+                createNewWave();
             }
         }
         //update
@@ -251,8 +281,8 @@ public class GameWindow extends JFrame
      * Wie viele Wellen wurden besiegt?
      * @return int
      */
-    public int getWaves(){
-        return waves;
+    public int getWave(){
+        return wave;
     }
 
     /** 
@@ -263,7 +293,7 @@ public class GameWindow extends JFrame
     public void setNew(Player player, Room room){
         this.player = player;
         this.room = room;
-        waves = 0;
+        wave = 0;
         gameOver = false;
         room.buildEnemy(Mathematics.randomThreshold(0, GameBoundaries.softXMax), Mathematics.randomThreshold(0, GameBoundaries.softYMax));
         initializePanels();
