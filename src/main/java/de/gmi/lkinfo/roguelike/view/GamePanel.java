@@ -152,7 +152,7 @@ public class GamePanel extends AbstractPanel {
                 if(e.getButton() == MouseEvent.BUTTON1){
                 player.attack(direction);
                 } else if (e.getButton() == MouseEvent.BUTTON3){
-                    player.meeleAttack(direction);
+                    player.meleeAttack(direction);
                 }
             }
         });
@@ -205,7 +205,7 @@ public class GamePanel extends AbstractPanel {
 
         double displayScale = DisplaySpecs.getScale();
         cooldownbar.paintLeftEdge(COOLDOWNBAR_X*displayScale, COOLDOWNBAR_Y*displayScale, g);
-        ratio = (double)player.gettimeSinceDodge() / (double)player.getdodgeCoolDown();
+        ratio = (double)player.getTimeSinceDodge() / (double)player.getDodgeCoolDown();
         double barHeight = maxBarHeight * Math.min(ratio, 1.0);
         double bottomY = (COOLDOWNBAR_Y - 6 + maxBarHeight) * displayScale;
         cooldownbar.setHeight(maxBarHeight + 2);
