@@ -106,10 +106,15 @@ public class DatabaseClient {
      *                   | 1 - Verbindung nicht möglich
      *                   | 2 - Fehler auf dem Server
      *                   | 3 - Fehler im Client
-     *                   | 4 - Nickname ist bereits höherer Highscore zugeordnet)
+     *                   | 4 - Nickname ist bereits höherer Highscore zugeordnet
+     *                   | 5 - invalider Nutzername)
      */
     public int setHighscore(String username, int newHighscore) {// Fehler falls verbindung nicht möglich
         int error = 0;
+
+        if (username.length() > 50) {
+            return 5;
+        }
         
         // Fehler falls verbindung nicht möglich
         if (!connect(1)) {
