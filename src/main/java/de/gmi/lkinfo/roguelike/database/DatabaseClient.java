@@ -1,5 +1,6 @@
 package de.gmi.lkinfo.roguelike.database;
 
+import java.io.BufferedInputStream;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.net.Socket;
@@ -17,12 +18,12 @@ public class DatabaseClient {
     private DataInputStream in;
     private DataOutputStream out;
 
-    private static String HOST = "192.168.178.62";
+    private static String HOST = "megarouter3000.myfritz.link";
     private static int PORT = 33060;
 
     public DatabaseClient() {
-        this.allUsernames = new ArrayList<>();
-        this.allHighscores = new ArrayList<>();
+        this.allUsernames = new ArrayList<String>();
+        this.allHighscores = new ArrayList<Integer>();
     }
 
     /**
@@ -55,24 +56,27 @@ public class DatabaseClient {
             
             String line = "";
             line = in.readUTF();
+            System.out.println(line);
 
             // Fehler falls Fehler auf Server
             if (line.equals("1002")) {
                 error = 2;
             } else {
+                line = in.readUTF();
                 while (!line.equals("$endusernames")) {
-                    System.out.println(line);
                     allUsernames.add(line);
     
                     line = in.readUTF();
+                    System.out.println(line);
                 }
     
                 line = in.readUTF();
+                System.out.println(line);
                 while (!line.equals("$endhighscores")) {
-                    System.out.println(line);
                     allHighscores.add(Integer.parseInt(line));
     
                     line = in.readUTF();
+                    System.out.println(line);
                 }
             }
         } catch (Exception e) {
@@ -94,7 +98,7 @@ public class DatabaseClient {
     }
 
     /**
-     * Fragt eine Highscoresetzung auf einen bestimmten Nickname an
+     * Fragt beim Server eine Highscoresetzung auf einen bestimmten Nickname an
      * 
      * @param username
      * @param newHighscore
@@ -119,9 +123,11 @@ public class DatabaseClient {
             out.writeUTF("$sethighscore");
             out.writeUTF(username);
             out.writeUTF(String.valueOf(newHighscore));
+            System.out.println("request sent, waiting for answer");
 
             // Antwort verarbeiten
             String line = in.readUTF();
+            System.out.println(line);
             error = Integer.parseInt(line) - 1000;
         } catch (Exception e) {
             e.printStackTrace();
@@ -147,7 +153,7 @@ public class DatabaseClient {
      *         Highscores
      */
     public String getFromNames(int i) {
-        return this.allUsernames.get(i);
+        return allUsernames.get(i);
     }
 
     /**
@@ -190,7 +196,7 @@ public class DatabaseClient {
                 socket = new Socket(HOST, PORT);
                 System.out.println("Connected to Server at: " + HOST);
 
-                in = new DataInputStream(System.in);
+                in = new DataInputStream(new BufferedInputStream(socket.getInputStream()));
 
                 out = new DataOutputStream(socket.getOutputStream());
                 return true;
