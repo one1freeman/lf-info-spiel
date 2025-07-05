@@ -2,6 +2,8 @@ package de.gmi.lkinfo.roguelike.view;
 
 import java.net.URL;
 import java.util.ArrayList;
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.LinkedBlockingQueue;
 
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
@@ -12,12 +14,27 @@ public class SoundManager
     private static volatile SoundManager sound = null;
     Clip clip;      //Variable für den jeweiligen Sound
     ArrayList<URL> soundURL = new ArrayList<>();    //Arraylist zum veralten der Sounds
+    private final BlockingQueue<Integer> soundQueue = new LinkedBlockingQueue<>();      //Deklarieren einer Warteschlange zum verwalten der Soundeffekte
+    private final Thread soundThread;       //Deklarieren eines eigenen Threads für soundeffekte 
 
     public SoundManager()
     {
         soundURL.add(getClass().getResource("/Kratzen.wav"));     //intitialisieren der einzelnen Sounds in der Array List
         soundURL.add(getClass().getResource("/Fluffing-a-Duck(chosic.com).wav"));
         soundURL.add(getClass().getResource("/plug.wav"));
+
+        soundThread = new Thread(() -> {        //eigener Thread für Soundeffekte der dauerhaft Loopt und sounds aus soundqueue abspielt
+            while (true) {
+                try {
+                    int soundIndex = soundQueue.take();
+                    prePlaySoundeffect(soundIndex);
+                } catch (Exception e) {
+                    break;
+                } 
+                
+            }
+        });
+        soundThread.start();
     }
 
     /** 
@@ -62,7 +79,7 @@ public class SoundManager
      */
     public void playSoundeffect(int i)        //abspielen eines Soundeffekts in einem eigenen Thread
     {
-        new Thread(() -> prePlaySoundeffect(i)).start();
+        soundQueue.offer(i);
     }
 
     /** 
@@ -95,7 +112,6 @@ public class SoundManager
             AudioInputStream ais = AudioSystem.getAudioInputStream(soundURL.get(i));
             clip = AudioSystem.getClip();
             clip.open(ais);
-            // System.out.println("Sound "+ i + " geladen");
         } catch(Exception e){
             System.out.println(e);
         }
