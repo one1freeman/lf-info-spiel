@@ -9,6 +9,7 @@ import javax.imageio.ImageIO;
 import de.gmi.lkinfo.roguelike.util.DisplaySpecs;
 
 /**
+ * @author Gerry
  * Beinhaltet eine Grafik und kann diese skaliert zeichnen.
  */
 public class GraphicsEntity {
@@ -36,6 +37,7 @@ public class GraphicsEntity {
     }
 
     /**
+     * @author Gerry
      * Zeichnet Grafik relativ zur Mitte
      * 
      * @param x
