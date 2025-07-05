@@ -29,4 +29,8 @@ public abstract class Character extends Entity // "Figur", aus Konsistenzgründe
     public void setWeapon(Weapon weapon) {
         this.weapon = weapon;
     }
+
+    public Weapon getWeapon() {
+        return weapon;
+    }
 }

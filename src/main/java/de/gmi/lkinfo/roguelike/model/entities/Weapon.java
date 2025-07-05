@@ -1,6 +1,7 @@
 package de.gmi.lkinfo.roguelike.model.entities;
 
 import de.gmi.lkinfo.roguelike.model.levels.Room;
+import de.gmi.lkinfo.roguelike.view.GraphicsEntity;
 import de.gmi.lkinfo.roguelike.view.SoundManager;
 public class Weapon
 {
@@ -11,12 +12,21 @@ public class Weapon
     private Room room;
     private boolean friendly;
 
+    private final GraphicsEntity weapon_graphics;
+
     public Weapon(int damage, double coolDown, int speed, Room room, boolean friendly){
+        
         this.damage = damage;
         this.coolDown = (int)(coolDown*1000);
         this.speed = speed;
         this.room = room;
         this.friendly = friendly;
+
+        this.weapon_graphics = new GraphicsEntity();
+        weapon_graphics.setImage("gun1.png");
+        weapon_graphics.setVisible(true);
+        weapon_graphics.setWidth(50);
+        weapon_graphics.setScale(2);
     }
     
     /** 
@@ -37,5 +47,9 @@ public class Weapon
         } else {
             return null;
         }
+    }
+
+    public GraphicsEntity getGraphicsEntity() {
+        return weapon_graphics;
     }
 } 
