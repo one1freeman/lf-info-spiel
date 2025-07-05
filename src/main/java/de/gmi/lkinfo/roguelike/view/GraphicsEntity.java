@@ -67,6 +67,16 @@ public class GraphicsEntity {
         }
     }
 
+    public void paintLeftEdgeBottomToTop(double x, double y, Graphics g) {
+        int nx = (int) (x / 2 * DisplaySpecs.getScale());
+        int ny = (int) y;
+        int nwidth = (int) width;
+        int nheight = (int) height;
+        if (visible) {
+            g.drawImage(image, nx, ny - nheight, nwidth, nheight, null);
+        }
+    }
+
     /**
      * Legt Bild fest
      * 

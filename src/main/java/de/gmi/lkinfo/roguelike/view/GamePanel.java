@@ -48,8 +48,8 @@ public class GamePanel extends AbstractPanel {
     private static int HEALTH_BAR_SCALE = 2;
     private static double WIDTH_PARAM = 86;
     private static int COOLDOWNBAR_X = 305;
-    private static int COOLDOWNBAR_Y = 45;
-    private static int COOLDOWN_BAR_SCALE = 2;
+    private static int COOLDOWNBAR_Y = 30;
+    private static double COOLDOWN_BAR_SCALE = 1.1;
     private static double maxBarHeight = 46;
     private static double ratio = 0;
 
@@ -99,8 +99,8 @@ public class GamePanel extends AbstractPanel {
         this.setDoubleBuffered(true);
         this.setFocusable(true);
         this.requestFocusInWindow();
-        
-        sound.playMusic(1);      //testweise abspielen einer temporären game Musik
+
+        //sound.playMusic(1);      //testweise abspielen einer temporären game Musik
         setupKeys();
         MouseListener();
 
@@ -207,11 +207,10 @@ public class GamePanel extends AbstractPanel {
         cooldownbar.paintLeftEdge(COOLDOWNBAR_X*displayScale, COOLDOWNBAR_Y*displayScale, g);
         ratio = (double)player.gettimeSinceDodge() / (double)player.getdodgeCoolDown();
         double barHeight = maxBarHeight * Math.min(ratio, 1.0);
-        double topY = (COOLDOWNBAR_Y + maxBarHeight) * displayScale;
-        double bottomY = topY - barHeight * displayScale;
-        cooldownbar.setHeight(50);
+        double bottomY = (COOLDOWNBAR_Y - 6 + maxBarHeight) * displayScale;
+        cooldownbar.setHeight(maxBarHeight + 2);
         cooldown.setHeight(barHeight);
-        cooldown.paintLeftEdge((COOLDOWNBAR_X + 3)*displayScale, bottomY, g);
+        cooldown.paintLeftEdgeBottomToTop((COOLDOWNBAR_X + 2)*displayScale, bottomY, g);
     }
 
     /** 
@@ -225,11 +224,11 @@ public class GamePanel extends AbstractPanel {
         {
             fpsString = "0" + fpsString;
         }
-        g.setFont(new Font(MenuLayout.getFont().getFamily(), Font.PLAIN, (int)(this.getFont().getSize()*scale*2)));
+        g.setFont(new Font(this.getFont().getFamily(), Font.PLAIN, (int)(this.getFont().getSize()*scale)));
         g.setColor(Color.WHITE);
         
         FontMetrics metrics = g.getFontMetrics();
-        g.drawString(fpsString + " FPS", (int)(scale*15), (int)(scale*15) + metrics.getAscent());
+        g.drawString(fpsString + " FPS", (int)(scale*10), (int)(scale*50) + metrics.getAscent());
     }
     
     /** 

@@ -21,7 +21,7 @@ public class Player extends Character
         setWidth(100);
         setHealth(100);
         dodging = false;
-        dodgeCoolDown = 5000;
+        dodgeCoolDown = 3000;
         dodgelength = 150;
         dodgeDirection = new double[]{0,0};
         dodgeMultiplier = 30;
