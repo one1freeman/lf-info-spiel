@@ -39,7 +39,7 @@ public class Player extends Character
     @Override
     public boolean update(){
         boolean outOfBounds = x < -100 || x > 5000 || y < -100 || y > 5000;
-        checkdodge();
+        checkDodge();
         if(this.health <= 0 || outOfBounds){
             die(this);
             return false;
@@ -103,33 +103,73 @@ public class Player extends Character
         }
     }
 
-    public long getdodgeCoolDown(){
+    public long getDodgeCoolDown(){
 
         return dodgeCoolDown;
     }
 
-    public long gettimeSinceDodge(){
-
+    public long getTimeSinceDodge(){
         return timeSinceDodge;
     }
 
-    //Stop dodging wenn genug Zeit vergangen ist
-    public void checkdodge(){
+    // Stop dodging wenn genug Zeit vergangen ist
+    public void checkDodge(){
         timeSinceDodge = System.currentTimeMillis() - lastDodge;
         if(timeSinceDodge > dodgelength){
             dodging = false;
+
+            // Check if stuck in enemy after dodge ends
+            if(willWeCollide(x, y, 1)){
+                pushOutOfEnemy();
+            }
         }
     }
 
-    public void setMeele(boolean meele){
-        if(meele){
+    //
+    private void pushOutOfEnemy(){
+        int pushDistance = 10;
+
+        for(int attempt = 0; attempt < 3; attempt++){
+            double[][] directions = {
+                    {0, -1},    // up
+                    {0, 1},     // down
+                    {-1, 0},    // left
+                    {1, 0},     // right
+                    {-1, -1},   // up-left
+                    {1, -1},    // up-right
+                    {-1, 1},    // down-left
+                    {1, 1}      // down-right
+            };
+
+            for(double[] dir : directions){
+                double newX = x + (dir[0] * pushDistance);
+                double newY = y + (dir[1] * pushDistance);
+
+                // Check bounds and collision
+                newX = Mathematics.inBounds(newX, GameBoundaries.softXMin, GameBoundaries.softXMax);
+                newY = Mathematics.inBounds(newY, GameBoundaries.softYMin, GameBoundaries.softYMax);
+
+                if(!willWeCollide(newX, newY, 1)){
+                    setX(newX);
+                    setY(newY);
+                    return;
+                }
+            }
+
+            // Erhöhe push Distanz für nächsten Versuch
+            pushDistance += 10;
+        }
+    }
+
+    public void setMelee(boolean melee){
+        if(melee){
             setWidth(graphics.setImage("3.png"));
         } else{
             setWidth(graphics.setImage("3.png"));
         }
     }
 
-    public void meeleAttack(double[] direction){
+    public void meleeAttack(double[] direction){
         if (System.currentTimeMillis() - lastMeele > meeleCooldown){
             setLastMeele(System.currentTimeMillis());
             Entity en = willCollide(x + (direction[0]*width) , y + (direction[1]*width));
