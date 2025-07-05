@@ -14,8 +14,8 @@ public class DatabaseClient {
     private ArrayList<Integer> allHighscores;
 
     private Socket socket;
-    private DataInputStream input;
-    private DataOutputStream output;
+    private DataInputStream in;
+    private DataOutputStream out;
 
     private static String HOST = "192.168.178.62";
     private static int PORT = 33060;
@@ -47,14 +47,14 @@ public class DatabaseClient {
         
         try {
             // Anfrage senden
-            output.writeUTF("$start");
-            output.writeUTF("$getdata");
+            out.writeUTF("$start");
+            out.writeUTF("$getdata");
             
             allUsernames.clear();
             allHighscores.clear();
             
             String line = "";
-            line = input.readUTF();
+            line = in.readUTF();
 
             // Fehler falls Fehler auf Server
             if (line.equals("1002")) {
@@ -64,15 +64,15 @@ public class DatabaseClient {
                     System.out.println(line);
                     allUsernames.add(line);
     
-                    line = input.readUTF();
+                    line = in.readUTF();
                 }
     
-                line = input.readUTF();
+                line = in.readUTF();
                 while (!line.equals("$endhighscores")) {
                     System.out.println(line);
                     allHighscores.add(Integer.parseInt(line));
     
-                    line = input.readUTF();
+                    line = in.readUTF();
                 }
             }
         } catch (Exception e) {
@@ -82,8 +82,8 @@ public class DatabaseClient {
 
         // Verbindung schließen
         try {
-            input.close();
-            output.close();
+            in.close();
+            out.close();
             socket.close();
         } catch (Exception e) {
             e.printStackTrace();
@@ -115,13 +115,13 @@ public class DatabaseClient {
         
         try {
             // Anfrage senden
-            output.writeUTF("$start");
-            output.writeUTF("$sethighscore");
-            output.writeUTF(username);
-            output.writeUTF(String.valueOf(newHighscore));
+            out.writeUTF("$start");
+            out.writeUTF("$sethighscore");
+            out.writeUTF(username);
+            out.writeUTF(String.valueOf(newHighscore));
 
             // Antwort verarbeiten
-            String line = input.readUTF();
+            String line = in.readUTF();
             error = Integer.parseInt(line) - 1000;
         } catch (Exception e) {
             e.printStackTrace();
@@ -130,8 +130,8 @@ public class DatabaseClient {
 
         // Verbindung schließen
         try {
-            input.close();
-            output.close();
+            in.close();
+            out.close();
             socket.close();
         } catch (Exception e) {
             e.printStackTrace();
@@ -190,9 +190,9 @@ public class DatabaseClient {
                 socket = new Socket(HOST, PORT);
                 System.out.println("Connected to Server at: " + HOST);
 
-                input = new DataInputStream(System.in);
+                in = new DataInputStream(System.in);
 
-                output = new DataOutputStream(socket.getOutputStream());
+                out = new DataOutputStream(socket.getOutputStream());
                 return true;
             } catch (Exception e) {
                 e.printStackTrace();
