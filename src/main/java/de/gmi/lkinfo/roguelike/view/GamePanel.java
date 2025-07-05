@@ -42,6 +42,7 @@ public class GamePanel extends AbstractPanel {
     private final GraphicsEntity cooldownbar;
     private final GraphicsEntity health;
     private final GraphicsEntity cooldown;
+    private final GraphicsEntity itemFrame;
     private SoundManager sound;
     private static int HEALTHBAR_X = 15;
     private static int HEALTHBAR_Y = 25;
@@ -86,6 +87,11 @@ public class GamePanel extends AbstractPanel {
         cooldown.setVisible(true);
         cooldown.setScale(COOLDOWN_BAR_SCALE);
         cooldown.setWidth(8);
+        itemFrame = new GraphicsEntity();
+        itemFrame.setImage("item_frame.png");
+        itemFrame.setVisible(true);
+        itemFrame.setWidth(50);
+        itemFrame.setScale(0.4);
         sound = new SoundManager();
 
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
@@ -230,6 +236,21 @@ public class GamePanel extends AbstractPanel {
         FontMetrics metrics = g.getFontMetrics();
         g.drawString(fpsString + " FPS", (int)(scale*10), (int)(scale*50) + metrics.getAscent());
     }
+
+    /**
+     * Zeichnet den Item-Frame und das aktuelle Item (falls vorhanden)
+     * @param g
+     */
+    private void paintItemFrame(Graphics g)
+    {
+        double displayScale = DisplaySpecs.getScale();
+
+        // Beispielposition unten rechts
+        double frameX = screenWidth - 1400 * displayScale;
+        double frameY = screenHeight - 320 * displayScale;
+
+        itemFrame.paintLeftEdge(frameX, frameY, g);
+    }
     
     /** 
      * Zeichnet alles
@@ -247,6 +268,7 @@ public class GamePanel extends AbstractPanel {
         this.paintHealthBar(g);
         this.paintCooldown(g);
         this.paintFPS(g);
+        this.paintItemFrame(g);
     }
 
     /** 
