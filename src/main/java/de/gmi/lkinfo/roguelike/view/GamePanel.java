@@ -38,6 +38,7 @@ public class GamePanel extends AbstractPanel {
     private final int screenWidth;
     private final int screenHeight;
     private final double scale;
+    private final GraphicsEntity cursor;
     private final GraphicsEntity healthBar;
     private final GraphicsEntity cooldownbar;
     private final GraphicsEntity health;
@@ -67,6 +68,10 @@ public class GamePanel extends AbstractPanel {
         screenWidth = DisplaySpecs.getWidth();     // standardisierte screen größe bis window scaling implementiert
         screenHeight = DisplaySpecs.getHeight();
         scale = DisplaySpecs.getScale();
+        cursor = new GraphicsEntity();
+        cursor.setImage("cursor3.png");
+        cursor.setVisible(true);
+        cursor.setScale(2);
         healthBar = new GraphicsEntity();
         healthBar.setImage("Healthbarempty.png");
         cooldownbar = new GraphicsEntity();
@@ -109,6 +114,7 @@ public class GamePanel extends AbstractPanel {
         //sound.playMusic(1);      //testweise abspielen einer temporären game Musik
         setupKeys();
         MouseListener();
+        setCursor(java.awt.Toolkit.getDefaultToolkit().createCustomCursor(new BufferedImage(1,1,BufferedImage.TYPE_4BYTE_ABGR),new java.awt.Point(0,0),"NOCURSOR"));
 
         fps = 0;
     }
@@ -218,6 +224,19 @@ public class GamePanel extends AbstractPanel {
         cooldown.setHeight(barHeight);
         cooldown.paintLeftEdgeBottomToTop((COOLDOWNBAR_X + 2)*displayScale, bottomY, g);
     }
+    
+    public void paintcursor(Graphics g){
+
+        Point windowLocation = GamePanel.this.getLocationOnScreen();
+        double absoluteMouseX = MouseInfo.getPointerInfo().getLocation().getX();
+        double absoluteMouseY = MouseInfo.getPointerInfo().getLocation().getY();
+
+        double relativeX = (absoluteMouseX - windowLocation.x) / scale;
+        double relativeY = (absoluteMouseY - windowLocation.y) / scale;
+        cursor.paintCenter(relativeX, relativeY, g);
+
+    }
+
 
     /** 
      * Zeichnet FPS-Counter
@@ -275,6 +294,7 @@ public class GamePanel extends AbstractPanel {
         this.paintCooldown(g);
         this.paintFPS(g);
         this.paintItemFrame(g);
+        this.paintcursor(g);
     }
 
     /** 
