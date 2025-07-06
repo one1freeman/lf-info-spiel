@@ -26,6 +26,7 @@ import javax.swing.JComponent;
 import javax.swing.KeyStroke;
 
 import de.gmi.lkinfo.roguelike.model.entities.Player;
+import de.gmi.lkinfo.roguelike.model.entities.Weapon;
 import de.gmi.lkinfo.roguelike.model.levels.Room;
 import de.gmi.lkinfo.roguelike.util.DisplaySpecs;
 import de.gmi.lkinfo.roguelike.util.Mathematics;
@@ -126,7 +127,7 @@ public class GamePanel extends AbstractPanel {
         InputMap im = getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW); // Changed for better focus handling
         ActionMap am = getActionMap();
 
-        String[] keys = {"W", "A", "S", "D", "UP", "DOWN", "LEFT", "RIGHT", "SPACE", "Q"};
+        String[] keys = {"W", "A", "S", "D", "UP", "DOWN", "LEFT", "RIGHT", "SPACE", "Q", "1", "2"};
         for (String key : keys) {
             im.put(KeyStroke.getKeyStroke("pressed " + key), key + "pressed");
             im.put(KeyStroke.getKeyStroke("released " + key), key + "released");
@@ -188,6 +189,13 @@ public class GamePanel extends AbstractPanel {
             player.dodge(new double[]{dx, dy});
         }
         
+        if (pressedKeys.contains("1")) {
+            player.setWeapon(new Weapon(1, 0.5, 15, room, true, "shotgun"));
+        }
+
+        if (pressedKeys.contains("2")) {
+            player.setWeapon(new Weapon(1, 0.5, 15, room, true, "pistol"));
+        }
         //if (pressedKeys.contains("F")) {
         
     }   

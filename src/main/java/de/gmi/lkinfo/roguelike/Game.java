@@ -92,7 +92,7 @@ public class Game implements Runnable
 
             if(timer >= 1000){
                 this.gameWindow.updateFPS(drawCount);
-                System.out.println(drawCount + " - " + room.getEnemyCount() + " - " + room.getProjectileCount()+ " - " + player.getHealth());
+                System.out.println(drawCount + " - " + room.getEnemyCount() + " - " + room.getProjectileCount()+ " - " + player.getHealth()+ " - " + player.getWeapon().getGunType());
                 drawCount = 0;
                 timer = 0;
             }
