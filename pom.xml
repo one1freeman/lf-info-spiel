@@ -17,6 +17,14 @@
                 <artifactId>maven-compiler-plugin</artifactId>
             </plugin>
         </plugins>
+        <resources>
+            <resource>
+                <directory>src/main/java/de/gmi/lkinfo/roguelike/view/fonts</directory>
+            </resource>
+            <resource>
+                <directory>src/main/java/de/gmi/lkinfo/roguelike/view/Sound</directory>
+            </resource>
+        </resources>
     </build>
     <name>LK Info Roguelike</name>
 </project>
