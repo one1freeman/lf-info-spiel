@@ -247,7 +247,7 @@ public class Room {
         enemy.setMeeleDamage(10);
         if(Mathematics.chance(0.5)){
             int random = Mathematics.randomThreshold(1, 5);
-            enemy.setWeapon(new Weapon(random, random, 5, this, false));
+            enemy.setWeapon(new Weapon(random, random, 5, this, false, "pistol"));
         }
         enemy.setRoom(this);
         insertEnemy(enemy);

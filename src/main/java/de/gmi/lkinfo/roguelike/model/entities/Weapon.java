@@ -14,7 +14,7 @@ public class Weapon
 
     private final GraphicsEntity weapon_graphics;
 
-    public Weapon(int damage, double coolDown, int speed, Room room, boolean friendly){
+    public Weapon(int damage, double coolDown, int speed, Room room, boolean friendly, String gunType){
         
         this.damage = damage;
         this.coolDown = (int)(coolDown*1000);
@@ -22,11 +22,25 @@ public class Weapon
         this.room = room;
         this.friendly = friendly;
 
-        this.weapon_graphics = new GraphicsEntity();
-        weapon_graphics.setImage("gun1.png");
-        weapon_graphics.setVisible(true);
-        weapon_graphics.setWidth(50);
-        weapon_graphics.setScale(2);
+        if(gunType == "pistol"){
+            this.weapon_graphics = new GraphicsEntity();
+            weapon_graphics.setImage("pistol.png");
+            weapon_graphics.setVisible(true);
+            weapon_graphics.setWidth(20);
+            weapon_graphics.setScale(0.25);
+        }else if(gunType == "shotgun"){
+            this.weapon_graphics = new GraphicsEntity();
+            weapon_graphics.setImage("shotgun.png");
+            weapon_graphics.setVisible(true);
+            weapon_graphics.setWidth(20);
+            weapon_graphics.setScale(0.2);
+        }else{
+            this.weapon_graphics = new GraphicsEntity();
+            weapon_graphics.setImage("pistol.png");
+            weapon_graphics.setVisible(true);
+            weapon_graphics.setWidth(20);
+            weapon_graphics.setScale(0.25);
+        }
     }
     
     /** 

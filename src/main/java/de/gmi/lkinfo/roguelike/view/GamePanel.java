@@ -272,7 +272,7 @@ public class GamePanel extends AbstractPanel {
         if (player.getWeapon() != null) {
             GraphicsEntity weaponGraphics = player.getWeapon().getGraphicsEntity();
             if (weaponGraphics != null) {
-                weaponGraphics.paintLeftEdge(frameX + 140 * displayScale, frameY + 30 * displayScale, g);
+                weaponGraphics.paintLeftEdge(frameX + 200 * displayScale, frameY + 33 * displayScale, g);
             }
         }
     }
