@@ -238,14 +238,13 @@ public class GamePanel extends AbstractPanel {
     }
 
     /**
-     * Zeichnet den Item-Frame und das aktuelle Item (falls vorhanden)
+     * Zeichnet den Item-Frame und das aktuelle Item
      * @param g
      */
     private void paintItemFrame(Graphics g)
     {
         double displayScale = DisplaySpecs.getScale();
 
-        // Beispielposition unten rechts
         double frameX = screenWidth - 1400 * displayScale;
         double frameY = screenHeight - 320 * displayScale;
 
@@ -254,7 +253,6 @@ public class GamePanel extends AbstractPanel {
         if (player.getWeapon() != null) {
             GraphicsEntity weaponGraphics = player.getWeapon().getGraphicsEntity();
             if (weaponGraphics != null) {
-                // Position und ggf. anpassen (wir überschreiben x/y vor dem Zeichnen)
                 weaponGraphics.paintLeftEdge(frameX + 140 * displayScale, frameY + 30 * displayScale, g);
             }
         }
