@@ -130,6 +130,7 @@ public class Room {
         for (int i = 0; i < enemies.getLength(); i++) {
             Enemy enemy = (Enemy) enemies.get(i);
             enemy.paint(g);
+            enemy.paintEnemyHealth(g);
         }
 
         player.paint(g);

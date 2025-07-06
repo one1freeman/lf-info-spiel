@@ -1,10 +1,18 @@
 package de.gmi.lkinfo.roguelike.model.entities;
 
+import java.awt.Graphics;
+
 import de.gmi.lkinfo.roguelike.util.Mathematics;
+import de.gmi.lkinfo.roguelike.view.GraphicsEntity;
 
 public class Enemy extends Character
 {
     protected int detectionRadius;
+    private final GraphicsEntity healthbar;
+    private final GraphicsEntity enemyHealth;
+    private static double widthHealth = 43;
+    private static double heightHealth = 80;
+
 
     public Enemy()
     {
@@ -14,6 +22,17 @@ public class Enemy extends Character
         setWidth(graphics.setImage("1.png"));
         graphics.setScale(2.5);
         graphics.setVisible(true);
+
+        healthbar = new GraphicsEntity();
+        healthbar.setImage("Healthbaremty.png");
+        healthbar.setVisible(true);
+
+
+        enemyHealth = new GraphicsEntity();
+        enemyHealth.setImage("Rot.png");
+        enemyHealth.setVisible(true);
+        enemyHealth.setHeight(3);
+        enemyHealth.setWidth(widthHealth);
     }
 
 
@@ -125,5 +144,16 @@ public class Enemy extends Character
         } else{
             setWidth(graphics.setImage("1.png"));
         }
+    }
+
+    public void paintEnemyHealth(Graphics g)
+    {
+        double xtmp = this.getX();
+        double ytmp = this.getY();
+
+        enemyHealth.setWidth(widthHealth * (double)this.getHealth() / (double)this.getmaxHealth());
+        healthbar.paintCenter(xtmp, ytmp - heightHealth, g);
+        enemyHealth.paintCenter(xtmp, ytmp - heightHealth, g);
+
     }
 }
