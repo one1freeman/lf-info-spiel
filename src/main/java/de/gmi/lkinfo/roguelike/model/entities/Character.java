@@ -13,7 +13,7 @@ public abstract class Character extends Entity // "Figur", aus Konsistenzgründe
      * @param direction
      * @return Projectile
      */
-    public Projectile attack(double [] direction)
+    public Projectile[] attack(double [] direction)
     {
         // Falls eine Waffe vorhanden, mit ihr schießen
         if (weapon != null) {
