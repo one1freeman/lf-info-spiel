@@ -247,10 +247,20 @@ public class Room {
         enemy.setHealth(3);
         enemy.setMeeleCooldown(2500);
         enemy.setMeeleDamage(10);
-        if(Mathematics.chance(0.5)){
-            int random = Mathematics.randomThreshold(1, 5);
-            enemy.setWeapon(new Pistol(random, random, 5, this, false));
+
+        Weapon weapon;
+        if (Mathematics.chance(0.5)) {
+            weapon = new de.gmi.lkinfo.roguelike.model.entities.Shotgun(Mathematics.randomThreshold(5, 10), 
+            Mathematics.randomThreshold(1, 3), 
+            Mathematics.randomThreshold(5, 10), this, false);
+        } else {
+            weapon = new de.gmi.lkinfo.roguelike.model.entities.Pistol(Mathematics.randomThreshold(5, 25), 
+            Mathematics.randomThreshold(1, 3), 
+            Mathematics.randomThreshold(5, 15), this, false);
         }
+
+        enemy.setWeapon(weapon);
+
         enemy.setRoom(this);
         insertEnemy(enemy);
     }
