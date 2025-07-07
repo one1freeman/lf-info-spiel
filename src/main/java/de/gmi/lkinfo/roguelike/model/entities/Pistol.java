@@ -22,6 +22,7 @@ public class Pistol extends Weapon {
         if (canShoot()) {
             lastShot = System.currentTimeMillis();
             Projectile p = new Projectile(x, y, direction, damage, speed, friendly);
+            p.setLifetime(2);
             room.insertProjectile(p);
             SoundManager.getInstance().playSoundeffect(2);
             return new Projectile[]{p};

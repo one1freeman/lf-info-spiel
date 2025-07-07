@@ -273,10 +273,12 @@ public class Room {
             weapon = new de.gmi.lkinfo.roguelike.model.entities.Shotgun(Mathematics.randomThreshold(5, 10), 
             Mathematics.randomThreshold(1, 3), 
             Mathematics.randomThreshold(5, 10), this, false);
+            enemy.setGunType("Shotgun");
         } else {
             weapon = new de.gmi.lkinfo.roguelike.model.entities.Pistol(Mathematics.randomThreshold(5, 25), 
             Mathematics.randomThreshold(1, 3), 
             Mathematics.randomThreshold(5, 15), this, false);
+            enemy.setGunType("Pistol");
         }
 
         enemy.setWeapon(weapon);

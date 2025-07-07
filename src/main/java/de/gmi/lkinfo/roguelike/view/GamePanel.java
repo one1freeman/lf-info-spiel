@@ -46,6 +46,7 @@ public class GamePanel extends AbstractPanel {
     private final GraphicsEntity cooldownbar;
     private final GraphicsEntity health;
     private final GraphicsEntity cooldown;
+    private final GraphicsEntity cooldown2;
     private final GraphicsEntity itemFrame;
     private SoundManager sound;
     private static int HEALTHBAR_X = 15;
@@ -57,6 +58,7 @@ public class GamePanel extends AbstractPanel {
     private static double COOLDOWN_BAR_SCALE = 1.1;
     private static double maxBarHeight = 46;
     private static double ratio = 0;
+    private static double maxBarWidth = 72;
 
     private int fps;
 
@@ -95,6 +97,10 @@ public class GamePanel extends AbstractPanel {
         cooldown.setVisible(true);
         cooldown.setScale(COOLDOWN_BAR_SCALE);
         cooldown.setWidth(8);
+        cooldown2 = new GraphicsEntity();
+        cooldown2.setVisible(true);
+        cooldown2.setHeight(400);
+        cooldown2.setImage("cooldown.png");
         itemFrame = new GraphicsEntity();
         itemFrame.setImage("item_frame.png");
         itemFrame.setVisible(true);
@@ -196,10 +202,12 @@ public class GamePanel extends AbstractPanel {
         
         if (pressedKeys.contains("1")) {
             player.setWeapon(new Pistol(1, 0.5, 15, room, true));
+            player.setGunType("Pistol");
         }
 
         if (pressedKeys.contains("2")) {
-            player.setWeapon(new Shotgun(1, 0.5, 15, room, true));
+            player.setWeapon(new Shotgun(1, 1, 15, room, true));
+            player.setGunType("Shotgun");
         }
         // Use potion with Q
         if (pressedKeys.contains("Q") && player.hasPotion()) {
@@ -241,7 +249,18 @@ public class GamePanel extends AbstractPanel {
         cooldown.setHeight(barHeight);
         cooldown.paintLeftEdgeBottomToTop((COOLDOWNBAR_X + 2)*displayScale, bottomY, g);
     }
-    
+
+    public void paintCooldown2(Graphics g){
+
+        double displayScale = DisplaySpecs.getScale();
+        ratio = (System.currentTimeMillis()-(double)player.getWeapon().getLastShot())/(double)player.getWeapon().cooldown();
+        double barWidth = maxBarWidth * Math.min(ratio, 1.0);
+        cooldown2.setWidth(barWidth);
+        cooldown2.setHeight(72);
+        cooldown2.paintLeftEdge(72 * displayScale, 432 * displayScale, g);
+        cooldown2.setAlpha(0.5f);
+    }
+
     public void paintcursor(Graphics g){
 
         Point windowLocation = GamePanel.this.getLocationOnScreen();
@@ -312,6 +331,7 @@ public class GamePanel extends AbstractPanel {
         this.paintFPS(g);
         this.paintItemFrame(g);
         this.paintcursor(g);
+        this.paintCooldown2(g);
 
         int potionCount = player.getPotionCount();
         int iconSpacing = 60;
