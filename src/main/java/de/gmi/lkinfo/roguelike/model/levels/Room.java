@@ -160,8 +160,17 @@ public class Room {
             }
 
             if (hitbox.collision(player.getHitbox()) && !projectile.getFriendly()) { // Kollision mit Spieler überprüfen
-                projectile.receiveDamage(1);
-                player.receiveDamage(projectile.getDamage());
+                if (projectile instanceof de.gmi.lkinfo.roguelike.model.entities.AlpacaTear) {
+                    if (player.getHealth() >= player.getmaxHealth() && player.getPotionCount() < 4) {
+                        player.givePotion();
+                    } else {
+                        player.receiveDamage(projectile.getDamage());
+                    }
+                    projectile.receiveDamage(1);
+                } else {
+                    projectile.receiveDamage(1);
+                    player.receiveDamage(projectile.getDamage());
+                }
             }
 
             if (!projectile.update()) { // entfernt Projectiles
@@ -242,9 +251,20 @@ public class Room {
         }
         enemy.setX(x);
         enemy.setY(y);
-        enemy.setSpeed(3);
+
+        if (Mathematics.chance(0.5)) {
+            enemy.setSpeed(Mathematics.randomThreshold(1, 8));
+        } else{
+            enemy.setSpeed(3);
+        }
+
         enemy.setWidth(120);
-        enemy.setHealth(3);
+
+        if (Mathematics.chance(0.5)) {
+            enemy.setHealth(Mathematics.randomThreshold(1, 13)); 
+        } else{
+            enemy.setHealth(3); 
+        }
         enemy.setMeeleCooldown(2500);
         enemy.setMeeleDamage(10);
 

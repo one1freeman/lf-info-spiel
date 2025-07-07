@@ -36,6 +36,7 @@ public class GamePanel extends AbstractPanel {
     private BufferedImage background;
     private final Set<String> pressedKeys = new HashSet<>();
     private Player player;
+    private GraphicsEntity potionIcon;
     private Room room;
     private final int screenWidth;
     private final int screenHeight;
@@ -99,6 +100,10 @@ public class GamePanel extends AbstractPanel {
         itemFrame.setVisible(true);
         itemFrame.setWidth(50);
         itemFrame.setScale(0.4);
+        potionIcon = new GraphicsEntity();
+        potionIcon.setImage("potion.png");
+        potionIcon.setVisible(true);
+        potionIcon.setScale(0.2);
         sound = new SoundManager();
 
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
@@ -195,6 +200,10 @@ public class GamePanel extends AbstractPanel {
 
         if (pressedKeys.contains("2")) {
             player.setWeapon(new Shotgun(1, 0.5, 15, room, true));
+        }
+        // Use potion with Q
+        if (pressedKeys.contains("Q") && player.hasPotion()) {
+            player.usePotion();
         }
         //if (pressedKeys.contains("F")) {
         
@@ -303,6 +312,15 @@ public class GamePanel extends AbstractPanel {
         this.paintFPS(g);
         this.paintItemFrame(g);
         this.paintcursor(g);
+
+        int potionCount = player.getPotionCount();
+        int iconSpacing = 60;
+        int totalWidth = (potionCount * iconSpacing);
+        int startX = getWidth() / 2 - totalWidth / 4;
+        int potionY = 35;
+        for (int i = 0; i < potionCount; i++) {
+            potionIcon.paintLeftEdge(startX + i * iconSpacing, potionY, g);
+        }
     }
 
     /** 
