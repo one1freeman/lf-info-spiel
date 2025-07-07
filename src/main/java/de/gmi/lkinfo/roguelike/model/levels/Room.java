@@ -3,6 +3,7 @@ package de.gmi.lkinfo.roguelike.model.levels;
 import de.gmi.lkinfo.roguelike.model.entities.AlpacaTear;
 import de.gmi.lkinfo.roguelike.model.entities.Enemy;
 import de.gmi.lkinfo.roguelike.model.entities.Hitbox;
+import de.gmi.lkinfo.roguelike.model.entities.Pistol;
 import de.gmi.lkinfo.roguelike.model.entities.Player;
 import de.gmi.lkinfo.roguelike.model.entities.Projectile;
 import de.gmi.lkinfo.roguelike.model.entities.Weapon;
@@ -248,7 +249,7 @@ public class Room {
         enemy.setMeeleDamage(10);
         if(Mathematics.chance(0.5)){
             int random = Mathematics.randomThreshold(1, 5);
-            enemy.setWeapon(new Weapon(random, random, 5, this, false, "pistol"));
+            enemy.setWeapon(new Pistol(random, random, 5, this, false));
         }
         enemy.setRoom(this);
         insertEnemy(enemy);

@@ -25,8 +25,9 @@ import javax.swing.InputMap;
 import javax.swing.JComponent;
 import javax.swing.KeyStroke;
 
+import de.gmi.lkinfo.roguelike.model.entities.Pistol;
 import de.gmi.lkinfo.roguelike.model.entities.Player;
-import de.gmi.lkinfo.roguelike.model.entities.Weapon;
+import de.gmi.lkinfo.roguelike.model.entities.Shotgun;
 import de.gmi.lkinfo.roguelike.model.levels.Room;
 import de.gmi.lkinfo.roguelike.util.DisplaySpecs;
 import de.gmi.lkinfo.roguelike.util.Mathematics;
@@ -173,7 +174,6 @@ public class GamePanel extends AbstractPanel {
 
     private void updateKeys() {
         int dx = 0, dy = 0;
-        int dY = 0, dX = 0;
 
         if (pressedKeys.contains("W")) dy += -1;
         if (pressedKeys.contains("S")) dy +=  1;
@@ -190,11 +190,11 @@ public class GamePanel extends AbstractPanel {
         }
         
         if (pressedKeys.contains("1")) {
-            player.setWeapon(new Weapon(1, 0.5, 15, room, true, "shotgun"));
+            player.setWeapon(new Pistol(1, 0.5, 15, room, true));
         }
 
         if (pressedKeys.contains("2")) {
-            player.setWeapon(new Weapon(1, 0.5, 15, room, true, "pistol"));
+            player.setWeapon(new Shotgun(1, 0.5, 15, room, true));
         }
         //if (pressedKeys.contains("F")) {
         
