@@ -256,6 +256,11 @@ public class GamePanel extends AbstractPanel {
         double displayScale = DisplaySpecs.getScale();
         ratio = (System.currentTimeMillis()-(double)player.getWeapon().getLastShot())/(double)player.getWeapon().cooldown();
         double barWidth = maxBarWidth * Math.min(ratio, 1.0);
+        if(Math.min(ratio, 1.0) == 1.0){
+            cooldown2.setAlpha(0.0f);
+        } else {
+            cooldown2.setAlpha(0.5f);
+        }
         cooldown2.setWidth(barWidth);
         cooldown2.setHeight(72);
         cooldown2.paintLeftEdge(72 * displayScale, 432 * displayScale, g);
