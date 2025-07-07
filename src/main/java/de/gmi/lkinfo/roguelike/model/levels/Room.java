@@ -161,7 +161,7 @@ public class Room {
 
             if (hitbox.collision(player.getHitbox()) && !projectile.getFriendly()) { // Kollision mit Spieler überprüfen
                 if (projectile instanceof de.gmi.lkinfo.roguelike.model.entities.AlpacaTear) {
-                    if (player.getHealth() >= player.getmaxHealth() && player.getPotionCount() < 4) {
+                    if (player.getHealth() >= player.getmaxHealth()) {
                         player.givePotion();
                     } else {
                         player.receiveDamage(projectile.getDamage());
