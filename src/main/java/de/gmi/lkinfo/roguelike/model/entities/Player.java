@@ -57,13 +57,12 @@ public class Player extends Character {
     }
 
     public void givePotion() {
-        if (potionCount < 3) potionCount++;
+        potionCount++;
     }
 
     public void usePotion() {
         if (potionCount > 0 && this.health < maxHealth) {
             this.health = Math.min(this.health + 20, maxHealth);
-            this.setHealth(this.health);
             potionCount--;
         }
     }
