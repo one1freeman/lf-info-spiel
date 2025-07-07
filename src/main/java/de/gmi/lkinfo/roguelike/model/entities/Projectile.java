@@ -6,7 +6,7 @@ public class Projectile extends Entity {
     private double [] direction; //direction als vector, 1.platz = dx; 2.platz = dy
     private int damage;
     private boolean friendly;
-    private double lifetime = 0.5;
+    private double lifetime = 1000;
     private long creationTime = System.currentTimeMillis();
 
     
