@@ -177,7 +177,7 @@ public class GamePanel extends AbstractPanel {
                 if(e.getButton() == MouseEvent.BUTTON1){
                     player.attack(direction);
                 } else if (e.getButton() == MouseEvent.BUTTON3){
-                    player.meleeAttack(direction);
+                    player.meeleAttack(direction);
                 }
             }
         });
