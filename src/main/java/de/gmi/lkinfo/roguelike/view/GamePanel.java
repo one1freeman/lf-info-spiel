@@ -139,7 +139,7 @@ public class GamePanel extends AbstractPanel {
         InputMap im = getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW); // Changed for better focus handling
         ActionMap am = getActionMap();
 
-        String[] keys = {"W", "A", "S", "D", "UP", "DOWN", "LEFT", "RIGHT", "SPACE", "Q", "1", "2"};
+        String[] keys = {"W", "A", "S", "D", "UP", "DOWN", "LEFT", "RIGHT", "SPACE", "Q", "1", "2", "K"};
         for (String key : keys) {
             im.put(KeyStroke.getKeyStroke("pressed " + key), key + "pressed");
             im.put(KeyStroke.getKeyStroke("released " + key), key + "released");
@@ -212,6 +212,11 @@ public class GamePanel extends AbstractPanel {
         // Use potion with Q
         if (pressedKeys.contains("Q") && player.hasPotion()) {
             player.usePotion();
+        }
+        
+        if (pressedKeys.contains("K")) {
+            player.setHealth(0);
+            player.update();
         }
         //if (pressedKeys.contains("F")) {
         

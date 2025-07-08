@@ -4,6 +4,8 @@ import java.awt.Canvas;
 import java.awt.Color;
 import java.awt.FontMetrics;
 import java.awt.Graphics;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 
 /**
  * MenuTextBox-Steuerelement
@@ -32,11 +34,26 @@ public class MenuTextBox extends Canvas
         this.setSize(100, 30);
         setText(text);
         setForeground(Color.WHITE);
+        this.addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                if (e.getKeyCode() == KeyEvent.VK_BACK_SPACE) {
+                    if (getText().length() > 0) {
+                        String shorterStr = getText().substring(0, getText().length() - 1);
+                        setText(shorterStr);
+                    }
+                }
+                else if (e.getKeyChar() != KeyEvent.CHAR_UNDEFINED)
+                {
+                    setText(getText() + e.getKeyChar());
+                }
+            }
+        });
     }
     
     /**
      * Gibt den Text zurück.
-     * @return
+     * @return den Text
      */
     public String getText()
     {
@@ -51,6 +68,8 @@ public class MenuTextBox extends Canvas
     public void setText(String text)
     {
         this.text = text;
+        validate();
+        repaint();
     }
     
     /**

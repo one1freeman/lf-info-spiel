@@ -4,10 +4,15 @@ import de.gmi.lkinfo.roguelike.Game;
 import de.gmi.lkinfo.roguelike.GameWindow;
 import de.gmi.lkinfo.roguelike.util.DisplaySpecs;
 import java.awt.Dimension;
+import java.awt.event.FocusAdapter;
+import java.awt.event.FocusEvent;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
+import javax.swing.JPanel;
 
 /**
  *
@@ -19,6 +24,10 @@ public class EndPanel extends AbstractPanel {
     
     MenuLabel title;
     MenuLabel waves;
+    MenuLabel highscoreDesc;
+    JPanel highscorePanel;
+    MenuLabel highscoreTextLabel;
+    MenuTextBox highscoreTextBox;
     MenuButton restartButton;
     MenuButton exitButton;
     
@@ -36,7 +45,11 @@ public class EndPanel extends AbstractPanel {
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
         this.setBackground(MenuColors.BACKGROUND);
         this.setForeground(MenuColors.FOREGROUND);
-        
+        this.addFocusListener(new FocusAdapter() {
+            public void focusGained(FocusEvent e) {
+                highscoreTextBox.requestFocusInWindow();
+            }
+        });
         // Titel "Game Over"
         title = new MenuLabel("Game Over");
         title.setFont(MenuLayout.getTitleFont());
@@ -54,6 +67,33 @@ public class EndPanel extends AbstractPanel {
         waves.setMaximumSize(new Dimension(screenWidth, screenHeight / 8));
         title.setForeground(MenuColors.FOREGROUND);
         this.add(waves);
+        
+        highscoreDesc = new MenuLabel("Highscore! Congratulations!");
+        highscoreDesc.setFont(MenuLayout.getButtonFont());
+        highscoreDesc.setMaximumSize(new Dimension(screenWidth, screenHeight / 10));
+        highscoreDesc.setForeground(MenuColors.FOREGROUND);
+        this.add(highscoreDesc);
+        
+        // Bei Highscore: Namenseingabe
+        highscorePanel = new JPanel();
+        highscorePanel.setLayout(new BoxLayout(highscorePanel, BoxLayout.X_AXIS));
+        highscorePanel.setBackground(MenuColors.BACKGROUND);
+        highscorePanel.setMaximumSize(new Dimension(screenWidth, screenHeight / 8));
+        
+        // Eingabebeschriftung
+        highscoreTextLabel = new MenuLabel("Your Name: ");
+        highscoreTextLabel.setFont(MenuLayout.getButtonFont());
+        //highscoreTextLabel.setMaximumSize(new Dimension(screenWidth / 8, screenHeight / 8));
+        highscoreTextLabel.setForeground(MenuColors.FOREGROUND);
+        //highscoreTextLabel.adjustWidthToText(0);
+        highscorePanel.add(highscoreTextLabel);
+        // Eingabetextfeld
+        highscoreTextBox = new MenuTextBox();
+        highscoreTextBox.setFont(MenuLayout.getButtonFont());
+        //highscoreTextBox.setMaximumSize(new Dimension(screenWidth / 4, screenHeight / 8));
+        highscoreTextBox.setForeground(MenuColors.FOREGROUND);
+        highscorePanel.add(highscoreTextBox);
+        this.add(highscorePanel);
         
         // Abstandshalter
         this.add(Box.createRigidArea(new Dimension(0, screenHeight / 16)));

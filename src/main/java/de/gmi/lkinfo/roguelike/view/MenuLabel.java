@@ -1,6 +1,7 @@
 package de.gmi.lkinfo.roguelike.view;
 
 import java.awt.Canvas;
+import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.FontMetrics;
 import java.awt.Graphics;
@@ -52,6 +53,18 @@ public class MenuLabel extends Canvas
     }
     
     /**
+     * Passt die Breite des Steuerelements an den Text an
+     * @param padding Abstand innen vom Rand zum Text
+     */
+    public void adjustWidthToText(int padding)
+    {
+        FontMetrics metrics = this.getFontMetrics(this.getFont());
+        int width = metrics.stringWidth(getText()) + (padding * 2);
+        setMaximumSize(new Dimension(width, getHeight()));
+        setSize(new Dimension(width, getHeight()));
+    }
+    
+    /**
      * Zeichnet das Steuerelement.
      * Bitte ohne guten Grund nicht außerhalb dieser Klasse verwenden. Pfui böse!
      * @param g das Grafikobjekt, mit dem gezeichnet werden soll
@@ -60,10 +73,10 @@ public class MenuLabel extends Canvas
     public void paint(Graphics g)
     {
         FontMetrics metrics = this.getFontMetrics(this.getFont());
-        int fontX = (this.getWidth() - metrics.stringWidth(text)) / 2;
+        int fontX = (this.getWidth() - metrics.stringWidth(getText())) / 2;
         int fontY = (this.getHeight() + metrics.getAscent() - metrics.getDescent() - metrics.getLeading()) / 2;
         
         g.setColor(this.getForeground());
-        g.drawString(text, fontX, fontY);
+        g.drawString(getText(), fontX, fontY);
     }
 }
