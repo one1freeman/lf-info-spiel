@@ -4,6 +4,8 @@ import de.gmi.lkinfo.roguelike.Game;
 import de.gmi.lkinfo.roguelike.GameWindow;
 import de.gmi.lkinfo.roguelike.util.DisplaySpecs;
 import java.awt.Dimension;
+import java.awt.event.FocusAdapter;
+import java.awt.event.FocusEvent;
 import java.awt.event.MouseEvent;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
@@ -17,6 +19,11 @@ public class MenuPanel extends AbstractPanel {
     private final int screenWidth;
     private final int screenHeight;
 
+    MenuLabel title;
+    MenuButton backButton;
+    MenuButton restartButton;
+    MenuButton exitButton;
+    
     /**
      * Erzeugt ein neues MenuPanel
      * @param window das GameWindow, in dem das Panel enthalten ist
@@ -29,19 +36,23 @@ public class MenuPanel extends AbstractPanel {
         // Panel Setup
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
-        
         this.setBackground(MenuColors.BACKGROUND);
         this.setForeground(MenuColors.FOREGROUND);
+        this.addFocusListener(new FocusAdapter() {
+            public void focusGained(FocusEvent e) {
+                backButton.requestFocusInWindow();
+            }
+        });
         
         // Titel "Game Paused"
-        MenuLabel title = new MenuLabel("Game Paused");
+        title = new MenuLabel("Game Paused");
         title.setFont(MenuLayout.getTitleFont());
         title.setMaximumSize(new Dimension(screenWidth, screenHeight / 4));
         title.setForeground(MenuColors.FOREGROUND);
         this.add(title);
         
         // Button "Back to Game"
-        MenuButton backButton = new MenuButton("Back to Game");
+        backButton = new MenuButton("Back to Game");
         backButton.setFont(MenuLayout.getButtonFont());
         backButton.setMaximumSize(new Dimension(screenWidth / 2, screenHeight / 8));
         backButton.setForeground(MenuColors.BTN_FOREGROUND);
@@ -61,7 +72,7 @@ public class MenuPanel extends AbstractPanel {
         this.add(Box.createRigidArea(new Dimension(0, screenHeight / 16)));
         
         // Button "Restart"
-        MenuButton restartButton = new MenuButton("Restart");
+        restartButton = new MenuButton("Restart");
         restartButton.setFont(MenuLayout.getButtonFont());
         restartButton.setMaximumSize(new Dimension(screenWidth / 2, screenHeight / 8));
         restartButton.setForeground(MenuColors.BTN_FOREGROUND);
@@ -81,7 +92,7 @@ public class MenuPanel extends AbstractPanel {
         this.add(Box.createRigidArea(new Dimension(0, screenHeight / 16)));
         
         // Button "Quit Game"
-        MenuButton exitButton = new MenuButton("Quit Game");
+        exitButton = new MenuButton("Quit Game");
         exitButton.setFont(MenuLayout.getButtonFont());
         exitButton.setMaximumSize(new Dimension(screenWidth / 2, screenHeight / 8));
         exitButton.setForeground(MenuColors.BTN_FOREGROUND);

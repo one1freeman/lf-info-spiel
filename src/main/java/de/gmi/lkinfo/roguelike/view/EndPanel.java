@@ -4,6 +4,7 @@ import de.gmi.lkinfo.roguelike.Game;
 import de.gmi.lkinfo.roguelike.GameWindow;
 import de.gmi.lkinfo.roguelike.util.DisplaySpecs;
 import java.awt.Dimension;
+import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
@@ -15,7 +16,12 @@ import javax.swing.BoxLayout;
 public class EndPanel extends AbstractPanel {
     private final int screenWidth;
     private final int screenHeight;
-
+    
+    MenuLabel title;
+    MenuLabel waves;
+    MenuButton restartButton;
+    MenuButton exitButton;
+    
     /**
      * Erzeugt ein neues EndPanel
      * @param window das GameWindow, in dem das Panel enthalten ist
@@ -28,12 +34,11 @@ public class EndPanel extends AbstractPanel {
         // Panel Setup
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
-        
         this.setBackground(MenuColors.BACKGROUND);
         this.setForeground(MenuColors.FOREGROUND);
         
         // Titel "Game Over"
-        MenuLabel title = new MenuLabel("Game Over");
+        title = new MenuLabel("Game Over");
         title.setFont(MenuLayout.getTitleFont());
         title.setMaximumSize(new Dimension(screenWidth, screenHeight / 4));
         title.setForeground(MenuColors.FOREGROUND);
@@ -44,7 +49,7 @@ public class EndPanel extends AbstractPanel {
         if (window.getWave() == 1)
             wavesText = "You survived 1 room";
         else wavesText = "You survived " + window.getWave() + " rooms";
-        MenuLabel waves = new MenuLabel(wavesText);
+        waves = new MenuLabel(wavesText);
         waves.setFont(MenuLayout.getButtonFont());
         waves.setMaximumSize(new Dimension(screenWidth, screenHeight / 8));
         title.setForeground(MenuColors.FOREGROUND);
@@ -54,7 +59,7 @@ public class EndPanel extends AbstractPanel {
         this.add(Box.createRigidArea(new Dimension(0, screenHeight / 16)));
         
         // Button "Restart"
-        MenuButton restartButton = new MenuButton("Restart");
+        restartButton = new MenuButton("Restart");
         restartButton.setFont(MenuLayout.getButtonFont());
         restartButton.setMaximumSize(new Dimension(screenWidth / 2, screenHeight / 8));
         restartButton.setForeground(MenuColors.BTN_FOREGROUND);
@@ -62,7 +67,7 @@ public class EndPanel extends AbstractPanel {
         restartButton.setBackgroundHover(MenuColors.BTN_HOVER);
         restartButton.setBackgroundPressed(MenuColors.BTN_PRESSED);
         restartButton.setBorderThickness(MenuLayout.getButtonBorderThickness());
-        restartButton.addMouseListener(new java.awt.event.MouseAdapter() {
+        restartButton.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
                 Game.getInstance().setGame();
@@ -74,7 +79,7 @@ public class EndPanel extends AbstractPanel {
         this.add(Box.createRigidArea(new Dimension(0, screenHeight / 16)));
        
         // Button "Quit Game"
-        MenuButton exitButton = new MenuButton("Quit Game");
+        exitButton = new MenuButton("Quit Game");
         exitButton.setFont(MenuLayout.getButtonFont());
         exitButton.setMaximumSize(new Dimension(screenWidth / 2, screenHeight / 8));
         exitButton.setForeground(MenuColors.BTN_FOREGROUND);
@@ -82,7 +87,7 @@ public class EndPanel extends AbstractPanel {
         exitButton.setBackgroundHover(MenuColors.BTNEXIT_HOVER);
         exitButton.setBackgroundPressed(MenuColors.BTNEXIT_PRESSED);
         exitButton.setBorderThickness(MenuLayout.getButtonBorderThickness());
-        exitButton.addMouseListener(new java.awt.event.MouseAdapter() {
+        exitButton.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
                 System.exit(0);

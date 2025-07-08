@@ -17,7 +17,12 @@ public class StartPanel extends AbstractPanel
 {
     private final int screenWidth;
     private final int screenHeight;
-
+    
+    MenuLabel title;
+    MenuButton startButton;
+    MenuButton highscoresButton;
+    MenuButton exitButton;
+    
     /**
      * Erzeugt ein neues StartPanel
      * @param window das GameWindow, im dem das Panel enthalten ist
@@ -33,13 +38,13 @@ public class StartPanel extends AbstractPanel
         this.setBackground(MenuColors.BACKGROUND);
         this.setForeground(MenuColors.FOREGROUND);
         
-        MenuLabel title = new MenuLabel("Der zerbrochene Zeigestab");
+        title = new MenuLabel("Der zerbrochene Zeigestab");
         title.setFont(MenuLayout.getTitleFont());
         title.setMaximumSize(new Dimension(screenWidth, screenHeight / 4));
         title.setForeground(MenuColors.FOREGROUND);
         this.add(title);
         
-        MenuButton startButton = new MenuButton("Start Game");
+        startButton = new MenuButton("Start Game");
         startButton.setFont(MenuLayout.getButtonFont());
         startButton.setMaximumSize(new Dimension(screenWidth / 2, screenHeight / 8));
         startButton.setForeground(MenuColors.BTN_FOREGROUND);
@@ -57,7 +62,7 @@ public class StartPanel extends AbstractPanel
         
         this.add(Box.createRigidArea(new Dimension(0, screenHeight / 16)));
         
-        MenuButton highscoresButton = new MenuButton("Highscores");
+        highscoresButton = new MenuButton("Highscores");
         highscoresButton.setFont(MenuLayout.getButtonFont());
         highscoresButton.setMaximumSize(new Dimension(screenWidth / 2, screenHeight / 8));
         highscoresButton.setForeground(MenuColors.BTN_FOREGROUND);
@@ -75,7 +80,7 @@ public class StartPanel extends AbstractPanel
         
         this.add(Box.createRigidArea(new Dimension(0, screenHeight / 16)));
         
-        MenuButton exitButton = new MenuButton("Quit");
+        exitButton = new MenuButton("Quit");
         exitButton.setVisible(true);
         exitButton.setFont(MenuLayout.getButtonFont());
         exitButton.setMaximumSize(new Dimension(screenWidth / 2, screenHeight / 8));
