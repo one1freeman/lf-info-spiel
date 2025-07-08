@@ -13,8 +13,8 @@ import javax.imageio.ImageIO;
 import de.gmi.lkinfo.roguelike.util.DisplaySpecs;
 
 /**
- * @author Gerry
  * Beinhaltet eine Grafik und kann diese skaliert zeichnen.
+ * @author Gerry (alle nicht anders gekennzeichneten Methoden)
  */
 public class GraphicsEntity {
     private int width;
@@ -44,7 +44,6 @@ public class GraphicsEntity {
     }
 
     /**
-     * @author Gerry
      * Zeichnet Grafik relativ zur Mitte
      * 
      * @param x
@@ -142,7 +141,7 @@ public class GraphicsEntity {
 
     /**
      * Setzt zusätzliche Skalierung zur Standartskalierung der Grafik.
-     * 
+     *
      * @param Skalierung
      */
     public void setScale(double scale) {

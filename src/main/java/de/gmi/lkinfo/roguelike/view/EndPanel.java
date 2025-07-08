@@ -25,31 +25,36 @@ public class EndPanel extends AbstractPanel {
         screenWidth = DisplaySpecs.getWidth();     // standardisierte screen größe bis window scaling implementiert
         screenHeight = DisplaySpecs.getHeight();
 
+        // Panel Setup
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
         
         this.setBackground(MenuColors.BACKGROUND);
         this.setForeground(MenuColors.FOREGROUND);
         
-        MenuLabel title = new MenuLabel(MenuLayout.getButtonFont(), "Game Over");
+        // Titel "Game Over"
+        MenuLabel title = new MenuLabel("Game Over");
         title.setFont(MenuLayout.getTitleFont());
         title.setMaximumSize(new Dimension(screenWidth, screenHeight / 4));
         title.setForeground(MenuColors.FOREGROUND);
         this.add(title);
 
+        // Raumzähler
         String wavesText;
         if (window.getWave() == 1)
             wavesText = "You survived 1 room";
         else wavesText = "You survived " + window.getWave() + " rooms";
-        MenuLabel waves = new MenuLabel(MenuLayout.getButtonFont(), wavesText);
+        MenuLabel waves = new MenuLabel(wavesText);
         waves.setFont(MenuLayout.getButtonFont());
         waves.setMaximumSize(new Dimension(screenWidth, screenHeight / 8));
         title.setForeground(MenuColors.FOREGROUND);
         this.add(waves);
         
+        // Abstandshalter
         this.add(Box.createRigidArea(new Dimension(0, screenHeight / 16)));
         
-        MenuButton restartButton = new MenuButton(MenuLayout.getButtonFont(), "Restart");
+        // Button "Restart"
+        MenuButton restartButton = new MenuButton("Restart");
         restartButton.setFont(MenuLayout.getButtonFont());
         restartButton.setMaximumSize(new Dimension(screenWidth / 2, screenHeight / 8));
         restartButton.setForeground(MenuColors.BTN_FOREGROUND);
@@ -65,9 +70,11 @@ public class EndPanel extends AbstractPanel {
         });
         this.add(restartButton);
         
+        // Abstandshalter
         this.add(Box.createRigidArea(new Dimension(0, screenHeight / 16)));
-        
-        MenuButton exitButton = new MenuButton(MenuLayout.getButtonFont(), "Quit Game");
+       
+        // Button "Quit Game"
+        MenuButton exitButton = new MenuButton("Quit Game");
         exitButton.setFont(MenuLayout.getButtonFont());
         exitButton.setMaximumSize(new Dimension(screenWidth / 2, screenHeight / 8));
         exitButton.setForeground(MenuColors.BTN_FOREGROUND);
