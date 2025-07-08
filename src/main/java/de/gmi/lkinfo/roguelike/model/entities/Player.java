@@ -3,8 +3,8 @@ import de.gmi.lkinfo.roguelike.util.GameBoundaries;
 import de.gmi.lkinfo.roguelike.util.Mathematics;
 import de.gmi.lkinfo.roguelike.util.list.List;
 
-public class Player extends Character
-{
+public class Player extends Character {
+    private int potionCount = 0;
     public List items;
     public boolean dodging;
     private long dodgeCoolDown;
@@ -25,6 +25,7 @@ public class Player extends Character
         dodgelength = 150;
         dodgeDirection = new double[]{0,0};
         dodgeMultiplier = 30;
+        maxHealth = 100;
 
 
         items = new List();
@@ -45,6 +46,25 @@ public class Player extends Character
             return false;
         }
         return true;
+    }
+
+    public boolean hasPotion() {
+        return potionCount > 0;
+    }
+
+    public int getPotionCount() {
+        return potionCount;
+    }
+
+    public void givePotion() {
+        potionCount++;
+    }
+
+    public void usePotion() {
+        if (potionCount > 0 && this.health < maxHealth) {
+            this.health = Math.min(this.health + 20, maxHealth);
+            potionCount--;
+        }
     }
 
 

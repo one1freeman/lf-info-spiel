@@ -3,6 +3,7 @@ package de.gmi.lkinfo.roguelike.model.levels;
 import de.gmi.lkinfo.roguelike.model.entities.AlpacaTear;
 import de.gmi.lkinfo.roguelike.model.entities.Enemy;
 import de.gmi.lkinfo.roguelike.model.entities.Hitbox;
+import de.gmi.lkinfo.roguelike.model.entities.Pistol;
 import de.gmi.lkinfo.roguelike.model.entities.Player;
 import de.gmi.lkinfo.roguelike.model.entities.Projectile;
 import de.gmi.lkinfo.roguelike.model.entities.Weapon;
@@ -195,8 +196,17 @@ public class Room {
             }
 
             if (hitbox.collision(player.getHitbox()) && !projectile.getFriendly()) { // Kollision mit Spieler überprüfen
-                projectile.receiveDamage(1);
-                player.receiveDamage(projectile.getDamage());
+                if (projectile instanceof de.gmi.lkinfo.roguelike.model.entities.AlpacaTear) {
+                    if (player.getHealth() >= player.getmaxHealth()) {
+                        player.givePotion();
+                    } else {
+                        player.receiveDamage(projectile.getDamage());
+                    }
+                    projectile.receiveDamage(1);
+                } else {
+                    projectile.receiveDamage(1);
+                    player.receiveDamage(projectile.getDamage());
+                }
             }
 
             if (!projectile.update()) { // entfernt Projectiles
@@ -305,15 +315,38 @@ public class Room {
         }
         enemy.setX(x);
         enemy.setY(y);
-        enemy.setSpeed(3);
+
+        if (Mathematics.chance(0.5)) {
+            enemy.setSpeed(Mathematics.randomThreshold(1, 8));
+        } else{
+            enemy.setSpeed(3);
+        }
+
         enemy.setWidth(120);
-        enemy.setHealth(3);
+
+        if (Mathematics.chance(0.5)) {
+            enemy.setHealth(Mathematics.randomThreshold(1, 13)); 
+        } else{
+            enemy.setHealth(3); 
+        }
         enemy.setMeeleCooldown(2500);
         enemy.setMeeleDamage(10);
-        if(Mathematics.chance(0.5)){
-            int random = Mathematics.randomThreshold(1, 5);
-            enemy.setWeapon(new Weapon(random, random, 5, this, false, "pistol"));
+
+        Weapon weapon;
+        if (Mathematics.chance(0.5)) {
+            weapon = new de.gmi.lkinfo.roguelike.model.entities.Shotgun(Mathematics.randomThreshold(5, 10), 
+            Mathematics.randomThreshold(1, 3), 
+            Mathematics.randomThreshold(5, 10), this, false);
+            enemy.setGunType("Shotgun");
+        } else {
+            weapon = new de.gmi.lkinfo.roguelike.model.entities.Pistol(Mathematics.randomThreshold(5, 25), 
+            Mathematics.randomThreshold(1, 3), 
+            Mathematics.randomThreshold(5, 15), this, false);
+            enemy.setGunType("Pistol");
         }
+
+        enemy.setWeapon(weapon);
+
         enemy.setRoom(this);
         insertEnemy(enemy);
     }

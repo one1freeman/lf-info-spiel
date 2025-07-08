@@ -2,6 +2,7 @@ package de.gmi.lkinfo.roguelike.model.entities;
 public abstract class Character extends Entity // "Figur", aus Konsistenzgründen auf Englisch
 {
     protected Weapon weapon;
+    private String gunType;
     
     public Character()
     {   
@@ -13,7 +14,7 @@ public abstract class Character extends Entity // "Figur", aus Konsistenzgründe
      * @param direction
      * @return Projectile
      */
-    public Projectile attack(double [] direction)
+    public Projectile[] attack(double [] direction)
     {
         // Falls eine Waffe vorhanden, mit ihr schießen
         if (weapon != null) {
@@ -33,4 +34,14 @@ public abstract class Character extends Entity // "Figur", aus Konsistenzgründe
     public Weapon getWeapon() {
         return weapon;
     }
+
+    public void setGunType(String gunTypetmp) {
+        gunType = gunTypetmp;
+
+    }
+
+    public String getGunType() {
+        return gunType;
+    }
+
 }

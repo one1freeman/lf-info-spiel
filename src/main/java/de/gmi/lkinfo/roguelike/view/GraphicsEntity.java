@@ -3,6 +3,9 @@ package de.gmi.lkinfo.roguelike.view;
 import java.awt.Graphics;
 import java.awt.image.BufferedImage;
 import java.io.File;
+import java.awt.Graphics2D;
+import java.awt.AlphaComposite;
+import java.awt.Composite;
 
 import javax.imageio.ImageIO;
 
@@ -17,6 +20,8 @@ public class GraphicsEntity {
     private int height;
     private double scale;
     private boolean visible;
+    private Graphics2D g2d;
+    private float alpha = 1.0f; // Standard Alpha Wert
 
     private BufferedImage image;
 
@@ -59,13 +64,22 @@ public class GraphicsEntity {
      * @param y
      * @param g
      */
+    public void setAlpha(float alpha) {
+        this.alpha = alpha;
+    }
+
     public void paintLeftEdge(double x, double y, Graphics g) {
         int nx = (int) (x / 2 * DisplaySpecs.getScale());
         int ny = (int) (y * DisplaySpecs.getScale());
         int nwidth = (int) width;
         int nheight = (int) height;
         if (visible) {
-            g.drawImage(image, nx, ny - nheight / 2, nwidth, nheight, null);
+            Graphics2D g2d = (Graphics2D) g;
+            Composite originalComposite = g2d.getComposite();
+
+            g2d.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, alpha));
+            g2d.drawImage(image, nx, ny - nheight / 2, nwidth, nheight, null);
+            g2d.setComposite(originalComposite);
         }
     }
 
@@ -75,7 +89,12 @@ public class GraphicsEntity {
         int nwidth = (int) width;
         int nheight = (int) height;
         if (visible) {
-            g.drawImage(image, nx, ny - nheight, nwidth, nheight, null);
+            Graphics2D g2d = (Graphics2D) g;
+            Composite originalComposite = g2d.getComposite();
+
+            g2d.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, alpha));
+            g2d.drawImage(image, nx, ny - nheight, nwidth, nheight, null);
+            g2d.setComposite(originalComposite);  
         }
     }
 

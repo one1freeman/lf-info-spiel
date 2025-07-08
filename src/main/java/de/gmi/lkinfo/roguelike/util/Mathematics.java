@@ -117,4 +117,14 @@ public class Mathematics{
             double vectorLength = Math.sqrt(diffx * diffx + diffy * diffy);
             return vectorLength;
     }
+    
+    public static double[] rotate(double[] vec, double angleDegrees) {
+        double angleRadians = Math.toRadians(angleDegrees);
+        double cos = Math.cos(angleRadians);
+        double sin = Math.sin(angleRadians);
+        double x = vec[0] * cos - vec[1] * sin; //x′=x⋅cos(θ)−y⋅sin(θ)
+        double y = vec[0] * sin + vec[1] * cos; //y′=x⋅cos(θ)+y⋅sin(θ)
+        return new double[] { x, y };
+    }
+
 }

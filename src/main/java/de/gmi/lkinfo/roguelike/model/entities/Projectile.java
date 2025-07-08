@@ -6,6 +6,9 @@ public class Projectile extends Entity {
     private double [] direction; //direction als vector, 1.platz = dx; 2.platz = dy
     private int damage;
     private boolean friendly;
+    private double lifetime = 1000;
+    private long creationTime = System.currentTimeMillis();
+
     
     public Projectile(double x, double y, double[] direction, int damage, int speed, boolean friendly)
     {
@@ -34,6 +37,10 @@ public class Projectile extends Entity {
      * @return boolean
      */
     public boolean update() {
+        long now = System.currentTimeMillis();
+        if (now - creationTime > (int)(lifetime * 1000)) {
+            return false; // Projektil wird entfernt
+        }
         this.move(direction);
         return super.update();
     }
@@ -64,5 +71,12 @@ public class Projectile extends Entity {
      */
     public int getDamage() {
         return damage;
+    }
+
+    public long getCreationTime() {
+        return creationTime;
+    }
+    public void setLifetime(double millis) {
+        this.lifetime = millis;
     }
 }

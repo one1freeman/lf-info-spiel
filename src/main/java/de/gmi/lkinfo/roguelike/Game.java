@@ -1,5 +1,6 @@
 package de.gmi.lkinfo.roguelike;
 
+import de.gmi.lkinfo.roguelike.model.entities.Pistol;
 import de.gmi.lkinfo.roguelike.model.entities.Player;
 import de.gmi.lkinfo.roguelike.model.entities.Weapon;
 import de.gmi.lkinfo.roguelike.model.levels.Room;
@@ -52,7 +53,7 @@ public class Game implements Runnable
     {
         room = new Room();
         player = room.getPlayer();
-        player.setWeapon(new Weapon(1, 0.5, 15, room, true, "shotgun"));
+        player.setWeapon(new Pistol(1, 0.5, 15, room, true));
         gameWindow.setNew(player, room);
     }
 

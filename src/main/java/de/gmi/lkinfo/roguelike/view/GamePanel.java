@@ -25,7 +25,9 @@ import javax.swing.InputMap;
 import javax.swing.JComponent;
 import javax.swing.KeyStroke;
 
+import de.gmi.lkinfo.roguelike.model.entities.Pistol;
 import de.gmi.lkinfo.roguelike.model.entities.Player;
+import de.gmi.lkinfo.roguelike.model.entities.Shotgun;
 import de.gmi.lkinfo.roguelike.model.levels.Room;
 import de.gmi.lkinfo.roguelike.util.DisplaySpecs;
 import de.gmi.lkinfo.roguelike.util.Mathematics;
@@ -34,6 +36,7 @@ public class GamePanel extends AbstractPanel {
     private BufferedImage background;
     private final Set<String> pressedKeys = new HashSet<>();
     private Player player;
+    private GraphicsEntity potionIcon;
     private Room room;
     private final int screenWidth;
     private final int screenHeight;
@@ -43,6 +46,7 @@ public class GamePanel extends AbstractPanel {
     private final GraphicsEntity cooldownbar;
     private final GraphicsEntity health;
     private final GraphicsEntity cooldown;
+    private final GraphicsEntity cooldown2;
     private final GraphicsEntity itemFrame;
     private SoundManager sound;
     private static int HEALTHBAR_X = 15;
@@ -54,6 +58,7 @@ public class GamePanel extends AbstractPanel {
     private static double COOLDOWN_BAR_SCALE = 1.1;
     private static double maxBarHeight = 46;
     private static double ratio = 0;
+    private static double maxBarWidth = 72;
 
     private int fps;
 
@@ -92,11 +97,19 @@ public class GamePanel extends AbstractPanel {
         cooldown.setVisible(true);
         cooldown.setScale(COOLDOWN_BAR_SCALE);
         cooldown.setWidth(8);
+        cooldown2 = new GraphicsEntity();
+        cooldown2.setVisible(true);
+        cooldown2.setHeight(400);
+        cooldown2.setImage("cooldown.png");
         itemFrame = new GraphicsEntity();
         itemFrame.setImage("item_frame.png");
         itemFrame.setVisible(true);
         itemFrame.setWidth(50);
         itemFrame.setScale(0.4);
+        potionIcon = new GraphicsEntity();
+        potionIcon.setImage("potion.png");
+        potionIcon.setVisible(true);
+        potionIcon.setScale(0.2);
         sound = new SoundManager();
 
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
@@ -126,7 +139,7 @@ public class GamePanel extends AbstractPanel {
         InputMap im = getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW); // Changed for better focus handling
         ActionMap am = getActionMap();
 
-        String[] keys = {"W", "A", "S", "D", "UP", "DOWN", "LEFT", "RIGHT", "SPACE", "Q"};
+        String[] keys = {"W", "A", "S", "D", "UP", "DOWN", "LEFT", "RIGHT", "SPACE", "Q", "1", "2"};
         for (String key : keys) {
             im.put(KeyStroke.getKeyStroke("pressed " + key), key + "pressed");
             im.put(KeyStroke.getKeyStroke("released " + key), key + "released");
@@ -162,7 +175,7 @@ public class GamePanel extends AbstractPanel {
                 double relativeMouseY = absoluteMouseY - (windowLocation.y + player.getY() * scale);
                 double direction[] = Mathematics.normalize(new double[]{relativeMouseX, relativeMouseY});
                 if(e.getButton() == MouseEvent.BUTTON1){
-                player.attack(direction);
+                    player.attack(direction);
                 } else if (e.getButton() == MouseEvent.BUTTON3){
                     player.meleeAttack(direction);
                 }
@@ -172,7 +185,6 @@ public class GamePanel extends AbstractPanel {
 
     private void updateKeys() {
         int dx = 0, dy = 0;
-        int dY = 0, dX = 0;
 
         if (pressedKeys.contains("W")) dy += -1;
         if (pressedKeys.contains("S")) dy +=  1;
@@ -188,6 +200,19 @@ public class GamePanel extends AbstractPanel {
             player.dodge(new double[]{dx, dy});
         }
         
+        if (pressedKeys.contains("1")) {
+            player.setWeapon(new Pistol(1, 0.5, 15, room, true));
+            player.setGunType("Pistol");
+        }
+
+        if (pressedKeys.contains("2")) {
+            player.setWeapon(new Shotgun(1, 1, 15, room, true));
+            player.setGunType("Shotgun");
+        }
+        // Use potion with Q
+        if (pressedKeys.contains("Q") && player.hasPotion()) {
+            player.usePotion();
+        }
         //if (pressedKeys.contains("F")) {
         
     }   
@@ -208,6 +233,7 @@ public class GamePanel extends AbstractPanel {
     public void paintHealthBar(Graphics g)
     {
         double displayScale = DisplaySpecs.getScale();
+        System.out.println("Health: " + player.getHealth() + " / " + player.getmaxHealth());
         health.setWidth(WIDTH_PARAM * ((double)player.getHealth()/(double)player.getmaxHealth()));
         healthBar.paintLeftEdge(HEALTHBAR_X*displayScale, HEALTHBAR_Y*displayScale, g);
         health.paintLeftEdge((HEALTHBAR_X + 18)*displayScale, (HEALTHBAR_Y - 1)*displayScale, g);
@@ -224,7 +250,23 @@ public class GamePanel extends AbstractPanel {
         cooldown.setHeight(barHeight);
         cooldown.paintLeftEdgeBottomToTop((COOLDOWNBAR_X + 2)*displayScale, bottomY, g);
     }
-    
+
+    public void paintCooldown2(Graphics g){
+
+        double displayScale = DisplaySpecs.getScale();
+        ratio = (System.currentTimeMillis()-(double)player.getWeapon().getLastShot())/(double)player.getWeapon().cooldown();
+        double barWidth = maxBarWidth * Math.min(ratio, 1.0);
+        if(Math.min(ratio, 1.0) == 1.0){
+            cooldown2.setAlpha(0.0f);
+        } else {
+            cooldown2.setAlpha(0.5f);
+        }
+        cooldown2.setWidth(barWidth);
+        cooldown2.setHeight(72);
+        cooldown2.paintLeftEdge(72 * displayScale, 432 * displayScale, g);
+        cooldown2.setAlpha(0.5f);
+    }
+
     public void paintcursor(Graphics g){
 
         Point windowLocation = GamePanel.this.getLocationOnScreen();
@@ -295,6 +337,16 @@ public class GamePanel extends AbstractPanel {
         this.paintFPS(g);
         this.paintItemFrame(g);
         this.paintcursor(g);
+        this.paintCooldown2(g);
+
+        int potionCount = player.getPotionCount();
+        int iconSpacing = 60;
+        int totalWidth = (potionCount * iconSpacing);
+        int startX = getWidth() / 2 - totalWidth / 4;
+        int potionY = 35;
+        for (int i = 0; i < potionCount; i++) {
+            potionIcon.paintLeftEdge(startX + i * iconSpacing, potionY, g);
+        }
     }
 
     /** 
