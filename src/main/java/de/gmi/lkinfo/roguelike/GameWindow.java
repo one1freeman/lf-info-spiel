@@ -186,6 +186,7 @@ public class GameWindow extends JFrame
             if(Mathematics.isInBounds(player.getX(), GameBoundaries.doorXMin, GameBoundaries.width) && Mathematics.isInBounds(player.getY(), GameBoundaries.doorYMin, GameBoundaries.doorYMax)){
                 transit(false);
                 room.clearProjectiles();
+                room.clearItems();
                 wave++;
                 createNewWave();
             }

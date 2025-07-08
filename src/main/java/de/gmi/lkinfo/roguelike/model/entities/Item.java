@@ -1,27 +1,37 @@
 package de.gmi.lkinfo.roguelike.model.entities;
 
-public class Item
+public abstract class Item extends Entity
 {
-    public Effect effect;
     public int uses;
 
     //init
-    public Item(int uses, Effect effect)
+    public Item(double x, double y, int uses)
     {
-        this.effect = effect;
+        super();
+        setX(x);
+        setY(y);
+        setSpeed(0);
+        setHealth(1);
+
         this.uses = uses;
+        
+        setWidth(graphics.setImage("box.png") );
+        graphics.setScale(3);
+        graphics.setVisible(true);
     }
 
-    public void use()
+    public void use(Player player)
     {
-        if(uses > 0)
+        this.uses = uses - 1;
+        updateHealth();
+    }
+
+    public void updateHealth()
+    {
+        if (uses <= 0)
         {
-            //do something
-        }
-        
-        else
-        {
-            //terminate Item
+            receiveDamage(1);
         }
     }
+
 }

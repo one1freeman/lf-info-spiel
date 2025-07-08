@@ -18,10 +18,24 @@ public class Pistol extends Weapon {
     }
 
     @Override
-    public Projectile[] shoot(double x, double y, double[] direction) {
+    public Projectile[] shootPlayer(double x, double y, double[] direction) {
         if (canShoot()) {
             lastShot = System.currentTimeMillis();
             Projectile p = new Projectile(x, y, direction, damage, speed, friendly);
+            p.setLifetime(2);
+            room.insertProjectile(p);
+            SoundManager.getInstance().playSoundeffect(2);
+            return new Projectile[]{p};
+        }
+        return new Projectile[]{};
+    }
+
+    @Override
+    public Projectile[] shootEnemy(double x, double y, double[] direction) {
+        if (canShoot()) {
+            lastShot = System.currentTimeMillis();
+            Projectile p = new Projectile(x, y, direction, damage, speed, friendly);
+            p.setLifetime(2);
             room.insertProjectile(p);
             SoundManager.getInstance().playSoundeffect(2);
             return new Projectile[]{p};

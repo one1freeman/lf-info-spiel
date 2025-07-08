@@ -19,12 +19,38 @@ public class Shotgun extends Weapon {
     }
 
     @Override
-    public Projectile[] shoot(double x, double y, double[] direction) {
+    public Projectile[] shootPlayer(double x, double y, double[] direction) {
         if (canShoot()) {
             lastShot = System.currentTimeMillis();
             Projectile p1 = new Projectile(x, y, direction, damage, speed, friendly);
             Projectile p2 = new Projectile(x, y, Mathematics.rotate(direction, 10), damage, speed, friendly);
             Projectile p3 = new Projectile(x, y, Mathematics.rotate(direction, -10), damage, speed, friendly);
+
+            p1.setLifetime(0.4);
+            p2.setLifetime(0.4);
+            p3.setLifetime(0.4);
+        
+            room.insertProjectile(p1);
+            room.insertProjectile(p2);
+            room.insertProjectile(p3);
+            SoundManager.getInstance().playSoundeffect(2);
+            return new Projectile[]{p1, p2, p3};
+        }
+        return new Projectile[]{};
+    }
+
+    @Override
+    public Projectile[] shootEnemy(double x, double y, double[] direction) {
+        if (canShoot()) {
+            lastShot = System.currentTimeMillis();
+            Projectile p1 = new Projectile(x, y, direction, damage, speed, friendly);
+            Projectile p2 = new Projectile(x, y, Mathematics.rotate(direction, 10), damage, speed, friendly);
+            Projectile p3 = new Projectile(x, y, Mathematics.rotate(direction, -10), damage, speed, friendly);
+
+            p1.setLifetime(1.2);
+            p2.setLifetime(1.2);
+            p3.setLifetime(1.2);
+        
             room.insertProjectile(p1);
             room.insertProjectile(p2);
             room.insertProjectile(p3);

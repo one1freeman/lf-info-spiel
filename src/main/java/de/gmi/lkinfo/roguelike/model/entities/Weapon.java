@@ -26,13 +26,26 @@ public abstract class Weapon {
 
     protected abstract void initGraphics();
 
-    public abstract Projectile[] shoot(double x, double y, double[] direction);
+    public abstract Projectile[] shootPlayer(double x, double y, double[] direction);
+    public abstract Projectile[] shootEnemy(double x, double y, double[] direction);
 
     protected boolean canShoot() {
         return System.currentTimeMillis() - lastShot > coolDown;
     }
 
+    public long getLastShot() {
+        return lastShot;
+    }
+
+    public int cooldown() {
+        return coolDown;
+    }
+
     public GraphicsEntity getGraphicsEntity() {
         return weapon_graphics;
+    }
+
+    public boolean getFriendly() {
+        return friendly;
     }
 }

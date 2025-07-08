@@ -8,10 +8,10 @@ import de.gmi.lkinfo.roguelike.view.GraphicsEntity;
 public class Enemy extends Character
 {
     protected int detectionRadius;
-    private final GraphicsEntity healthbar;
+    
     private final GraphicsEntity enemyHealth;
-    private static double widthHealth = 43;
-    private static double heightHealth = 80;
+    private static double widthHealth = 43;  
+    private static double heightHealth = 80;   
 
 
     public Enemy()
@@ -23,12 +23,7 @@ public class Enemy extends Character
         graphics.setScale(2.5);
         graphics.setVisible(true);
 
-        healthbar = new GraphicsEntity();
-        healthbar.setImage("Healthbaremty.png");
-        healthbar.setVisible(true);
-
-
-        enemyHealth = new GraphicsEntity();
+        enemyHealth = new GraphicsEntity();                             // initialisiert Healthbar
         enemyHealth.setImage("Rot.png");
         enemyHealth.setVisible(true);
         enemyHealth.setHeight(3);
@@ -59,7 +54,7 @@ public class Enemy extends Character
                 this.move(directionMove);
                 //in richtige richtung schießen, aber nur wenn genug entfernt
                 if (vectorLength > width){
-                    this.attack(Mathematics.normalize(directionShoot));
+                    this.attackEnemy(Mathematics.normalize(directionShoot));
                 }
             }
             return true;
@@ -146,13 +141,12 @@ public class Enemy extends Character
         }
     }
 
-    public void paintEnemyHealth(Graphics g)
+    public void paintEnemyHealth(Graphics g)                                               // zeichnet die Healthbar des Enemys in Abhängigkeit seiner Position
     {
-        double xtmp = this.getX();
+        double xtmp = this.getX();      
         double ytmp = this.getY();
 
-        enemyHealth.setWidth(widthHealth * (double)this.getHealth() / (double)this.getmaxHealth());
-        healthbar.paintCenter(xtmp, ytmp - heightHealth, g);
+        enemyHealth.setWidth(widthHealth * (double)this.getHealth() / (double)this.getmaxHealth());              // Länge der Healthbar in Abhängigkeit der Health                                                    // Zeichnen der Healthbar, heightHealth = Abstand von der Mitte des Enemys
         enemyHealth.paintCenter(xtmp, ytmp - heightHealth, g);
 
     }
