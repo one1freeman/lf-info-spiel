@@ -6,6 +6,7 @@ import de.gmi.lkinfo.roguelike.model.entities.Hitbox;
 import de.gmi.lkinfo.roguelike.model.entities.Player;
 import de.gmi.lkinfo.roguelike.model.entities.Projectile;
 import de.gmi.lkinfo.roguelike.model.entities.Weapon;
+import de.gmi.lkinfo.roguelike.model.entities.Item;
 import de.gmi.lkinfo.roguelike.util.list.List;
 import de.gmi.lkinfo.roguelike.view.SoundManager;
 
@@ -20,6 +21,7 @@ public class Room {
     private List enemies;
     private List projectiles;
     private List characters;
+    private List items;
 
     private Player player;
     private long lastScratch = 0;
@@ -28,6 +30,7 @@ public class Room {
         enemies = new List();
         projectiles = new List();
         characters = new List();
+        items = new List();
         this.player = buildStandardPlayer(600, 400);
     }
 
@@ -46,6 +49,12 @@ public class Room {
     public void insertEnemy(Enemy enemy) {
         enemies.addEnd(enemy);
         characters.addEnd(enemy);
+    }
+
+    // Fügt Items ein
+    public void insertItem(Item item)
+    {
+        items.addEnd(item);
     }
 
     /** 
@@ -72,6 +81,12 @@ public class Room {
         return characters;
     }
 
+    // Item-Getter
+    public List getItems()
+    {
+        return items;
+    }
+
     /** 
      * Wie viele Charaktere?
      * @return int
@@ -94,9 +109,23 @@ public class Room {
         return projectiles.getLength();
     }
 
+    // Anzahl Items
+    public int getItemCount()
+    {
+        return items.getLength();
+    }
+
     public void clearProjectiles(){
         for(int i = 0; i < projectiles.getLength(); i++){
             projectiles.remove(1);
+        }
+    }
+
+    public void clearItems()
+    {
+        for (int i = 0; i < items.getLength(); i++)
+        {
+            items.remove(i);
         }
     }
 
@@ -114,6 +143,7 @@ public class Room {
     public void updateEntities() {
         updateProjectiles();
         updateEnemies();
+        updateItems();
         player.update();
     }
 
@@ -131,6 +161,12 @@ public class Room {
             Enemy enemy = (Enemy) enemies.get(i);
             enemy.paint(g);
             enemy.paintEnemyHealth(g);
+        }
+
+        for (int i = 0; i < items.getLength(); i++)
+        {
+            Item item = (Item) items.get(i);
+            item.paint(g);
         }
 
         player.paint(g);
@@ -174,6 +210,34 @@ public class Room {
         }
     }
 
+    public void updateItems()
+    {
+        ArrayList<Integer> removables = new ArrayList<Integer>();
+
+        for (int i = 0; i < items.getLength(); i++)             // Kollision mit Spieler: Item wird genutzt
+        {
+            Item item = (Item) items.get(i);
+            Hitbox hitbox = item.getHitbox();
+
+            if (hitbox.collision(player.getHitbox()))
+            {
+                System.out.println("Kollision Item");
+                item.use(player);
+            }
+
+            if (!item.update())
+            {
+                removables.add(i);
+            }
+        }
+
+        for (int i = 0; i < removables.size(); i++)           //Items werden entfernt
+        {
+            int index = removables.get(i);
+            items.remove(index);
+        }
+    }
+
     /** 
      * Gegner updaten
      */
@@ -186,7 +250,7 @@ public class Room {
             if (!enemy.update(player)) { // entfernt Tote Gegner, und droppt mit gewisser chance Tränen
                 removables.add(enemy);
                 if(Mathematics.chance(0.5)){
-                    insertProjectile(new AlpacaTear(enemy.getX(), enemy.getY()));
+                    insertItem(new AlpacaTear(enemy.getX(), enemy.getY()));
                 }
             }
 
