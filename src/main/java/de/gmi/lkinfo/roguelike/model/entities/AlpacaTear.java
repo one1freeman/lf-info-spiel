@@ -11,10 +11,11 @@ public class AlpacaTear extends Item {
     public void use(Player player) 
     {
         int health = player.getHealth();
-        health = health + 20;
+        int maxHealth = player.getmaxHealth();
 
-        if (health <= player.maxHealth) 
+        if (health < maxHealth) 
         {
+            health = Math.min(health + 20, maxHealth);
             player.setHealth(health);
         }
          else {
