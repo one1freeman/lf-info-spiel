@@ -25,18 +25,21 @@ public class EndPanel extends AbstractPanel {
         screenWidth = DisplaySpecs.getWidth();     // standardisierte screen größe bis window scaling implementiert
         screenHeight = DisplaySpecs.getHeight();
 
+        // Panel Setup
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
         
         this.setBackground(MenuColors.BACKGROUND);
         this.setForeground(MenuColors.FOREGROUND);
         
+        // Titel "Game Over"
         MenuLabel title = new MenuLabel("Game Over");
         title.setFont(MenuLayout.getTitleFont());
         title.setMaximumSize(new Dimension(screenWidth, screenHeight / 4));
         title.setForeground(MenuColors.FOREGROUND);
         this.add(title);
 
+        // Raumzähler
         String wavesText;
         if (window.getWave() == 1)
             wavesText = "You survived 1 room";
@@ -47,8 +50,10 @@ public class EndPanel extends AbstractPanel {
         title.setForeground(MenuColors.FOREGROUND);
         this.add(waves);
         
+        // Abstandshalter
         this.add(Box.createRigidArea(new Dimension(0, screenHeight / 16)));
         
+        // Button "Restart"
         MenuButton restartButton = new MenuButton("Restart");
         restartButton.setFont(MenuLayout.getButtonFont());
         restartButton.setMaximumSize(new Dimension(screenWidth / 2, screenHeight / 8));
@@ -65,8 +70,10 @@ public class EndPanel extends AbstractPanel {
         });
         this.add(restartButton);
         
+        // Abstandshalter
         this.add(Box.createRigidArea(new Dimension(0, screenHeight / 16)));
        
+        // Button "Quit Game"
         MenuButton exitButton = new MenuButton("Quit Game");
         exitButton.setFont(MenuLayout.getButtonFont());
         exitButton.setMaximumSize(new Dimension(screenWidth / 2, screenHeight / 8));

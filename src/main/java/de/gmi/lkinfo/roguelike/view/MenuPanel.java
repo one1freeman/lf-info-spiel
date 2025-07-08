@@ -26,18 +26,21 @@ public class MenuPanel extends AbstractPanel {
         screenWidth = DisplaySpecs.getWidth();     // standardisierte screen größe bis window scaling implementiert
         screenHeight = DisplaySpecs.getHeight();
 
+        // Panel Setup
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         
         this.setBackground(MenuColors.BACKGROUND);
         this.setForeground(MenuColors.FOREGROUND);
         
+        // Titel "Game Paused"
         MenuLabel title = new MenuLabel("Game Paused");
         title.setFont(MenuLayout.getTitleFont());
         title.setMaximumSize(new Dimension(screenWidth, screenHeight / 4));
         title.setForeground(MenuColors.FOREGROUND);
         this.add(title);
         
+        // Button "Back to Game"
         MenuButton backButton = new MenuButton("Back to Game");
         backButton.setFont(MenuLayout.getButtonFont());
         backButton.setMaximumSize(new Dimension(screenWidth / 2, screenHeight / 8));
@@ -54,8 +57,10 @@ public class MenuPanel extends AbstractPanel {
         });
         this.add(backButton);
         
+        // Abstandshalter
         this.add(Box.createRigidArea(new Dimension(0, screenHeight / 16)));
         
+        // Button "Restart"
         MenuButton restartButton = new MenuButton("Restart");
         restartButton.setFont(MenuLayout.getButtonFont());
         restartButton.setMaximumSize(new Dimension(screenWidth / 2, screenHeight / 8));
@@ -72,8 +77,10 @@ public class MenuPanel extends AbstractPanel {
         });
         this.add(restartButton);
         
+        // Abstandshalter
         this.add(Box.createRigidArea(new Dimension(0, screenHeight / 16)));
         
+        // Button "Quit Game"
         MenuButton exitButton = new MenuButton("Quit Game");
         exitButton.setFont(MenuLayout.getButtonFont());
         exitButton.setMaximumSize(new Dimension(screenWidth / 2, screenHeight / 8));
