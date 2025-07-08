@@ -3,7 +3,9 @@ package de.gmi.lkinfo.roguelike.database;
 import java.io.BufferedInputStream;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
+import java.net.InetSocketAddress;
 import java.net.Socket;
+import java.net.SocketAddress;
 import java.util.ArrayList;
 
 /**
@@ -20,6 +22,7 @@ public class DatabaseClient {
 
     private static String HOST = "megarouter3000.myfritz.link";
     private static int PORT = 33060;
+    private static int TIMEOUT = 2000;
 
     public DatabaseClient() {
         this.allUsernames = new ArrayList<String>();
@@ -40,10 +43,7 @@ public class DatabaseClient {
         int error = 0;
 
         // Fehler falls verbindung nicht möglich
-        if (!connect(1)) {
-            System.out.println("Failed to connect to Server at: " + HOST);
-            return 1;
-        }
+        if (!connect(3)) return 1;
 
         
         try {
@@ -56,7 +56,6 @@ public class DatabaseClient {
             
             String line = "";
             line = in.readUTF();
-            System.out.println(line);
 
             // Fehler falls Fehler auf Server
             if (line.equals("1002")) {
@@ -67,16 +66,13 @@ public class DatabaseClient {
                     allUsernames.add(line);
     
                     line = in.readUTF();
-                    System.out.println(line);
                 }
     
                 line = in.readUTF();
-                System.out.println(line);
                 while (!line.equals("$endhighscores")) {
                     allHighscores.add(Integer.parseInt(line));
     
                     line = in.readUTF();
-                    System.out.println(line);
                 }
             }
         } catch (Exception e) {
@@ -112,15 +108,12 @@ public class DatabaseClient {
     public int setHighscore(String username, int newHighscore) {// Fehler falls verbindung nicht möglich
         int error = 0;
 
-        if (username.length() > 50) {
-            return 5;
-        }
+        // maximale Länge der Nicknames in der Datenbank
+        // Überprüfung hier um Verbindungen zu sparen
+        if (username.length() > 50) return 5;
         
         // Fehler falls verbindung nicht möglich
-        if (!connect(1)) {
-            System.out.println("Failed to connect to Server at: " + HOST);
-            return 1;
-        }
+        if (!connect(3)) return 1;
         
         try {
             // Anfrage senden
@@ -128,11 +121,9 @@ public class DatabaseClient {
             out.writeUTF("$sethighscore");
             out.writeUTF(username);
             out.writeUTF(String.valueOf(newHighscore));
-            System.out.println("request sent, waiting for answer");
 
             // Antwort verarbeiten
             String line = in.readUTF();
-            System.out.println(line);
             error = Integer.parseInt(line) - 1000;
         } catch (Exception e) {
             e.printStackTrace();
@@ -198,7 +189,9 @@ public class DatabaseClient {
         for (int i = 0; i < tries; i++) {
             try {
                 System.out.println("Trying to connect to host: " + HOST + " - Try: " + (i + 1));
-                socket = new Socket(HOST, PORT);
+                socket = new Socket();
+                SocketAddress address = new InetSocketAddress(HOST, PORT);
+                socket.connect(address, TIMEOUT);
                 System.out.println("Connected to Server at: " + HOST);
 
                 in = new DataInputStream(new BufferedInputStream(socket.getInputStream()));
@@ -206,9 +199,10 @@ public class DatabaseClient {
                 out = new DataOutputStream(socket.getOutputStream());
                 return true;
             } catch (Exception e) {
-                e.printStackTrace();
+                System.err.println(e);
             }
         }
+        System.out.println("Failed to connect to Server at: " + HOST);
         return false;
     }
 }
