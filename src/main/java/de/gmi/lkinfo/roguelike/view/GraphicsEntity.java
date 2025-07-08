@@ -6,14 +6,15 @@ import java.io.File;
 import java.awt.Graphics2D;
 import java.awt.AlphaComposite;
 import java.awt.Composite;
+import java.awt.geom.AffineTransform;
 
 import javax.imageio.ImageIO;
 
 import de.gmi.lkinfo.roguelike.util.DisplaySpecs;
 
 /**
- * @author Gerry
  * Beinhaltet eine Grafik und kann diese skaliert zeichnen.
+ * @author Gerry (alle nicht anders gekennzeichneten Methoden)
  */
 public class GraphicsEntity {
     private int width;
@@ -22,6 +23,7 @@ public class GraphicsEntity {
     private boolean visible;
     private Graphics2D g2d;
     private float alpha = 1.0f; // Standard Alpha Wert
+    public int angle = 0;
 
     private BufferedImage image;
 
@@ -42,7 +44,6 @@ public class GraphicsEntity {
     }
 
     /**
-     * @author Gerry
      * Zeichnet Grafik relativ zur Mitte
      * 
      * @param x
@@ -53,9 +54,24 @@ public class GraphicsEntity {
         int nx = (int) (x * DisplaySpecs.getScale());
         int ny = (int) (y * DisplaySpecs.getScale());
         if (visible) {
-            g.drawImage(image, nx - width / 2, ny - height / 2, width, height, null);
+            Graphics2D g2d = (Graphics2D) g;
+            Composite originalComposite = g2d.getComposite();
+            AffineTransform originalTransform = g2d.getTransform();
+        
+            // Einfache Transformation
+            g2d.translate(nx - width / 2, ny - height / 2);
+            if (angle != 0) {
+                g2d.rotate(Math.toRadians(angle));
+            }
+        
+            g2d.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, alpha));
+            g2d.drawImage(image, 0, 0, width, height, null);
+        
+            g2d.setTransform(originalTransform);
+            g2d.setComposite(originalComposite);
         }
     }
+    
 
     /**
      * Zeichnet Grafik relativ zum linken Rand
@@ -76,9 +92,18 @@ public class GraphicsEntity {
         if (visible) {
             Graphics2D g2d = (Graphics2D) g;
             Composite originalComposite = g2d.getComposite();
-
+            AffineTransform originalTransform = g2d.getTransform();
+        
+            // Einfache Transformation
+            g2d.translate(nx, ny - nheight / 2);
+            if (angle != 0) {
+                g2d.rotate(Math.toRadians(angle));
+            }
+        
             g2d.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, alpha));
-            g2d.drawImage(image, nx, ny - nheight / 2, nwidth, nheight, null);
+            g2d.drawImage(image, 0, 0, nwidth, nheight, null);
+        
+            g2d.setTransform(originalTransform);
             g2d.setComposite(originalComposite);
         }
     }
@@ -116,7 +141,7 @@ public class GraphicsEntity {
 
     /**
      * Setzt zusätzliche Skalierung zur Standartskalierung der Grafik.
-     * 
+     *
      * @param Skalierung
      */
     public void setScale(double scale) {
@@ -154,4 +179,9 @@ public class GraphicsEntity {
     public double getScale() {
         return scale;
     }
+
+    public void setAngle(int angle){
+        this.angle = angle;
+    }
+
 }

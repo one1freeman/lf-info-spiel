@@ -1,7 +1,10 @@
 package de.gmi.lkinfo.roguelike.model.entities;
+import de.gmi.lkinfo.roguelike.util.DisplaySpecs;
 import de.gmi.lkinfo.roguelike.util.GameBoundaries;
 import de.gmi.lkinfo.roguelike.util.Mathematics;
 import de.gmi.lkinfo.roguelike.util.list.List;
+import de.gmi.lkinfo.roguelike.model.levels.Room;
+import java.awt.MouseInfo;
 
 public class Player extends Character {
     private int potionCount = 0;
@@ -198,4 +201,27 @@ public class Player extends Character {
             }
         }
     }
+
+    public int setPlayerFace(){
+        double absoluteMouseX = MouseInfo.getPointerInfo().getLocation().getX() / DisplaySpecs.getScale();
+        double absoluteMouseY = MouseInfo.getPointerInfo().getLocation().getY() / DisplaySpecs.getScale();
+
+        double ax = (int) (absoluteMouseX - this.getX());
+        double ay = (int) (absoluteMouseY - this.getY());
+
+        int bx = 1;
+        int by = 0;
+
+        double dot = ax * bx + ay * by;
+        double lenA = Math.sqrt(ax * ax + ay * ay);
+        double lenB = Math.sqrt(bx * bx + by * by);
+        double angleRad = Math.acos(dot / (lenA * lenB));   //Winkel zwischen Mausvektor a = (ax, ay) und Referenzvektor b = (1, 0)
+        double cross = bx * ay - by * ax;   //Kreuzprodukt, um die Richtung des Winkels zu bestimmen
+        if (cross < 0) {
+            angleRad = 2 * Math.PI - angleRad;  
+        }
+        double angleDeg = Math.toDegrees(angleRad);
+
+        return (int)angleDeg;
+   }
 }

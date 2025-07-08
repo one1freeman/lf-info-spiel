@@ -1,6 +1,6 @@
 package de.gmi.lkinfo.roguelike.model.entities;
-
 import de.gmi.lkinfo.roguelike.util.Mathematics;
+import de.gmi.lkinfo.roguelike.model.entities.Player;
 
 public class Projectile extends Entity {
     private double [] direction; //direction als vector, 1.platz = dx; 2.platz = dy
@@ -22,9 +22,9 @@ public class Projectile extends Entity {
         this.friendly = friendly;
 
         if (friendly){
-            setWidth(graphics.setImage("projektil_rot.png"));
+            setWidth(graphics.setImage("birdshot.png"));
         } else {
-            setWidth(graphics.setImage("projektil_blau.png"));
+            setWidth(graphics.setImage("projektil_rot.png"));
         }
         graphics.setScale(3);
         graphics.setVisible(true);
@@ -79,4 +79,9 @@ public class Projectile extends Entity {
     public void setLifetime(double millis) {
         this.lifetime = millis;
     }
+
+    public void setGraphic(String image){
+        setWidth(graphics.setImage((image)));
+    }
 }
+    
