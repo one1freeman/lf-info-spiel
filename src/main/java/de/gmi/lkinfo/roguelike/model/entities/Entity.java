@@ -304,7 +304,11 @@ public abstract class Entity implements DataElement{
         this.meeleDamage = damage;
     }
 
+    public void setAngle(int angle) {
+        graphics.setAngle(angle);
 
+    }
+    
     //folgende Methoden müssen nach gebrauch angepasst werden
     public void print(){}
     public boolean isSmallerThan(DataElement delement) {return true;}

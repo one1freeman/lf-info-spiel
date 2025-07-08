@@ -25,6 +25,7 @@ public class Pistol extends Weapon {
             p.setLifetime(2);
             room.insertProjectile(p);
             SoundManager.getInstance().playSoundeffect(2);
+            p.setGraphic("bullet.png");
             return new Projectile[]{p};
         }
         return new Projectile[]{};
