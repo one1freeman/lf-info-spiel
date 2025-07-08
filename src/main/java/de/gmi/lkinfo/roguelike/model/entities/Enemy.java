@@ -54,7 +54,7 @@ public class Enemy extends Character
                 this.move(directionMove);
                 //in richtige richtung schießen, aber nur wenn genug entfernt
                 if (vectorLength > width){
-                    this.attack(Mathematics.normalize(directionShoot));
+                    this.attackEnemy(Mathematics.normalize(directionShoot));
                 }
             }
             return true;

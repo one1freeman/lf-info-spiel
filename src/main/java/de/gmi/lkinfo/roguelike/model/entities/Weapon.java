@@ -26,7 +26,8 @@ public abstract class Weapon {
 
     protected abstract void initGraphics();
 
-    public abstract Projectile[] shoot(double x, double y, double[] direction);
+    public abstract Projectile[] shootPlayer(double x, double y, double[] direction);
+    public abstract Projectile[] shootEnemy(double x, double y, double[] direction);
 
     protected boolean canShoot() {
         return System.currentTimeMillis() - lastShot > coolDown;

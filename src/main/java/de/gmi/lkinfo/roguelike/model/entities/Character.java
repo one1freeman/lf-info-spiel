@@ -14,15 +14,23 @@ public abstract class Character extends Entity // "Figur", aus Konsistenzgründe
      * @param direction
      * @return Projectile
      */
-    public Projectile[] attack(double [] direction)
+    public Projectile[] attackPlayer(double [] direction)
     {
         // Falls eine Waffe vorhanden, mit ihr schießen
         if (weapon != null) {
-            return weapon.shoot(this.x, this.y, direction);
+            return weapon.shootPlayer(this.x, this.y, direction);
         }
         return null;
     }
 
+    public Projectile[] attackEnemy(double [] direction)
+    {
+        // Falls eine Waffe vorhanden, mit ihr schießen
+        if (weapon != null) {
+            return weapon.shootEnemy(this.x, this.y, direction);
+        }
+        return null;
+    }
     /** 
      * Setzt Waffe fest
      * @param weapon
