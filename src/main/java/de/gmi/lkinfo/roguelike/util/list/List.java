@@ -37,6 +37,14 @@ public class List
     }
 
     /**
+     * Entfernt alle DataElements aus der List
+     */
+    public void clear()
+    {
+        start = new ListTerminator();
+    }
+    
+    /**
      * Fuegt am Anfang der List ein DataElement ein
      * @param dnew das hinzuzufuegende DataElement
      */
@@ -52,7 +60,7 @@ public class List
     {
         if(dnew != null) start = start.addEnd(dnew);
     }
-
+    
     /**
      * Sucht nach einem DataElement, das einen bestimmten String enthält
      * @param comparison der zu suchende String

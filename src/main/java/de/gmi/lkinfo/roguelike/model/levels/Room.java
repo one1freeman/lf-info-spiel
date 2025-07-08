@@ -117,17 +117,12 @@ public class Room {
     }
 
     public void clearProjectiles(){
-        for(int i = 0; i < projectiles.getLength(); i++){
-            projectiles.remove(1);
-        }
+        projectiles.clear();
     }
 
     public void clearItems()
     {
-        for (int i = 0; i < items.getLength(); i++)
-        {
-            items.remove(i);
-        }
+        items.clear();
     }
 
     /** 
