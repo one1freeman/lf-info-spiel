@@ -16,22 +16,19 @@ public class MenuLabel extends Canvas
     
     /**
      * Erzeugt ein neues MenuLabel mit leerem Text.
-     * @param font Schriftart
      */
-    public MenuLabel(Font font)
+    public MenuLabel()
     {
-        this(font, "");
+        this("");
     }
     
     /**
      * Erzeugt ein neues MenuLabel mit Text.
-     * @param font Schriftart
      * @param text Text
      */
-    public MenuLabel(Font font, String text)
+    public MenuLabel(String text)
     {
         super();
-        this.setFont(font);
         this.setText(text);
     }
     

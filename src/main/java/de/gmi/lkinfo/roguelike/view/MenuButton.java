@@ -24,14 +24,12 @@ public class MenuButton extends Canvas
     
     /**
      * Erzeugt einen neuen MenuButton mit Text.
-     * @param font Schriftart
      * @param text Text
      */
-    public MenuButton(Font font, String text)
+    public MenuButton(String text)
     {
         super();
         this.setSize(100, 30);
-        setFont(font);
         setText(text);
 
         setBackgroundNormal(Color.DARK_GRAY);
@@ -65,11 +63,10 @@ public class MenuButton extends Canvas
     
     /**
      * Erzeugt einen neuen MenuButton mit leerem Text.
-     * @param font Schriftart
      */
-    public MenuButton(Font font)
+    public MenuButton()
     {
-        this(font, "");
+        this("");
     }
     
     /**
