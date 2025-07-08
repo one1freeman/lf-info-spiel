@@ -196,17 +196,8 @@ public class Room {
             }
 
             if (hitbox.collision(player.getHitbox()) && !projectile.getFriendly()) { // Kollision mit Spieler überprüfen
-                if (projectile instanceof de.gmi.lkinfo.roguelike.model.entities.AlpacaTear) {
-                    if (player.getHealth() >= player.getmaxHealth()) {
-                        player.givePotion();
-                    } else {
-                        player.receiveDamage(projectile.getDamage());
-                    }
-                    projectile.receiveDamage(1);
-                } else {
                     projectile.receiveDamage(1);
                     player.receiveDamage(projectile.getDamage());
-                }
             }
 
             if (!projectile.update()) { // entfernt Projectiles
