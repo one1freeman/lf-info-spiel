@@ -146,7 +146,7 @@ public class Enemy extends Character
         double xtmp = this.getX();      
         double ytmp = this.getY();
 
-        enemyHealth.setWidth(widthHealth * (double)this.getHealth() / (double)this.getmaxHealth());              // Länge der Healthbar in Abhängigkeit der Health                                                    // Zeichnen der Healthbar, heightHealth = Abstand von der Mitte des Enemys
+        enemyHealth.setWidth(widthHealth * (double)this.getHealth() / (double)this.getMaxHealth());              // Länge der Healthbar in Abhängigkeit der Health                                                    // Zeichnen der Healthbar, heightHealth = Abstand von der Mitte des Enemys
         enemyHealth.paintCenter(xtmp, ytmp - heightHealth, g);
 
     }

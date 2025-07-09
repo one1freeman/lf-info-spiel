@@ -126,13 +126,13 @@ public abstract class Entity implements DataElement{
 
     /** 
      * Update-Funktion (räumt sie alle auf)
-     * @return boolean
+     * @return Am Leben?
      */
     public boolean update(){
         boolean outOfBounds = x < -100 || x > 5000 || y < -100 || y > 5000;
 
         if(this.health <= 0 || outOfBounds){
-            die(this);
+            die();
             return false;
         }
         return true;
@@ -140,12 +140,9 @@ public abstract class Entity implements DataElement{
 
     /** 
      * Süßer, süßer Tod...
-     * @param en
      */
-    public void die(Entity en){
+    public void die(){
         // aktionen beim tod, z.b. Animation, ...
-        en = null;
-        System.gc();
     }
     
     /** 
@@ -183,7 +180,7 @@ public abstract class Entity implements DataElement{
      * MaxHealth-Getter
      * @return int
      */
-    public int getmaxHealth(){
+    public int getMaxHealth(){
         return maxHealth;
     }
 

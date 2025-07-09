@@ -42,13 +42,8 @@ public class Player extends Character {
 
     @Override
     public boolean update(){
-        boolean outOfBounds = x < -100 || x > 5000 || y < -100 || y > 5000;
         checkDodge();
-        if(this.health <= 0 || outOfBounds){
-            die(this);
-            return false;
-        }
-        return true;
+        return super.update();
     }
 
     public boolean hasPotion() {

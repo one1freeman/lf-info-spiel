@@ -238,8 +238,8 @@ public class GamePanel extends AbstractPanel {
     public void paintHealthBar(Graphics g)
     {
         double displayScale = DisplaySpecs.getScale();
-        System.out.println("Health: " + player.getHealth() + " / " + player.getmaxHealth());
-        health.setWidth(WIDTH_PARAM * ((double)player.getHealth()/(double)player.getmaxHealth()));
+        System.out.println("Health: " + player.getHealth() + " / " + player.getMaxHealth());
+        health.setWidth(WIDTH_PARAM * ((double)player.getHealth()/(double)player.getMaxHealth()));
         healthBar.paintLeftEdge(HEALTHBAR_X*displayScale, HEALTHBAR_Y*displayScale, g);
         health.paintLeftEdge((HEALTHBAR_X + 18)*displayScale, (HEALTHBAR_Y - 1)*displayScale, g);
     }
