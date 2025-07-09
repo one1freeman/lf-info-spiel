@@ -200,7 +200,7 @@ public class Player extends Character {
     public int setPlayerFace(){
         double absoluteMouseX = MouseInfo.getPointerInfo().getLocation().getX() / DisplaySpecs.getScale();
         double absoluteMouseY = MouseInfo.getPointerInfo().getLocation().getY() / DisplaySpecs.getScale();
-
+        
         double ax = (int) (absoluteMouseX - this.getX());
         double ay = (int) (absoluteMouseY - this.getY());
 
@@ -217,6 +217,6 @@ public class Player extends Character {
         }
         double angleDeg = Math.toDegrees(angleRad);
 
-        return (int)angleDeg;
-   }
+        return (int)angleDeg;   
+    }
 }

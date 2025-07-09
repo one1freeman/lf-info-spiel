@@ -8,6 +8,7 @@ public class Projectile extends Entity {
     private boolean friendly;
     private double lifetime = 1000;
     private long creationTime = System.currentTimeMillis();
+    public int angle = 0;
 
     
     public Projectile(double x, double y, double[] direction, int damage, int speed, boolean friendly)
@@ -83,5 +84,10 @@ public class Projectile extends Entity {
     public void setGraphic(String image){
         setWidth(graphics.setImage((image)));
     }
+    public void setAngleP(int angletmp){
+        angle = angletmp;
+    }
+    public int getAngle(){
+        return angle;
+    }
 }
-    

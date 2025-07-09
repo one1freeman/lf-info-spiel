@@ -150,8 +150,8 @@ public class Room {
     public void paintEntities(Graphics g) {
         for (int i = 0; i < projectiles.getLength(); i++) {
             Projectile projectile = (Projectile) projectiles.get(i);
-            if (projectile.getFriendly()){
-                    projectile.setAngle(player.setPlayerFace());
+            if (projectile.getFriendly()) {
+                projectile.setAngle(projectile.getAngle());
             }
             projectile.paint(g);
         }

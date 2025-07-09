@@ -23,6 +23,7 @@ public class Pistol extends Weapon {
             lastShot = System.currentTimeMillis();
             Projectile p = new Projectile(x, y, direction, damage, speed, friendly);
             p.setLifetime(2);
+            p.setAngleP(room.getPlayer().setPlayerFace());
             room.insertProjectile(p);
             SoundManager.getInstance().playSoundeffect(2);
             p.setGraphic("bullet.png");
