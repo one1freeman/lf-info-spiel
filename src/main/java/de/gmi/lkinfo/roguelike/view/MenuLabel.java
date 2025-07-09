@@ -72,11 +72,25 @@ public class MenuLabel extends Canvas
     @Override
     public void paint(Graphics g)
     {
-        FontMetrics metrics = this.getFontMetrics(this.getFont());
-        int fontX = (this.getWidth() - metrics.stringWidth(getText())) / 2;
-        int fontY = (this.getHeight() + metrics.getAscent() - metrics.getDescent() - metrics.getLeading()) / 2;
-        
-        g.setColor(this.getForeground());
-        g.drawString(getText(), fontX, fontY);
+        FontMetrics metrics = getFontMetrics(this.getFont());
+        g.setColor(getForeground());
+        String lineBreak = System.lineSeparator();
+        String[] lines = getText().split(lineBreak);
+        // Zeilenweise zeichnen
+        //for (int i = lines.length - 1; i >= 0; i--)
+        for (int i = 0; i < lines.length; i++)
+        {
+            int fontX = (getWidth() - metrics.stringWidth(lines[i])) / 2;
+            
+            int singleLineHeight = metrics.getAscent();
+            int totalLineHeight = singleLineHeight * lines.length;
+            
+            // Höhenberechnung
+            // 1. Die normale Größenberechnungsformel (Container-Element)/2 auf die insgesamte Zeilenhöhe anwenden
+            // 2. Im Prinzip pro Zeilenindex i die Zeilenhöhe (i+1)-mal von 1. abziehen
+            // und dann noch ein paar andere und gruselige Dinge tun damit es geht. Boah
+            int fontY = ((getHeight() - totalLineHeight - metrics.getDescent() - metrics.getLeading()) / 2) + (singleLineHeight * (i+1));
+            g.drawString(lines[i], fontX, fontY);
+        }
     }
 }

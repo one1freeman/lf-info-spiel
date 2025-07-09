@@ -19,6 +19,7 @@ public class StartPanel extends AbstractPanel
     private final int screenHeight;
     
     MenuLabel title;
+    MenuLabel bullshitBingoDescription;
     MenuButton startButton;
     MenuButton highscoresButton;
     MenuButton exitButton;
@@ -43,6 +44,14 @@ public class StartPanel extends AbstractPanel
         title.setMaximumSize(new Dimension(screenWidth, screenHeight / 4));
         title.setForeground(MenuColors.FOREGROUND);
         this.add(title);
+        
+        bullshitBingoDescription = new MenuLabel("The most epic game of all time" + System.lineSeparator() + "implementing next-gen AI supercharging");
+        bullshitBingoDescription.setFont(MenuLayout.getButtonFont());
+        bullshitBingoDescription.setMaximumSize(new Dimension(screenWidth, screenHeight / 5));
+        bullshitBingoDescription.setForeground(MenuColors.FOREGROUND);
+        this.add(bullshitBingoDescription);
+        
+        this.add(Box.createRigidArea(new Dimension(0, screenHeight / 32)));
         
         startButton = new MenuButton("Start Game");
         startButton.setFont(MenuLayout.getButtonFont());
