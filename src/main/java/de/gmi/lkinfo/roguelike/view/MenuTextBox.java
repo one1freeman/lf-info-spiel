@@ -47,7 +47,9 @@ public class MenuTextBox extends Canvas
                 // Wenn Tastendruck normales Zeichen ist, Zeichen dem Text anhängen
                 else if (e.getKeyChar() != KeyEvent.CHAR_UNDEFINED)
                 {
-                    setText(getText() + e.getKeyChar());
+                    if (getText().length() < 12){
+                        setText(getText() + e.getKeyChar());
+                    }
                 }
             }
         });
