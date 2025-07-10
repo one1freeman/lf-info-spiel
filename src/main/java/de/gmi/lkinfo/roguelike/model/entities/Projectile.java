@@ -12,7 +12,7 @@ public class Projectile extends Entity {
     public int angle = 0;
     private Entity target;
     private double homingStrength = 0.05; 
-    private boolean homingEnabled = true;
+    private boolean homingEnabled = false;
 
     
     public Projectile(double x, double y, double[] direction, int damage, int speed, boolean friendly, Player player)
