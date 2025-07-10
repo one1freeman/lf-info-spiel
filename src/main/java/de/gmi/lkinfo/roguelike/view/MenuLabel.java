@@ -14,6 +14,7 @@ import java.awt.Graphics;
 public class MenuLabel extends Canvas
 {
     private String text;
+    private boolean alignRight;
     
     /**
      * Erzeugt ein neues MenuLabel mit leerem Text.
@@ -30,6 +31,7 @@ public class MenuLabel extends Canvas
     public MenuLabel(String text)
     {
         super();
+        alignRight = false;
         this.setText(text);
     }
     
@@ -50,6 +52,8 @@ public class MenuLabel extends Canvas
     public void setText(String text)
     {
         this.text = text;
+        this.revalidate();
+        this.repaint();
     }
     
     /**
@@ -62,6 +66,16 @@ public class MenuLabel extends Canvas
         int width = metrics.stringWidth(getText()) + (padding * 2);
         setMaximumSize(new Dimension(width, getHeight()));
         setSize(new Dimension(width, getHeight()));
+    }
+    
+    public boolean getAlignRight()
+    {
+        return alignRight;
+    }
+    
+    public void setAlignRight(boolean alignRight)
+    {
+        this.alignRight = alignRight;
     }
     
     /**
@@ -80,7 +94,11 @@ public class MenuLabel extends Canvas
         //for (int i = lines.length - 1; i >= 0; i--)
         for (int i = 0; i < lines.length; i++)
         {
-            int fontX = (getWidth() - metrics.stringWidth(lines[i])) / 2;
+            int fontX;
+            if (alignRight)
+                fontX = getWidth() - metrics.stringWidth(lines[i]);
+            else 
+                fontX = (getWidth() - metrics.stringWidth(lines[i])) / 2;
             
             int singleLineHeight = metrics.getAscent();
             int totalLineHeight = singleLineHeight * lines.length;
