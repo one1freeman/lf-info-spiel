@@ -113,7 +113,7 @@ public class EndPanel extends AbstractPanel {
                 {
                     highscoreDesc.setText("Uploading...");
                     DatabaseClient dbClient = new DatabaseClient();
-                    if (!highscoreTextBox.getText().isBlank())
+                    if (highscoreTextBox.getText() != null)
                     {
                         int statusCode = dbClient.setHighscore(highscoreTextBox.getText(), window.getWave());
                         switch (statusCode)
