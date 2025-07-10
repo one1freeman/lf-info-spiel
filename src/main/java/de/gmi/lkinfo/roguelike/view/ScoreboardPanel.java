@@ -6,6 +6,9 @@ import de.gmi.lkinfo.roguelike.database.DatabaseClient;
 import de.gmi.lkinfo.roguelike.util.DisplaySpecs;
 import java.awt.Dimension;
 import java.awt.event.MouseEvent;
+import java.util.AbstractMap;
+import java.util.AbstractMap.SimpleEntry;
+import java.util.ArrayList;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
 
@@ -20,7 +23,7 @@ public class ScoreboardPanel extends AbstractPanel
     private final int screenHeight;
     
     MenuLabel title;
-    MenuLabel scoreboard;
+    ScoreboardLabel scoreboard;
     MenuButton backButton;
     
     /**
@@ -34,7 +37,7 @@ public class ScoreboardPanel extends AbstractPanel
 
         /* Layout (Höhe/16):
         Titel                3
-        Scores-MenuLabel    11
+        Scores-MenuLabel    10
         Back-Button          2
         */
         
@@ -50,32 +53,32 @@ public class ScoreboardPanel extends AbstractPanel
         title.setForeground(MenuColors.FOREGROUND);
         this.add(title);
         
-        String scores = "";
+        ArrayList<SimpleEntry<String, Integer>> scores = new ArrayList<SimpleEntry<String, Integer>>();
         DatabaseClient db = new DatabaseClient();
         int exitCode = db.updateData();
-
+        
         if (exitCode == 0)
         {
             for (int i = 0; i < db.getUsersAmount(); i++) {
-            scores += System.lineSeparator() + db.getFromNames(i) + " - " + db.getFromHighscores(i);
+                scores.add(new SimpleEntry<String, Integer>(db.getFromNames(i), db.getFromHighscores(i)));
             }
         }
         else if (exitCode == 1)
         {
-            scores = "Connection error";
+            scores.add(new SimpleEntry<String, Integer>("Connection error", exitCode));
         }
         else if (exitCode == 2)
         {
-            scores = "Server error";
+            scores.add(new SimpleEntry<String, Integer>("Server error", exitCode));
         }
         else if (exitCode == 3)
         {
-            scores = "Client error";
+            scores.add(new SimpleEntry<String, Integer>("Client error", exitCode));
         }
         
-        scoreboard = new MenuLabel(scores);
+        scoreboard = new ScoreboardLabel(scores);
         scoreboard.setFont(MenuLayout.getButtonFont());
-        scoreboard.setMaximumSize(new Dimension(screenWidth, screenHeight * 11 / 16));
+        scoreboard.setMaximumSize(new Dimension(screenWidth * 4 / 5, screenHeight * 10 / 16));
         scoreboard.setForeground(MenuColors.FOREGROUND);
         this.add(scoreboard);
         
