@@ -46,11 +46,19 @@ public class ScoreboardLabel extends Canvas
         this.repaint();
     }
     
+    /**
+     * Gibt zurück, ob der Index (Positionierung/"Plätze") angezeigt werden soll
+     * @return den Zustand
+     */
     public boolean getShowIndex()
     {
         return showIndex;
     }
     
+    /**
+     * Legt fest, ob der Index angezeigt werden soll
+     * @param showIndex
+     */
     public void setShowIndex(boolean showIndex)
     {
         this.showIndex = showIndex;

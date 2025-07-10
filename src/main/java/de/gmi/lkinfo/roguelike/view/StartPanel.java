@@ -33,26 +33,42 @@ public class StartPanel extends AbstractPanel
         screenWidth = DisplaySpecs.getWidth();     // standardisierte screen größe bis window scaling implementiert
         screenHeight = DisplaySpecs.getHeight();
 
+        /* Layout (Höhe/16)
+        Titel               3
+        Bullshitbingotext   3
+        Abstandshalter      1
+        Start-Button        2
+        Abstandshalter      1
+        Highscore-Button    2
+        Abstandshalter      1
+        Quit Game-Button    2
+        Abstand Rand        1
+        */
+        
+        // Panel Setup
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
-        
         this.setBackground(MenuColors.BACKGROUND);
         this.setForeground(MenuColors.FOREGROUND);
         
+        // Titel
         title = new MenuLabel("Der zerbrochene Zeigestab");
         title.setFont(MenuLayout.getTitleFont());
         title.setMaximumSize(new Dimension(screenWidth, screenHeight * 3 / 16));
         title.setForeground(MenuColors.FOREGROUND);
         this.add(title);
         
+        // Bullshitbingo-Text
         bullshitBingoDescription = new MenuLabel("The most epic game of all time" + System.lineSeparator() + "implementing next-gen AI supercharging");
         bullshitBingoDescription.setFont(MenuLayout.getButtonFont());
         bullshitBingoDescription.setMaximumSize(new Dimension(screenWidth, screenHeight * 3 / 16));
         bullshitBingoDescription.setForeground(MenuColors.FOREGROUND);
         this.add(bullshitBingoDescription);
         
+        // Abstandshalter
         this.add(Box.createRigidArea(new Dimension(0, screenHeight / 16)));
         
+        // Button "Start"
         startButton = new MenuButton("Start Game");
         startButton.setFont(MenuLayout.getButtonFont());
         startButton.setMaximumSize(new Dimension(screenWidth / 2, screenHeight / 8));
@@ -69,8 +85,10 @@ public class StartPanel extends AbstractPanel
         });
         this.add(startButton);
         
+        // Abstandshalter
         this.add(Box.createRigidArea(new Dimension(0, screenHeight / 16)));
         
+        // Button "Highscores"
         scoreboardButton = new MenuButton("Highscores");
         scoreboardButton.setFont(MenuLayout.getButtonFont());
         scoreboardButton.setMaximumSize(new Dimension(screenWidth / 2, screenHeight / 8));
@@ -87,8 +105,10 @@ public class StartPanel extends AbstractPanel
         });
         this.add(scoreboardButton);
         
+        // Abstandshalter
         this.add(Box.createRigidArea(new Dimension(0, screenHeight / 16)));
         
+        // Button "Quit Game"
         exitButton = new MenuButton("Quit Game");
         exitButton.setVisible(true);
         exitButton.setFont(MenuLayout.getButtonFont());

@@ -3,7 +3,6 @@ package de.gmi.lkinfo.roguelike.view;
 import java.awt.BasicStroke;
 import java.awt.Canvas;
 import java.awt.Color;
-import java.awt.Font;
 import java.awt.FontMetrics;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
@@ -41,17 +40,21 @@ public class MenuButton extends Canvas
         
         this.addMouseListener(new java.awt.event.MouseAdapter() {
             
+            @Override
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 setBackground(getBackgroundHover());
                 mouseActive = true;
             }
+            @Override
             public void mouseExited(java.awt.event.MouseEvent evt) {
                 setBackground(getBackgroundNormal());
                 mouseActive = false;
             }
+            @Override
             public void mousePressed(java.awt.event.MouseEvent evt) {
                 setBackground(getBackgroundPressed());
             }
+            @Override
             public void mouseReleased(java.awt.event.MouseEvent evt) {
                 if (mouseActive)
                     setBackground(getBackgroundHover());

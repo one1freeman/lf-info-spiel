@@ -2,7 +2,6 @@ package de.gmi.lkinfo.roguelike.view;
 
 import java.awt.Canvas;
 import java.awt.Dimension;
-import java.awt.Font;
 import java.awt.FontMetrics;
 import java.awt.Graphics;
 
@@ -68,11 +67,19 @@ public class MenuLabel extends Canvas
         setSize(new Dimension(width, getHeight()));
     }
     
+    /**
+     * Gibt zurück, ob der Text rechtsbündig ist.
+     * @return den Zustand
+     */
     public boolean getAlignRight()
     {
         return alignRight;
     }
     
+    /**
+     * Legt fest, ob der Text rechtsbündig ist.
+     * @param alignRight
+     */
     public void setAlignRight(boolean alignRight)
     {
         this.alignRight = alignRight;
@@ -91,7 +98,6 @@ public class MenuLabel extends Canvas
         String lineBreak = System.lineSeparator();
         String[] lines = getText().split(lineBreak);
         // Zeilenweise zeichnen
-        //for (int i = lines.length - 1; i >= 0; i--)
         for (int i = 0; i < lines.length; i++)
         {
             int fontX;

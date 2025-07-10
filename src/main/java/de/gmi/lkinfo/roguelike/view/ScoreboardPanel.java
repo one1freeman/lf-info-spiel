@@ -7,7 +7,6 @@ import java.awt.Dimension;
 import java.awt.event.MouseEvent;
 import java.util.AbstractMap.SimpleEntry;
 import java.util.ArrayList;
-import javax.swing.Box;
 import javax.swing.BoxLayout;
 
 /**

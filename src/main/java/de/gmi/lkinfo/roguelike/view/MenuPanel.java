@@ -13,7 +13,7 @@ import javax.swing.BoxLayout;
 /**
  * MenuPanel
  * ist im Prinzip ein Pausemenü
- * @author u.a. Roman
+ * @author v.a. Roman
  */
 public class MenuPanel extends AbstractPanel {
     private final int screenWidth;
@@ -33,6 +33,16 @@ public class MenuPanel extends AbstractPanel {
         screenWidth = DisplaySpecs.getWidth();     // standardisierte screen größe bis window scaling implementiert
         screenHeight = DisplaySpecs.getHeight();
 
+        /* Layout (Höhe/16)
+        Titel               3
+        Abstandshalter      1
+        Back-Button         2
+        Abstandshalter      1
+        Restart-Button      2
+        Abstandshalter      1
+        Menu-Button         2
+        */
+        
         // Panel Setup
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
@@ -94,7 +104,7 @@ public class MenuPanel extends AbstractPanel {
         // Abstandshalter
         this.add(Box.createRigidArea(new Dimension(0, screenHeight / 16)));
         
-        // Button "Quit Game"
+        // Button "Main Menu"
         menuButton = new MenuButton("Main Menu");
         menuButton.setFont(MenuLayout.getButtonFont());
         menuButton.setMaximumSize(new Dimension(screenWidth / 2, screenHeight / 8));

@@ -18,7 +18,7 @@ import javax.swing.JPanel;
 /**
  * EndPanel
  * Panel, das am Spielende angezeigt wird
- * @author Roman, Valentin
+ * @author Roman, u.a. Valentin
  */
 public class EndPanel extends AbstractPanel {
     private final int screenWidth;
@@ -80,6 +80,7 @@ public class EndPanel extends AbstractPanel {
         title.setForeground(MenuColors.FOREGROUND);
         this.add(waves);
         
+        // Wechselnder Beschreibungstext zur Nicknameeingabe
         highscoreDesc = new MenuLabel("Please enter your nickname");
         highscoreDesc.setFont(MenuLayout.getButtonFont());
         highscoreDesc.setMaximumSize(new Dimension(screenWidth, screenHeight / 8));
@@ -98,7 +99,6 @@ public class EndPanel extends AbstractPanel {
         highscoreTextLabel.setForeground(MenuColors.FOREGROUND);
         highscoreTextLabel.setMaximumSize(new Dimension(screenWidth / 2, screenHeight / 8));
         highscoreTextLabel.setAlignRight(true);
-        //highscoreTextLabel.adjustWidthToText(0);
         highscorePanel.add(highscoreTextLabel);
         // Eingabetextfeld
         highscoreTextBox = new MenuTextBox();
