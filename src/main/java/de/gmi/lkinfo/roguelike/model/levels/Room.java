@@ -152,6 +152,7 @@ public class Room {
             Projectile projectile = (Projectile) projectiles.get(i);
             if (projectile.getFriendly()) {
                 projectile.setAngle(projectile.getAngle());
+                projectile.setHomingEnabled(false);
             }
             projectile.paint(g);
         }
