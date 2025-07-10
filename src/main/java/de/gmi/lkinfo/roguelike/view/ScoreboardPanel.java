@@ -1,12 +1,10 @@
 package de.gmi.lkinfo.roguelike.view;
 
-import de.gmi.lkinfo.roguelike.Game;
 import de.gmi.lkinfo.roguelike.GameWindow;
 import de.gmi.lkinfo.roguelike.database.DatabaseClient;
 import de.gmi.lkinfo.roguelike.util.DisplaySpecs;
 import java.awt.Dimension;
 import java.awt.event.MouseEvent;
-import java.util.AbstractMap;
 import java.util.AbstractMap.SimpleEntry;
 import java.util.ArrayList;
 import javax.swing.Box;
@@ -36,17 +34,20 @@ public class ScoreboardPanel extends AbstractPanel
         screenHeight = DisplaySpecs.getHeight();
 
         /* Layout (Höhe/16):
-        Titel                3
-        Scores-MenuLabel    10
-        Back-Button          2
+        Titel               3
+        Scores-MenuLabel   10
+        Back-Button         2
+        Abstand zum Rand    1
         */
         
+        // Panel Setup
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         
         this.setBackground(MenuColors.BACKGROUND);
         this.setForeground(MenuColors.FOREGROUND);
         
+        // Titel "Highscores"
         title = new MenuLabel("Highscores");
         title.setFont(MenuLayout.getTitleFont());
         title.setMaximumSize(new Dimension(screenWidth, screenHeight * 3 / 16));
@@ -76,14 +77,14 @@ public class ScoreboardPanel extends AbstractPanel
             scores.add(new SimpleEntry<String, Integer>("Client error", exitCode));
         }
         
+        // Scoreboard
         scoreboard = new ScoreboardLabel(scores);
         scoreboard.setFont(MenuLayout.getButtonFont());
         scoreboard.setMaximumSize(new Dimension(screenWidth * 4 / 5, screenHeight * 10 / 16));
         scoreboard.setForeground(MenuColors.FOREGROUND);
         this.add(scoreboard);
         
-        this.add(Box.createRigidArea(new Dimension(0, screenHeight / 16)));
-        
+        // Button "Back"
         backButton = new MenuButton("Back");
         backButton.setVisible(true);
         backButton.setFont(MenuLayout.getButtonFont());
