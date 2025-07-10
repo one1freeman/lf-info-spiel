@@ -21,7 +21,7 @@ public class StartPanel extends AbstractPanel
     MenuLabel title;
     MenuLabel bullshitBingoDescription;
     MenuButton startButton;
-    MenuButton highscoresButton;
+    MenuButton scoreboardButton;
     MenuButton exitButton;
     
     /**
@@ -71,21 +71,21 @@ public class StartPanel extends AbstractPanel
         
         this.add(Box.createRigidArea(new Dimension(0, screenHeight / 16)));
         
-        highscoresButton = new MenuButton("Highscores");
-        highscoresButton.setFont(MenuLayout.getButtonFont());
-        highscoresButton.setMaximumSize(new Dimension(screenWidth / 2, screenHeight / 8));
-        highscoresButton.setForeground(MenuColors.BTN_FOREGROUND);
-        highscoresButton.setBackgroundNormal(MenuColors.BTN_NORMAL);
-        highscoresButton.setBackgroundHover(MenuColors.BTN_HOVER);
-        highscoresButton.setBackgroundPressed(MenuColors.BTN_PRESSED);
-        highscoresButton.setBorderThickness(MenuLayout.getButtonBorderThickness());
-        highscoresButton.addMouseListener(new java.awt.event.MouseAdapter() {
+        scoreboardButton = new MenuButton("Highscores");
+        scoreboardButton.setFont(MenuLayout.getButtonFont());
+        scoreboardButton.setMaximumSize(new Dimension(screenWidth / 2, screenHeight / 8));
+        scoreboardButton.setForeground(MenuColors.BTN_FOREGROUND);
+        scoreboardButton.setBackgroundNormal(MenuColors.BTN_NORMAL);
+        scoreboardButton.setBackgroundHover(MenuColors.BTN_HOVER);
+        scoreboardButton.setBackgroundPressed(MenuColors.BTN_PRESSED);
+        scoreboardButton.setBorderThickness(MenuLayout.getButtonBorderThickness());
+        scoreboardButton.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
-                Game.getInstance().setGame();
+                window.showScoreboardPanel();
             }
         });
-        this.add(highscoresButton);
+        this.add(scoreboardButton);
         
         this.add(Box.createRigidArea(new Dimension(0, screenHeight / 16)));
         
