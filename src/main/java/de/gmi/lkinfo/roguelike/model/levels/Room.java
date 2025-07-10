@@ -276,6 +276,7 @@ public class Room {
 
             if (Mathematics.getVectorLength(enemy.getX(), enemy.getY(), player.getX(), player.getY()) < enemy.getWidth()) {
                 if (System.currentTimeMillis() - enemy.getLastMelee() > enemy.getMeleeCooldown()){
+                    lastScratch = System.currentTimeMillis();
                     enemy.setLastMelee(System.currentTimeMillis());
                     enemy.setMelee(true);
                     player.receiveDamage(enemy.getMeleeDamage());
