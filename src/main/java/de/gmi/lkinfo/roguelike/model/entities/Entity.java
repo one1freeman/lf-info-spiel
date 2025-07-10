@@ -17,9 +17,9 @@ public abstract class Entity implements DataElement{
     protected double width;
     protected boolean enabled;
     protected Room room;
-    protected long lastMeele;
-    protected long meeleCooldown;
-    protected int meeleDamage;
+    protected long lastMelee;
+    protected long meleeCooldown;
+    protected int meleeDamage;
 
     protected Hitbox hitbox;
     
@@ -196,24 +196,24 @@ public abstract class Entity implements DataElement{
      * Letzter Nahkampf-Getter
      * @return long
      */
-    public long getLastMeele(){
-        return lastMeele;
+    public long getLastMelee(){
+        return lastMelee;
     }
 
     /** 
-     * Gibt Meele-Countdown
+     * Gibt Melee-Countdown
      * @return long
      */
-    public long getMeeleCooldown(){
-        return meeleCooldown;
+    public long getMeleeCooldown(){
+        return meleeCooldown;
     }
 
     /** 
-     * Gibt Meele-Damage
+     * Gibt Melee-Damage
      * @return double
      */
-    public int getMeeleDamage(){
-        return meeleDamage;
+    public int getMeleeDamage(){
+        return meleeDamage;
     }
 
     /** 
@@ -278,27 +278,27 @@ public abstract class Entity implements DataElement{
     }
 
     /** 
-     * Meele-Cooldown setzer
+     * Melee-Cooldown setzer
      * @param coolDown
      */
-    public void setMeeleCooldown(long coolDown){
-        this.meeleCooldown = coolDown;
+    public void setMeleeCooldown(long coolDown){
+        this.meleeCooldown = coolDown;
     }
 
     /** 
      * Setzt den letzten Nahkampf
      * @param time
      */
-    public void setLastMeele(long time){
-        this.lastMeele = time;
+    public void setLastMelee(long time){
+        this.lastMelee = time;
     }
 
     /** 
      * Setzt Nahkampf-Schaden
      * @param damage
      */
-    public void setMeeleDamage(int damage){
-        this.meeleDamage = damage;
+    public void setMeleeDamage(int damage){
+        this.meleeDamage = damage;
     }
 
     public void setAngle(int angle) {

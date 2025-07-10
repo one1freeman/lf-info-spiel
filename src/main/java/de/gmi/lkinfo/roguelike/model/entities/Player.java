@@ -3,7 +3,7 @@ import de.gmi.lkinfo.roguelike.util.DisplaySpecs;
 import de.gmi.lkinfo.roguelike.util.GameBoundaries;
 import de.gmi.lkinfo.roguelike.util.Mathematics;
 import de.gmi.lkinfo.roguelike.util.list.List;
-import de.gmi.lkinfo.roguelike.model.levels.Room;
+
 import java.awt.MouseInfo;
 
 public class Player extends Character {
@@ -189,8 +189,8 @@ public class Player extends Character {
 
     public void meleeAttack(){
         final int radius = 200;
-        if (System.currentTimeMillis() - lastMeele > meeleCooldown){
-            setLastMeele(System.currentTimeMillis());
+        if (System.currentTimeMillis() - lastMelee > meleeCooldown){
+            setLastMelee(System.currentTimeMillis());
             if (room != null) {
                 // Mache allen Gegnern im radius schaden
                 for (int i = 0; i < room.getCharacterCount(); i++) {
@@ -198,7 +198,7 @@ public class Player extends Character {
                     if (en != this) {
                         double dist = Mathematics.getVectorLength(this.getX(), this.getY(), en.getX(), en.getY());
                         if (dist <= radius) {
-                            en.receiveDamage(meeleDamage);
+                            en.receiveDamage(meleeDamage);
                         }
                     }
                 }

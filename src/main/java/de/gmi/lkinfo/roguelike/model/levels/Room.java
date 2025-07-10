@@ -3,7 +3,6 @@ package de.gmi.lkinfo.roguelike.model.levels;
 import de.gmi.lkinfo.roguelike.model.entities.AlpacaTear;
 import de.gmi.lkinfo.roguelike.model.entities.Enemy;
 import de.gmi.lkinfo.roguelike.model.entities.Hitbox;
-import de.gmi.lkinfo.roguelike.model.entities.Pistol;
 import de.gmi.lkinfo.roguelike.model.entities.Player;
 import de.gmi.lkinfo.roguelike.model.entities.Projectile;
 import de.gmi.lkinfo.roguelike.model.entities.Weapon;
@@ -159,7 +158,6 @@ public class Room {
             Projectile projectile = (Projectile) projectiles.get(i);
             if (projectile.getFriendly()) {
                 projectile.setAngle(projectile.getAngle());
-                projectile.setHomingEnabled(false);
             }
             projectile.paint(g);
         }
@@ -277,10 +275,10 @@ public class Room {
             }
 
             if (Mathematics.getVectorLength(enemy.getX(), enemy.getY(), player.getX(), player.getY()) < enemy.getWidth()) {
-                if (System.currentTimeMillis() - enemy.getLastMeele() > enemy.getMeeleCooldown()){
-                    enemy.setLastMeele(System.currentTimeMillis());
+                if (System.currentTimeMillis() - enemy.getLastMelee() > enemy.getMeleeCooldown()){
+                    enemy.setLastMelee(System.currentTimeMillis());
                     enemy.setMelee(true);
-                    player.receiveDamage(enemy.getMeeleDamage());
+                    player.receiveDamage(enemy.getMeleeDamage());
                     SoundManager.getInstance().playSoundeffect(0);
                 } 
             }
@@ -307,8 +305,8 @@ public class Room {
         player.setX(x);
         player.setY(y);
         player.setRoom(this);
-        player.setMeeleCooldown(5000);
-        player.setMeeleDamage(3);
+        player.setMeleeCooldown(5000);
+        player.setMeleeDamage(3);
         characters.addEnd(player);
         return player;
     }
@@ -341,8 +339,8 @@ public class Room {
         } else{
             enemy.setHealth(3); 
         }
-        enemy.setMeeleCooldown(2500);
-        enemy.setMeeleDamage(10);
+        enemy.setMeleeCooldown(2500);
+        enemy.setMeleeDamage(10);
 
         Weapon weapon;
         if (Mathematics.chance(0.5)) {
