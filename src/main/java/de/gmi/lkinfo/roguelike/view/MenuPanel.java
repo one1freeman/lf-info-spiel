@@ -22,7 +22,7 @@ public class MenuPanel extends AbstractPanel {
     MenuLabel title;
     MenuButton backButton;
     MenuButton restartButton;
-    MenuButton exitButton;
+    MenuButton menuButton;
     
     /**
      * Erzeugt ein neues MenuPanel
@@ -47,9 +47,12 @@ public class MenuPanel extends AbstractPanel {
         // Titel "Game Paused"
         title = new MenuLabel("Game Paused");
         title.setFont(MenuLayout.getTitleFont());
-        title.setMaximumSize(new Dimension(screenWidth, screenHeight / 4));
+        title.setMaximumSize(new Dimension(screenWidth, screenHeight * 3 / 16));
         title.setForeground(MenuColors.FOREGROUND);
         this.add(title);
+        
+        // Abstandshalter
+        this.add(Box.createRigidArea(new Dimension(0, screenHeight / 4)));
         
         // Button "Back to Game"
         backButton = new MenuButton("Back to Game");
@@ -92,21 +95,21 @@ public class MenuPanel extends AbstractPanel {
         this.add(Box.createRigidArea(new Dimension(0, screenHeight / 16)));
         
         // Button "Quit Game"
-        exitButton = new MenuButton("Quit Game");
-        exitButton.setFont(MenuLayout.getButtonFont());
-        exitButton.setMaximumSize(new Dimension(screenWidth / 2, screenHeight / 8));
-        exitButton.setForeground(MenuColors.BTN_FOREGROUND);
-        exitButton.setBackgroundNormal(MenuColors.BTNEXIT_NORMAL);
-        exitButton.setBackgroundHover(MenuColors.BTNEXIT_HOVER);
-        exitButton.setBackgroundPressed(MenuColors.BTNEXIT_PRESSED);
-        exitButton.setBorderThickness(MenuLayout.getButtonBorderThickness());
-        exitButton.addMouseListener(new java.awt.event.MouseAdapter() {
+        menuButton = new MenuButton("Main Menu");
+        menuButton.setFont(MenuLayout.getButtonFont());
+        menuButton.setMaximumSize(new Dimension(screenWidth / 2, screenHeight / 8));
+        menuButton.setForeground(MenuColors.BTN_FOREGROUND);
+        menuButton.setBackgroundNormal(MenuColors.BTNEXIT_NORMAL);
+        menuButton.setBackgroundHover(MenuColors.BTNEXIT_HOVER);
+        menuButton.setBackgroundPressed(MenuColors.BTNEXIT_PRESSED);
+        menuButton.setBorderThickness(MenuLayout.getButtonBorderThickness());
+        menuButton.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
             public void mousePressed(MouseEvent e) {
-                System.exit(0);
+                window.showStartPanel();
             }
         });
-        this.add(exitButton);
+        this.add(menuButton);
         this.setDoubleBuffered(true);
         this.setFocusable(true);
         this.requestFocusInWindow();

@@ -41,17 +41,17 @@ public class StartPanel extends AbstractPanel
         
         title = new MenuLabel("Der zerbrochene Zeigestab");
         title.setFont(MenuLayout.getTitleFont());
-        title.setMaximumSize(new Dimension(screenWidth, screenHeight / 4));
+        title.setMaximumSize(new Dimension(screenWidth, screenHeight * 3 / 16));
         title.setForeground(MenuColors.FOREGROUND);
         this.add(title);
         
         bullshitBingoDescription = new MenuLabel("The most epic game of all time" + System.lineSeparator() + "implementing next-gen AI supercharging");
         bullshitBingoDescription.setFont(MenuLayout.getButtonFont());
-        bullshitBingoDescription.setMaximumSize(new Dimension(screenWidth, screenHeight / 5));
+        bullshitBingoDescription.setMaximumSize(new Dimension(screenWidth, screenHeight * 3 / 16));
         bullshitBingoDescription.setForeground(MenuColors.FOREGROUND);
         this.add(bullshitBingoDescription);
         
-        this.add(Box.createRigidArea(new Dimension(0, screenHeight / 32)));
+        this.add(Box.createRigidArea(new Dimension(0, screenHeight / 16)));
         
         startButton = new MenuButton("Start Game");
         startButton.setFont(MenuLayout.getButtonFont());
@@ -64,7 +64,7 @@ public class StartPanel extends AbstractPanel
         startButton.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
             public void mousePressed(MouseEvent e) {
-                window.showGamePanel();
+                Game.getInstance().setGame();
             }
         });
         this.add(startButton);
@@ -89,7 +89,7 @@ public class StartPanel extends AbstractPanel
         
         this.add(Box.createRigidArea(new Dimension(0, screenHeight / 16)));
         
-        exitButton = new MenuButton("Quit");
+        exitButton = new MenuButton("Quit Game");
         exitButton.setVisible(true);
         exitButton.setFont(MenuLayout.getButtonFont());
         exitButton.setMaximumSize(new Dimension(screenWidth / 2, screenHeight / 8));

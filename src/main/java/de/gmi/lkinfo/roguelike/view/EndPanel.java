@@ -29,7 +29,7 @@ public class EndPanel extends AbstractPanel {
     MenuLabel highscoreTextLabel;
     MenuTextBox highscoreTextBox;
     MenuButton restartButton;
-    MenuButton exitButton;
+    MenuButton menuButton;
     
     /**
      * Erzeugt ein neues EndPanel
@@ -53,7 +53,7 @@ public class EndPanel extends AbstractPanel {
         // Titel "Game Over"
         title = new MenuLabel("Game Over");
         title.setFont(MenuLayout.getTitleFont());
-        title.setMaximumSize(new Dimension(screenWidth, screenHeight / 4));
+        title.setMaximumSize(new Dimension(screenWidth, screenHeight * 3 / 16));
         title.setForeground(MenuColors.FOREGROUND);
         this.add(title);
 
@@ -70,7 +70,7 @@ public class EndPanel extends AbstractPanel {
         
         highscoreDesc = new MenuLabel("Highscore! Congratulations!");
         highscoreDesc.setFont(MenuLayout.getButtonFont());
-        highscoreDesc.setMaximumSize(new Dimension(screenWidth, screenHeight / 10));
+        highscoreDesc.setMaximumSize(new Dimension(screenWidth, screenHeight / 8));
         highscoreDesc.setForeground(MenuColors.FOREGROUND);
         this.add(highscoreDesc);
         
@@ -83,7 +83,6 @@ public class EndPanel extends AbstractPanel {
         // Eingabebeschriftung
         highscoreTextLabel = new MenuLabel("Your Name: ");
         highscoreTextLabel.setFont(MenuLayout.getButtonFont());
-        //highscoreTextLabel.setMaximumSize(new Dimension(screenWidth / 8, screenHeight / 8));
         highscoreTextLabel.setForeground(MenuColors.FOREGROUND);
         //highscoreTextLabel.adjustWidthToText(0);
         highscorePanel.add(highscoreTextLabel);
@@ -119,21 +118,21 @@ public class EndPanel extends AbstractPanel {
         this.add(Box.createRigidArea(new Dimension(0, screenHeight / 16)));
        
         // Button "Quit Game"
-        exitButton = new MenuButton("Quit Game");
-        exitButton.setFont(MenuLayout.getButtonFont());
-        exitButton.setMaximumSize(new Dimension(screenWidth / 2, screenHeight / 8));
-        exitButton.setForeground(MenuColors.BTN_FOREGROUND);
-        exitButton.setBackgroundNormal(MenuColors.BTNEXIT_NORMAL);
-        exitButton.setBackgroundHover(MenuColors.BTNEXIT_HOVER);
-        exitButton.setBackgroundPressed(MenuColors.BTNEXIT_PRESSED);
-        exitButton.setBorderThickness(MenuLayout.getButtonBorderThickness());
-        exitButton.addMouseListener(new MouseAdapter() {
+        menuButton = new MenuButton("Main Menu");
+        menuButton.setFont(MenuLayout.getButtonFont());
+        menuButton.setMaximumSize(new Dimension(screenWidth / 2, screenHeight / 8));
+        menuButton.setForeground(MenuColors.BTN_FOREGROUND);
+        menuButton.setBackgroundNormal(MenuColors.BTNEXIT_NORMAL);
+        menuButton.setBackgroundHover(MenuColors.BTNEXIT_HOVER);
+        menuButton.setBackgroundPressed(MenuColors.BTNEXIT_PRESSED);
+        menuButton.setBorderThickness(MenuLayout.getButtonBorderThickness());
+        menuButton.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
-                System.exit(0);
+                window.showStartPanel();
             }
         });
-        this.add(exitButton);
+        this.add(menuButton);
         
         this.setDoubleBuffered(true);
         this.setFocusable(true);
