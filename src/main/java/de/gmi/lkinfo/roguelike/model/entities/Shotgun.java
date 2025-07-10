@@ -19,12 +19,12 @@ public class Shotgun extends Weapon {
     }
 
     @Override
-    public Projectile[] shootPlayer(double x, double y, double[] direction) {
+    public Projectile[] shootPlayer(double x, double y, double[] direction, Player player) {
         if (canShoot()) {
             lastShot = System.currentTimeMillis();
-            Projectile p1 = new Projectile(x, y, direction, damage, speed, friendly);
-            Projectile p2 = new Projectile(x, y, Mathematics.rotate(direction, 10), damage, speed, friendly);
-            Projectile p3 = new Projectile(x, y, Mathematics.rotate(direction, -10), damage, speed, friendly);
+            Projectile p1 = new Projectile(x, y, direction, damage, speed, friendly, player);
+            Projectile p2 = new Projectile(x, y, Mathematics.rotate(direction, 10), damage, speed, friendly, player);
+            Projectile p3 = new Projectile(x, y, Mathematics.rotate(direction, -10), damage, speed, friendly, player);
 
             p1.setLifetime(0.4);
             p2.setLifetime(0.4);
@@ -40,12 +40,12 @@ public class Shotgun extends Weapon {
     }
 
     @Override
-    public Projectile[] shootEnemy(double x, double y, double[] direction) {
+    public Projectile[] shootEnemy(double x, double y, double[] direction, Player player) {
         if (canShoot()) {
             lastShot = System.currentTimeMillis();
-            Projectile p1 = new Projectile(x, y, direction, damage, speed, friendly);
-            Projectile p2 = new Projectile(x, y, Mathematics.rotate(direction, 10), damage, speed, friendly);
-            Projectile p3 = new Projectile(x, y, Mathematics.rotate(direction, -10), damage, speed, friendly);
+            Projectile p1 = new Projectile(x, y, direction, damage, speed, friendly, player);
+            Projectile p2 = new Projectile(x, y, Mathematics.rotate(direction, 10), damage, speed, friendly, player);
+            Projectile p3 = new Projectile(x, y, Mathematics.rotate(direction, -10), damage, speed, friendly, player);
 
             p1.setLifetime(1.2);
             p2.setLifetime(1.2);

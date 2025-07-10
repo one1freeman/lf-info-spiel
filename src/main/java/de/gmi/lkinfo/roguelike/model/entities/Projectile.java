@@ -1,4 +1,5 @@
 package de.gmi.lkinfo.roguelike.model.entities;
+import de.gmi.lkinfo.roguelike.util.GameBoundaries;
 import de.gmi.lkinfo.roguelike.util.Mathematics;
 import de.gmi.lkinfo.roguelike.model.entities.Player;
 
@@ -9,9 +10,12 @@ public class Projectile extends Entity {
     private double lifetime = 1000;
     private long creationTime = System.currentTimeMillis();
     public int angle = 0;
+    private Entity target;
+    private double homingStrength = 0.05; 
+    private boolean homingEnabled = true;
 
     
-    public Projectile(double x, double y, double[] direction, int damage, int speed, boolean friendly)
+    public Projectile(double x, double y, double[] direction, int damage, int speed, boolean friendly, Player player)
     {
         super();
         setX(x);
@@ -21,6 +25,7 @@ public class Projectile extends Entity {
         this.direction = direction;
         this.damage = damage;
         this.friendly = friendly;
+        this.target = player;
 
         if (friendly){
             setWidth(graphics.setImage("birdshot.png"));
@@ -39,11 +44,33 @@ public class Projectile extends Entity {
      */
     public boolean update() {
         long now = System.currentTimeMillis();
-        if (now - creationTime > (int)(lifetime * 1000)) {
+        double newX = Mathematics.inBounds(this.getX(), GameBoundaries.softXMin, GameBoundaries.softXMax);
+        double newY = Mathematics.inBounds(this.getY(), GameBoundaries.softYMin, GameBoundaries.softYMax);
+        
+        if (now - creationTime > (int)(lifetime * 1000) || newX != this.getX() || newY != this.getY()) {
             return false; // Projektil wird entfernt
         }
+
+        if (homingEnabled && target != null) {
+            
+                double[] targetDirection = Mathematics.normalize(new double[]{
+                    target.getX() - x,
+                    target.getY() - y
+                });
+                
+                direction[0] = smooth(direction[0], targetDirection[0], homingStrength);
+                direction[1] = smooth(direction[1], targetDirection[1], homingStrength);
+                
+                direction = Mathematics.normalize(direction);
+            
+        }
+
         this.move(direction);
         return super.update();
+    }
+
+    private double smooth(double start, double end, double factor) {
+        return start + (end - start) * factor;
     }
 
     /** 
@@ -89,5 +116,8 @@ public class Projectile extends Entity {
     }
     public int getAngle(){
         return angle;
+    }
+    public void setHomingEnabled(boolean x){
+        this.homingEnabled = x;
     }
 }
