@@ -1,13 +1,15 @@
 package de.gmi.lkinfo.roguelike.view;
 
-import de.gmi.lkinfo.roguelike.GameWindow;
-import de.gmi.lkinfo.roguelike.database.DatabaseClient;
-import de.gmi.lkinfo.roguelike.util.DisplaySpecs;
 import java.awt.Dimension;
 import java.awt.event.MouseEvent;
 import java.util.AbstractMap.SimpleEntry;
 import java.util.ArrayList;
+
 import javax.swing.BoxLayout;
+
+import de.gmi.lkinfo.roguelike.GameWindow;
+import de.gmi.lkinfo.roguelike.database.DatabaseClient;
+import de.gmi.lkinfo.roguelike.util.DisplaySpecs;
 
 /**
  * ScoreboardPanel
@@ -59,7 +61,7 @@ public class ScoreboardPanel extends AbstractPanel
         
         if (exitCode == 0)
         {
-            for (int i = 0; i < db.getUsersAmount(); i++) {
+            for (int i = 0; i < 8; i++) {
                 scores.add(new SimpleEntry<String, Integer>(db.getFromNames(i), db.getFromHighscores(i)));
             }
         }
