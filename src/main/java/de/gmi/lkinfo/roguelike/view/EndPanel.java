@@ -112,7 +112,7 @@ public class EndPanel extends AbstractPanel {
                 if (e.getKeyCode() == KeyEvent.VK_ENTER)
                 {
                     DatabaseClient dbClient = new DatabaseClient();
-                    if (!highscoreTextBox.getText().isBlank())
+                    if (highscoreTextBox.getText() != null)
                     {
                         int statusCode = dbClient.setHighscore(highscoreTextBox.getText(), window.getWave());
                         switch (statusCode)
