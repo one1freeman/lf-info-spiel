@@ -2,6 +2,7 @@ package de.gmi.lkinfo.roguelike.view;
 
 import de.gmi.lkinfo.roguelike.Game;
 import de.gmi.lkinfo.roguelike.GameWindow;
+import de.gmi.lkinfo.roguelike.database.DatabaseClient;
 import de.gmi.lkinfo.roguelike.util.DisplaySpecs;
 import java.awt.Dimension;
 import java.awt.event.FocusAdapter;
@@ -15,8 +16,9 @@ import javax.swing.BoxLayout;
 import javax.swing.JPanel;
 
 /**
- *
- * @author Roman
+ * EndPanel
+ * Panel, das am Spielende angezeigt wird
+ * @author Roman, Valentin
  */
 public class EndPanel extends AbstractPanel {
     private final int screenWidth;
@@ -40,6 +42,16 @@ public class EndPanel extends AbstractPanel {
         screenWidth = DisplaySpecs.getWidth();     // standardisierte screen größe bis window scaling implementiert
         screenHeight = DisplaySpecs.getHeight();
 
+        /* Layout (Höhe/16):
+        Titel               3
+        Raumzähler          3
+        Namenseingabe       2
+        Abstandshalter      1
+        Restart-Button      2
+        Abstandshalter      1
+        MainMenu-Button     2
+        */
+        
         // Panel Setup
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
@@ -68,7 +80,7 @@ public class EndPanel extends AbstractPanel {
         title.setForeground(MenuColors.FOREGROUND);
         this.add(waves);
         
-        highscoreDesc = new MenuLabel("Highscore! Congratulations!");
+        highscoreDesc = new MenuLabel("Please enter your nickname");
         highscoreDesc.setFont(MenuLayout.getButtonFont());
         highscoreDesc.setMaximumSize(new Dimension(screenWidth, screenHeight / 8));
         highscoreDesc.setForeground(MenuColors.FOREGROUND);
@@ -84,13 +96,57 @@ public class EndPanel extends AbstractPanel {
         highscoreTextLabel = new MenuLabel("Your Name: ");
         highscoreTextLabel.setFont(MenuLayout.getButtonFont());
         highscoreTextLabel.setForeground(MenuColors.FOREGROUND);
+        highscoreTextLabel.setMaximumSize(new Dimension(screenWidth / 3, screenHeight / 8));
+        highscoreTextLabel.setAlignRight(true);
         //highscoreTextLabel.adjustWidthToText(0);
         highscorePanel.add(highscoreTextLabel);
         // Eingabetextfeld
         highscoreTextBox = new MenuTextBox();
         highscoreTextBox.setFont(MenuLayout.getButtonFont());
-        //highscoreTextBox.setMaximumSize(new Dimension(screenWidth / 4, screenHeight / 8));
         highscoreTextBox.setForeground(MenuColors.FOREGROUND);
+        highscoreTextBox.setMaximumSize(new Dimension(screenWidth * 2 / 3, screenHeight / 8));
+        highscoreTextBox.addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                // Wenn Enter gedrückt und Textbox nicht leer, Highscore an Datenbank senden
+                if (e.getKeyCode() == KeyEvent.VK_ENTER)
+                {
+                    DatabaseClient dbClient = new DatabaseClient();
+                    if (!highscoreTextBox.getText().isBlank())
+                    {
+                        int statusCode = dbClient.setHighscore(highscoreTextBox.getText(), window.getWave());
+                        switch (statusCode)
+                        {
+                            case 0:
+                                highscoreDesc.setText("Highscore uploaded successfully");
+                                highscoreTextBox.setEnabled(false);
+                                break;
+                            case 1:
+                                highscoreDesc.setText("Could not connect to server");
+                                break;
+                            case 2:
+                                highscoreDesc.setText("Server error");
+                                break;
+                            case 3:
+                                highscoreDesc.setText("Client error");
+                                break;
+                            case 4:
+                                highscoreDesc.setText("Upload skipped. Greater value already present");
+                                break;
+                            case 5:
+                                highscoreDesc.setText("Invalid username");
+                                break;
+                            default:
+                                highscoreDesc.setText("Undefined error. Here be dragons!");
+                        }
+                    }
+                }
+                else if (e.getKeyChar() != KeyEvent.CHAR_UNDEFINED)
+                {
+                    highscoreDesc.setText("When ready, press Enter to upload score");
+                }
+            }
+        });
         highscorePanel.add(highscoreTextBox);
         this.add(highscorePanel);
         
