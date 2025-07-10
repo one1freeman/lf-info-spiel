@@ -17,7 +17,7 @@ public class MenuTextBox extends Canvas
     private boolean focused;
     
     /**
-     * Erzeugt einen neuen MenuButton mit Text.
+     * Erzeugt eine neue MenuTextBox.
      */
     public MenuTextBox()
     {
@@ -25,7 +25,7 @@ public class MenuTextBox extends Canvas
     }
     
     /**
-     * Erzeugt einen neuen MenuButton mit Text.
+     * Erzeugt eine neue MenuTextBox mit Text.
      * @param text Text
      */
     public MenuTextBox(String text)
