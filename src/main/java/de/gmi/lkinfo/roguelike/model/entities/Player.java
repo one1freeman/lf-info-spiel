@@ -219,4 +219,9 @@ public class Player extends Character {
 
         return (int)angleDeg;   
     }
+
+    @Override
+    public void setHealth(int health) {
+        this.health = health;  // Ensure maxHealth is set to the same value as health
+    }
 }
