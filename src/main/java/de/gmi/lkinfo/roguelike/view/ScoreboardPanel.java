@@ -61,7 +61,7 @@ public class ScoreboardPanel extends AbstractPanel
         
         if (exitCode == 0)
         {
-            for (int i = 0; i < 8; i++) {
+            for (int i = 0; i < 8 && i < db.getUsersAmount(); i++) {
                 scores.add(new SimpleEntry<String, Integer>(db.getFromNames(i), db.getFromHighscores(i)));
             }
         }
