@@ -96,7 +96,7 @@ public class EndPanel extends AbstractPanel {
         highscoreTextLabel = new MenuLabel("Your Name: ");
         highscoreTextLabel.setFont(MenuLayout.getButtonFont());
         highscoreTextLabel.setForeground(MenuColors.FOREGROUND);
-        highscoreTextLabel.setMaximumSize(new Dimension(screenWidth / 3, screenHeight / 8));
+        highscoreTextLabel.setMaximumSize(new Dimension(screenWidth / 2, screenHeight / 8));
         highscoreTextLabel.setAlignRight(true);
         //highscoreTextLabel.adjustWidthToText(0);
         highscorePanel.add(highscoreTextLabel);
@@ -104,13 +104,14 @@ public class EndPanel extends AbstractPanel {
         highscoreTextBox = new MenuTextBox();
         highscoreTextBox.setFont(MenuLayout.getButtonFont());
         highscoreTextBox.setForeground(MenuColors.FOREGROUND);
-        highscoreTextBox.setMaximumSize(new Dimension(screenWidth * 2 / 3, screenHeight / 8));
+        highscoreTextBox.setMaximumSize(new Dimension(screenWidth / 2, screenHeight / 8));
         highscoreTextBox.addKeyListener(new KeyAdapter() {
             @Override
             public void keyPressed(KeyEvent e) {
                 // Wenn Enter gedrückt und Textbox nicht leer, Highscore an Datenbank senden
                 if (e.getKeyCode() == KeyEvent.VK_ENTER)
                 {
+                    highscoreDesc.setText("Uploading...");
                     DatabaseClient dbClient = new DatabaseClient();
                     if (!highscoreTextBox.getText().isBlank())
                     {
@@ -131,7 +132,7 @@ public class EndPanel extends AbstractPanel {
                                 highscoreDesc.setText("Client error");
                                 break;
                             case 4:
-                                highscoreDesc.setText("Upload skipped. Greater value already present");
+                                highscoreDesc.setText("Upload skipped. Value is lower");
                                 break;
                             case 5:
                                 highscoreDesc.setText("Invalid username");
