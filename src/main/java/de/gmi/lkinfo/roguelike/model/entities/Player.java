@@ -19,7 +19,7 @@ public class Player extends Character {
     
     public Player()
     {
-        super();;
+        super();
         setSpeed(8);
         setWidth(100);
         setHealth(100);
@@ -187,12 +187,26 @@ public class Player extends Character {
         }
     }
 
-    public void meleeAttack(double[] direction){
+    public void meleeAttack(){
+        final int radius = 200;
         if (System.currentTimeMillis() - lastMeele > meeleCooldown){
             setLastMeele(System.currentTimeMillis());
-            Entity en = willCollide(x + (direction[0]*width) , y + (direction[1]*width));
-            if(en != null){
-                en.receiveDamage(meeleDamage);
+            if (room != null) {
+                // Mache allen Gegnern im radius schaden
+                for (int i = 0; i < room.getCharacterCount(); i++) {
+                    Entity en = (Entity) room.getCharacters().get(i);
+                    if (en != this) {
+                        double dist = Mathematics.getVectorLength(this.getX(), this.getY(), en.getX(), en.getY());
+                        if (dist <= radius) {
+                            en.receiveDamage(meeleDamage);
+                        }
+                    }
+                }
+
+                // Visual Effect für Attacke
+                MeleeAttack attack = new MeleeAttack(x, y, radius);
+                attack.setRoom(room);
+                room.insertMeleeAttack(attack);
             }
         }
     }

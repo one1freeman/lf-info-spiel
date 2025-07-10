@@ -23,6 +23,7 @@ public class Room {
     private List projectiles;
     private List characters;
     private List items;
+    private List meleeAttacks;
 
     private Player player;
     private long lastScratch = 0;
@@ -32,6 +33,7 @@ public class Room {
         projectiles = new List();
         characters = new List();
         items = new List();
+        meleeAttacks = new List();
         this.player = buildStandardPlayer(600, 400);
     }
 
@@ -56,6 +58,10 @@ public class Room {
     public void insertItem(Item item)
     {
         items.addEnd(item);
+    }
+
+    public void insertMeleeAttack(Entity meleeAttack) {
+        meleeAttacks.addEnd(meleeAttack);
     }
 
     /** 
@@ -140,6 +146,7 @@ public class Room {
         updateProjectiles();
         updateEnemies();
         updateItems();
+        updateMeleeAttacks();
         player.update();
     }
 
@@ -156,19 +163,20 @@ public class Room {
             }
             projectile.paint(g);
         }
-
+        for (int i = 0; i < meleeAttacks.getLength(); i++) {
+            Entity meleeAttack = (Entity) meleeAttacks.get(i);
+            meleeAttack.paint(g);
+        }
         for (int i = 0; i < enemies.getLength(); i++) {
             Enemy enemy = (Enemy) enemies.get(i);
             enemy.paint(g);
             enemy.paintEnemyHealth(g);
         }
-
         for (int i = 0; i < items.getLength(); i++)
         {
             Item item = (Item) items.get(i);
             item.paint(g);
         }
-
         player.paint(g);
     }
 
@@ -207,6 +215,20 @@ public class Room {
         for (int i = 0; i < removables.size(); i++) {
             int index = removables.get(i);
             projectiles.remove(index);
+        }
+    }
+
+    private void updateMeleeAttacks() {
+        ArrayList<Integer> removables = new ArrayList<Integer>();
+        for (int i = 0; i < meleeAttacks.getLength(); i++) {
+            Entity meleeAttack = (Entity) meleeAttacks.get(i);
+            if (!meleeAttack.update()) {
+                removables.add(i);
+            }
+        }
+        for (int i = 0; i < removables.size(); i++) {
+            int index = removables.get(i);
+            meleeAttacks.remove(index);
         }
     }
 
@@ -285,8 +307,8 @@ public class Room {
         player.setX(x);
         player.setY(y);
         player.setRoom(this);
-        player.setMeeleCooldown(1000);
-        player.setMeeleDamage(10);
+        player.setMeeleCooldown(5000);
+        player.setMeeleDamage(3);
         characters.addEnd(player);
         return player;
     }

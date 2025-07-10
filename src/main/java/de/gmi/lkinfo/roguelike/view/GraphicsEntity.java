@@ -139,6 +139,11 @@ public class GraphicsEntity {
         return width;
     }
 
+    public void setBufferedImage(BufferedImage image) {
+        this.image = image;
+        setDimensions();
+    }
+
     /**
      * Setzt zusätzliche Skalierung zur Standartskalierung der Grafik.
      *
