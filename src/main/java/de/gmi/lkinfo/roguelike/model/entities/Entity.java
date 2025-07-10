@@ -47,7 +47,7 @@ public abstract class Entity implements DataElement{
         //entity bewegen
         double xtmp = (x + direction[0] * speed);
         double ytmp = (y + direction[1] * speed);
-        //überprufen, ob an der stelle ein mob steht
+        // Überprüfen, ob an der stelle ein mob steht
         if(!willWeCollide(xtmp, ytmp,1)){
             this.setX(xtmp);
             this.setY(ytmp);
@@ -85,28 +85,10 @@ public abstract class Entity implements DataElement{
                     return true;
                 }
             }
-            return false;
-        } else{
-            return false;
         }
+        return false;
     }
 
-    public Entity willCollide(double x, double y){
-        if(room != null){
-            Hitbox tmp = new Hitbox();
-            tmp.setX(x);
-            tmp.setY(y);
-            tmp.setRadius(width*2);
-            for (int i = 0; i < room.getCharacterCount(); i++){
-                Entity en =  (Entity) room.getCharacters().get(i);
-                if(en.getHitbox().collision(tmp) && !en.equals(this)){
-                    System.out.println("collision");
-                    return en;
-                }
-            }
-        } 
-        return null;
-    }
     /** 
      * Zeichnen
      * @param g
