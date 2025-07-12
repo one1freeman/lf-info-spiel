@@ -38,7 +38,7 @@ public class SpeedPotion extends Item{
         if (now - useTime > (int) (lifetime * 1000) && used)
         {
             updateSpeed(player);
-            die(this);
+            die();
             return false;
         }
         return true;

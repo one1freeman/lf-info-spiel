@@ -58,7 +58,7 @@ public abstract class Item extends Entity
 
         if (now - useTime > (int) (lifetime * 1000) && used)
         {
-            die(this);
+            die();
             return false;
         }
         return true;
