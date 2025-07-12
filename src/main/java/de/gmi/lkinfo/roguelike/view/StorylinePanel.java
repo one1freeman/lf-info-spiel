@@ -48,6 +48,22 @@ public class StorylinePanel extends AbstractPanel {
             g.setColor(java.awt.Color.BLACK);
             g.setFont(MenuLayout.getButtonFont());
             g.drawString("Press any key to continue", getWidth()/2 - 600, getHeight() - 35);
+
+            g.setFont(MenuLayout.getStoryFont());
+            g.setColor(java.awt.Color.WHITE);
+            g.drawString("In a future world...", getWidth()/20, (int)Math.round(getHeight()/1.955));
+
+            g.drawString("Stands a secret lab...", (int)Math.round(getWidth()/3.6), (int)Math.round(getHeight()/2.1));
+
+            g.drawString("Forging a weapon...", (int)Math.round(getWidth()/1.8), (int)Math.round(getHeight()/2.15));
+
+            g.drawString("We must survive...", (int)Math.round(getWidth()/20), (int)Math.round(getHeight()/1.11));
+
+            g.drawString("Fight..", (int)Math.round(getWidth()/3.1), (int)Math.round(getHeight()/1.146));
+
+            g.drawString("And find...", (int)Math.round(getWidth()/1.85), (int)Math.round(getHeight()/1.134));
+
+            g.drawString("Our way out!", (int)Math.round(getWidth()/1.23), (int)Math.round(getHeight()/1.1));
         }
     }
 

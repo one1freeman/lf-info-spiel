@@ -33,6 +33,10 @@ public class MenuLayout
         return Math.round((float)DisplaySpecs.getHeight() / (float)10);
     }
 
+    public static int getStoryFontSize() {
+        return Math.round((float)DisplaySpecs.getHeight() / (float)24);
+    }
+
     /**
      * Gibt die Schaltflächenrandstärke zurück.
      * @return die Schaltflächenrandstärke
@@ -73,4 +77,8 @@ public class MenuLayout
     public static Font getButtonFont() {
         return new Font(getFont().getName(), Font.PLAIN, getButtonFontSize());
     }   
+
+    public static Font getStoryFont() {
+        return new Font(getFont().getName(), Font.PLAIN, getStoryFontSize());
+    }  
 }
