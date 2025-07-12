@@ -21,6 +21,7 @@ import de.gmi.lkinfo.roguelike.view.GamePanel;
 import de.gmi.lkinfo.roguelike.view.MenuPanel;
 import de.gmi.lkinfo.roguelike.view.ScoreboardPanel;
 import de.gmi.lkinfo.roguelike.view.StartPanel;
+import de.gmi.lkinfo.roguelike.view.StorylinePanel;
 
 public class GameWindow extends JFrame
 {
@@ -29,6 +30,7 @@ public class GameWindow extends JFrame
     private GamePanel gamePanel;
     private MenuPanel menuPanel;
     private EndPanel endPanel;
+    private StorylinePanel storylinePanel;
     private AbstractPanel currentPanel;
     private Player player = null;
     private Room room = null;
@@ -62,7 +64,8 @@ public class GameWindow extends JFrame
         scoreboardPanel = new ScoreboardPanel(this);
         gamePanel = new GamePanel(this.player, this.room);
         menuPanel = new MenuPanel(this);
-        showGamePanel();
+        storylinePanel = new StorylinePanel(this);
+        // showGamePanel();
     }
 
     /** 
@@ -102,6 +105,12 @@ public class GameWindow extends JFrame
         running = false;
         scoreboardPanel = new ScoreboardPanel(this);
         switchToPanel(scoreboardPanel);
+    }
+
+
+    public void showStorylinePanel() {
+        running = false;
+        switchToPanel(storylinePanel);
     }
 
     /** 

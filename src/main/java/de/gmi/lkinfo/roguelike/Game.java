@@ -20,7 +20,7 @@ public class Game implements Runnable
     {
         gameWindow = new GameWindow();
         setGame();
-        gameWindow.showStartPanel();
+        gameWindow.showStorylinePanel();
         lastFrameTime = System.currentTimeMillis();
         startGameThread();
     }
