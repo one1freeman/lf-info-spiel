@@ -35,9 +35,9 @@ import de.gmi.lkinfo.roguelike.util.Mathematics;
 public class GamePanel extends AbstractPanel {
     private BufferedImage background;
     private final Set<String> pressedKeys = new HashSet<>();
-    private Player player;
-    private GraphicsEntity potionIcon;
-    private Room room;
+    private final Player player;
+    private final GraphicsEntity potionIcon;
+    private final Room room;
     private final int screenWidth;
     private final int screenHeight;
     private final double scale;
@@ -48,7 +48,6 @@ public class GamePanel extends AbstractPanel {
     private final GraphicsEntity cooldown;
     private final GraphicsEntity cooldown2;
     private final GraphicsEntity itemFrame;
-    private SoundManager sound;
     private static int HEALTHBAR_X = 15;
     private static int HEALTHBAR_Y = 25;
     private static int HEALTH_BAR_SCALE = 2;
@@ -66,10 +65,6 @@ public class GamePanel extends AbstractPanel {
         this.player = player;
         this.room = room;
 
-        GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
-        GraphicsDevice gd = ge.getDefaultScreenDevice();
-        // screenWidth = gd.getDisplayMode().getWidth();
-        // screenHeight = gd.getDisplayMode().getHeight();
         screenWidth = DisplaySpecs.getWidth();     // standardisierte screen größe bis window scaling implementiert
         screenHeight = DisplaySpecs.getHeight();
         scale = DisplaySpecs.getScale();
@@ -110,7 +105,7 @@ public class GamePanel extends AbstractPanel {
         potionIcon.setImage("potion.png");
         potionIcon.setVisible(true);
         potionIcon.setScale(0.2);
-        sound = new SoundManager();
+        SoundManager sound = new SoundManager();
 
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
 
@@ -173,11 +168,11 @@ public class GamePanel extends AbstractPanel {
 
                 double relativeMouseX = absoluteMouseX - (windowLocation.x + player.getX() * scale);
                 double relativeMouseY = absoluteMouseY - (windowLocation.y + player.getY() * scale);
-                double direction[] = Mathematics.normalize(new double[]{relativeMouseX, relativeMouseY});
+                double[] direction = Mathematics.normalize(new double[]{relativeMouseX, relativeMouseY});
                 if(e.getButton() == MouseEvent.BUTTON1){
-                    player.attackPlayer(direction);
+                    player.attackPlayer(direction, player);
                 } else if (e.getButton() == MouseEvent.BUTTON3){
-                    player.meleeAttack(direction);
+                    player.meleeAttack();
                 }
             }
         });
@@ -186,16 +181,15 @@ public class GamePanel extends AbstractPanel {
     private void updateKeys() {
         int dx = 0, dy = 0;
 
-        if (pressedKeys.contains("W")) dy += -1;
+        if (pressedKeys.contains("W")) dy -= 1;
         if (pressedKeys.contains("S")) dy +=  1;
-        if (pressedKeys.contains("A")) dx += -1;
+        if (pressedKeys.contains("A")) dx -= 1;
         if (pressedKeys.contains("D")) dx +=  1;
 
         if (dx != 0 || dy != 0) {
             player.move(new double[]{dx, dy});
         }
 
-        //Q ist nur als temporärer input bis wir was besseres finden
         if (pressedKeys.contains("SPACE")) {
             player.dodge(new double[]{dx, dy});
         }
@@ -238,8 +232,8 @@ public class GamePanel extends AbstractPanel {
     public void paintHealthBar(Graphics g)
     {
         double displayScale = DisplaySpecs.getScale();
-        System.out.println("Health: " + player.getHealth() + " / " + player.getmaxHealth());
-        health.setWidth(WIDTH_PARAM * ((double)player.getHealth()/(double)player.getmaxHealth()));
+        System.out.println("Health: " + player.getHealth() + " / " + player.getMaxHealth());
+        health.setWidth(WIDTH_PARAM * ((double)player.getHealth()/(double)player.getMaxHealth()));
         healthBar.paintLeftEdge(HEALTHBAR_X*displayScale, HEALTHBAR_Y*displayScale, g);
         health.paintLeftEdge((HEALTHBAR_X + 18)*displayScale, (HEALTHBAR_Y - 1)*displayScale, g);
     }
@@ -372,18 +366,13 @@ public class GamePanel extends AbstractPanel {
     }
 
     public void setTransit(boolean transit){
-        if(transit){
-            try {
-                this.background = ImageIO.read(new File("src/main/java/de/gmi/lkinfo/roguelike/graphics/Arena_mit_2_offenen_Türen.png"));
-            } catch(IOException e) {
-                e.printStackTrace();
-            }
-        } else if (!transit) {
-            try {
-                this.background = ImageIO.read(new File("src/main/java/de/gmi/lkinfo/roguelike/graphics/Arena_rechte_Tür_zu.png"));
-            } catch(IOException e) {
-                e.printStackTrace();
-            }
+        String imagePath = transit ?
+                "src/main/java/de/gmi/lkinfo/roguelike/graphics/Arena_mit_2_offenen_Türen.png" :
+                "src/main/java/de/gmi/lkinfo/roguelike/graphics/Arena_rechte_Tür_zu.png";
+        try {
+            this.background = ImageIO.read(new File(imagePath));
+        } catch(IOException e) {
+            e.printStackTrace();
         }
     }
 

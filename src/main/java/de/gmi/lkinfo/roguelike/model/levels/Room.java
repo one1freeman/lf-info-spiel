@@ -3,7 +3,6 @@ package de.gmi.lkinfo.roguelike.model.levels;
 import de.gmi.lkinfo.roguelike.model.entities.AlpacaTear;
 import de.gmi.lkinfo.roguelike.model.entities.Enemy;
 import de.gmi.lkinfo.roguelike.model.entities.Hitbox;
-import de.gmi.lkinfo.roguelike.model.entities.Pistol;
 import de.gmi.lkinfo.roguelike.model.entities.Player;
 import de.gmi.lkinfo.roguelike.model.entities.Projectile;
 import de.gmi.lkinfo.roguelike.model.entities.Weapon;
@@ -25,6 +24,7 @@ public class Room {
     private List characters;
     private List items;
     private List allItems;
+    private List meleeAttacks;
 
     private Player player;
     private long lastScratch = 0;
@@ -35,6 +35,7 @@ public class Room {
         characters = new List();
         items = new List();
         allItems = new List ();
+        meleeAttacks = new List();
         this.player = buildStandardPlayer(600, 400);
     }
 
@@ -60,6 +61,10 @@ public class Room {
     {
         items.addEnd(item);
         allItems.addEnd(item);
+    }
+
+    public void insertMeleeAttack(Entity meleeAttack) {
+        meleeAttacks.addEnd(meleeAttack);
     }
 
     /** 
@@ -145,6 +150,7 @@ public class Room {
         updateProjectiles();
         updateEnemies();
         updateItems();
+        updateMeleeAttacks();
         player.update();
     }
 
@@ -155,24 +161,25 @@ public class Room {
     public void paintEntities(Graphics g) {
         for (int i = 0; i < projectiles.getLength(); i++) {
             Projectile projectile = (Projectile) projectiles.get(i);
-            if (projectile.getFriendly()){
-                    projectile.setAngle(player.setPlayerFace());
+            if (projectile.getFriendly()) {
+                projectile.setAngle(projectile.getAngle());
             }
             projectile.paint(g);
         }
-
+        for (int i = 0; i < meleeAttacks.getLength(); i++) {
+            Entity meleeAttack = (Entity) meleeAttacks.get(i);
+            meleeAttack.paint(g);
+        }
         for (int i = 0; i < enemies.getLength(); i++) {
             Enemy enemy = (Enemy) enemies.get(i);
             enemy.paint(g);
             enemy.paintEnemyHealth(g);
         }
-
         for (int i = 0; i < items.getLength(); i++)
         {
             Item item = (Item) items.get(i);
             item.paint(g);
         }
-
         player.paint(g);
     }
 
@@ -211,6 +218,20 @@ public class Room {
         for (int i = 0; i < removables.size(); i++) {
             int index = removables.get(i);
             projectiles.remove(index);
+        }
+    }
+
+    private void updateMeleeAttacks() {
+        ArrayList<Integer> removables = new ArrayList<Integer>();
+        for (int i = 0; i < meleeAttacks.getLength(); i++) {
+            Entity meleeAttack = (Entity) meleeAttacks.get(i);
+            if (!meleeAttack.update()) {
+                removables.add(i);
+            }
+        }
+        for (int i = 0; i < removables.size(); i++) {
+            int index = removables.get(i);
+            meleeAttacks.remove(index);
         }
     }
 
@@ -280,10 +301,11 @@ public class Room {
             }
 
             if (Mathematics.getVectorLength(enemy.getX(), enemy.getY(), player.getX(), player.getY()) < enemy.getWidth()) {
-                if (System.currentTimeMillis() - enemy.getLastMeele() > enemy.getMeeleCooldown()){
-                    enemy.setLastMeele(System.currentTimeMillis());
+                if (System.currentTimeMillis() - enemy.getLastMelee() > enemy.getMeleeCooldown()){
+                    lastScratch = System.currentTimeMillis();
+                    enemy.setLastMelee(System.currentTimeMillis());
                     enemy.setMelee(true);
-                    player.receiveDamage(enemy.getMeeleDamage());
+                    player.receiveDamage(enemy.getMeleeDamage());
                     SoundManager.getInstance().playSoundeffect(0);
                 } 
             }
@@ -310,8 +332,8 @@ public class Room {
         player.setX(x);
         player.setY(y);
         player.setRoom(this);
-        player.setMeeleCooldown(1000);
-        player.setMeeleDamage(10);
+        player.setMeleeCooldown(5000);
+        player.setMeleeDamage(3);
         characters.addEnd(player);
         return player;
     }
@@ -344,8 +366,8 @@ public class Room {
         } else{
             enemy.setHealth(3); 
         }
-        enemy.setMeeleCooldown(2500);
-        enemy.setMeeleDamage(10);
+        enemy.setMeleeCooldown(2500);
+        enemy.setMeleeDamage(10);
 
         Weapon weapon;
         if (Mathematics.chance(0.5)) {

@@ -21,7 +21,6 @@ public class GraphicsEntity {
     private int height;
     private double scale;
     private boolean visible;
-    private Graphics2D g2d;
     private float alpha = 1.0f; // Standard Alpha Wert
     public int angle = 0;
 
@@ -71,19 +70,18 @@ public class GraphicsEntity {
             g2d.setComposite(originalComposite);
         }
     }
-    
 
-    /**
-     * Zeichnet Grafik relativ zum linken Rand
-     * 
-     * @param x
-     * @param y
-     * @param g
-     */
     public void setAlpha(float alpha) {
         this.alpha = alpha;
     }
 
+    /**
+     * Zeichnet Grafik relativ zum linken Rand
+     *
+     * @param x
+     * @param y
+     * @param g
+     */
     public void paintLeftEdge(double x, double y, Graphics g) {
         int nx = (int) (x / 2 * DisplaySpecs.getScale());
         int ny = (int) (y * DisplaySpecs.getScale());
@@ -139,10 +137,15 @@ public class GraphicsEntity {
         return width;
     }
 
+    public void setBufferedImage(BufferedImage image) {
+        this.image = image;
+        setDimensions();
+    }
+
     /**
      * Setzt zusätzliche Skalierung zur Standartskalierung der Grafik.
      *
-     * @param Skalierung
+     * @param scale
      */
     public void setScale(double scale) {
         this.scale = scale;
@@ -171,13 +174,6 @@ public class GraphicsEntity {
      */
     public void setHeight(double nheight) {
         this.height = (int) Math.round(nheight * DisplaySpecs.getScale() * scale);
-    }
-
-    /**
-     * @return zusätzliche Skalierung zur Standartskalierung der Grafik
-     */
-    public double getScale() {
-        return scale;
     }
 
     public void setAngle(int angle){

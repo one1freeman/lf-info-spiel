@@ -3,7 +3,7 @@ import de.gmi.lkinfo.roguelike.util.DisplaySpecs;
 import de.gmi.lkinfo.roguelike.util.GameBoundaries;
 import de.gmi.lkinfo.roguelike.util.Mathematics;
 import de.gmi.lkinfo.roguelike.util.list.List;
-import de.gmi.lkinfo.roguelike.model.levels.Room;
+
 import java.awt.MouseInfo;
 
 public class Player extends Character {
@@ -19,7 +19,7 @@ public class Player extends Character {
     
     public Player()
     {
-        super();;
+        super();
         setSpeed(8);
         setWidth(100);
         setHealth(100);
@@ -43,13 +43,8 @@ public class Player extends Character {
 
     @Override
     public boolean update(){
-        boolean outOfBounds = x < -100 || x > 5000 || y < -100 || y > 5000;
         checkDodge();
-        if(this.health <= 0 || outOfBounds){
-            die(this);
-            return false;
-        }
-        return true;
+        return super.update();
     }
 
     public boolean hasPotion() {
@@ -193,12 +188,26 @@ public class Player extends Character {
         }
     }
 
-    public void meleeAttack(double[] direction){
-        if (System.currentTimeMillis() - lastMeele > meeleCooldown){
-            setLastMeele(System.currentTimeMillis());
-            Entity en = willCollide(x + (direction[0]*width) , y + (direction[1]*width));
-            if(en != null){
-                en.receiveDamage(meeleDamage);
+    public void meleeAttack(){
+        final int radius = 200;
+        if (System.currentTimeMillis() - lastMelee > meleeCooldown){
+            setLastMelee(System.currentTimeMillis());
+            if (room != null) {
+                // Mache allen Gegnern im radius schaden
+                for (int i = 0; i < room.getCharacterCount(); i++) {
+                    Entity en = (Entity) room.getCharacters().get(i);
+                    if (en != this) {
+                        double dist = Mathematics.getVectorLength(this.getX(), this.getY(), en.getX(), en.getY());
+                        if (dist <= radius) {
+                            en.receiveDamage(meleeDamage);
+                        }
+                    }
+                }
+
+                // Visual Effect für Attacke
+                MeleeAttack attack = new MeleeAttack(x, y, radius);
+                attack.setRoom(room);
+                room.insertMeleeAttack(attack);
             }
         }
     }
@@ -206,7 +215,7 @@ public class Player extends Character {
     public int setPlayerFace(){
         double absoluteMouseX = MouseInfo.getPointerInfo().getLocation().getX() / DisplaySpecs.getScale();
         double absoluteMouseY = MouseInfo.getPointerInfo().getLocation().getY() / DisplaySpecs.getScale();
-
+        
         double ax = (int) (absoluteMouseX - this.getX());
         double ay = (int) (absoluteMouseY - this.getY());
 
@@ -223,6 +232,11 @@ public class Player extends Character {
         }
         double angleDeg = Math.toDegrees(angleRad);
 
-        return (int)angleDeg;
-   }
+        return (int)angleDeg;   
+    }
+
+    @Override
+    public void setHealth(int health) {
+        this.health = health;  // Ensure maxHealth is set to the same value as health
+    }
 }

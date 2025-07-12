@@ -19,11 +19,13 @@ import de.gmi.lkinfo.roguelike.view.AbstractPanel;
 import de.gmi.lkinfo.roguelike.view.EndPanel;
 import de.gmi.lkinfo.roguelike.view.GamePanel;
 import de.gmi.lkinfo.roguelike.view.MenuPanel;
+import de.gmi.lkinfo.roguelike.view.ScoreboardPanel;
 import de.gmi.lkinfo.roguelike.view.StartPanel;
 
 public class GameWindow extends JFrame
 {
     private StartPanel startPanel;
+    private ScoreboardPanel scoreboardPanel;
     private GamePanel gamePanel;
     private MenuPanel menuPanel;
     private EndPanel endPanel;
@@ -57,6 +59,7 @@ public class GameWindow extends JFrame
      */
     private void initializePanels() {
         startPanel = new StartPanel(this);
+        scoreboardPanel = new ScoreboardPanel(this);
         gamePanel = new GamePanel(this.player, this.room);
         menuPanel = new MenuPanel(this);
         showGamePanel();
@@ -90,6 +93,15 @@ public class GameWindow extends JFrame
     public void showStartPanel() {
         running = false;
         switchToPanel(startPanel);
+    }
+    
+    /** 
+     * zeigt Scoreboard-Panel
+     */
+    public void showScoreboardPanel() {
+        running = false;
+        scoreboardPanel = new ScoreboardPanel(this);
+        switchToPanel(scoreboardPanel);
     }
 
     /** 
@@ -201,7 +213,7 @@ public class GameWindow extends JFrame
      */
     public void checkGameOver(){
         if (player.getHealth() <= 0){
-            endPanel  = new EndPanel(this);
+            endPanel = new EndPanel(this);
             gameOver = true;
             showEndPanel();
         }

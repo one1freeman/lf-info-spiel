@@ -127,4 +127,11 @@ public class Mathematics{
         return new double[] { x, y };
     }
 
+    public static double distance(double ax, double bx, double ay, double by){
+        double vectort1 = bx - ax;
+        double vectort2 = by - ay;
+
+        return Math.sqrt(vectort1 * vectort1 + vectort2 * vectort2);
+    }
+
 }

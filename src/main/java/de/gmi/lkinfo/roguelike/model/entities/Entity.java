@@ -18,9 +18,9 @@ public abstract class Entity implements DataElement{
     protected double width;
     protected boolean enabled;
     protected Room room;
-    protected long lastMeele;
-    protected long meeleCooldown;
-    protected int meeleDamage;
+    protected long lastMelee;
+    protected long meleeCooldown;
+    protected int meleeDamage;
 
     protected Hitbox hitbox;
     
@@ -48,7 +48,7 @@ public abstract class Entity implements DataElement{
         //entity bewegen
         double xtmp = (x + direction[0] * speed);
         double ytmp = (y + direction[1] * speed);
-        //überprufen, ob an der stelle ein mob steht
+        // Überprüfen, ob an der stelle ein mob steht
         if(!willWeCollide(xtmp, ytmp,1)){
             this.setX(xtmp);
             this.setY(ytmp);
@@ -86,28 +86,10 @@ public abstract class Entity implements DataElement{
                     return true;
                 }
             }
-            return false;
-        } else{
-            return false;
         }
+        return false;
     }
 
-    public Entity willCollide(double x, double y){
-        if(room != null){
-            Hitbox tmp = new Hitbox();
-            tmp.setX(x);
-            tmp.setY(y);
-            tmp.setRadius(width*2);
-            for (int i = 0; i < room.getCharacterCount(); i++){
-                Entity en =  (Entity) room.getCharacters().get(i);
-                if(en.getHitbox().collision(tmp) && !en.equals(this)){
-                    System.out.println("collision");
-                    return en;
-                }
-            }
-        } 
-        return null;
-    }
     /** 
      * Zeichnen
      * @param g
@@ -127,13 +109,13 @@ public abstract class Entity implements DataElement{
 
     /** 
      * Update-Funktion (räumt sie alle auf)
-     * @return boolean
+     * @return Am Leben?
      */
     public boolean update(){
         boolean outOfBounds = x < -100 || x > 5000 || y < -100 || y > 5000;
 
         if(this.health <= 0 || outOfBounds){
-            die(this);
+            die();
             return false;
         }
         return true;
@@ -141,12 +123,9 @@ public abstract class Entity implements DataElement{
 
     /** 
      * Süßer, süßer Tod...
-     * @param en
      */
-    public void die(Entity en){
+    public void die(){
         // aktionen beim tod, z.b. Animation, ...
-        en = null;
-        System.gc();
     }
     
     /** 
@@ -184,7 +163,7 @@ public abstract class Entity implements DataElement{
      * MaxHealth-Getter
      * @return int
      */
-    public int getmaxHealth(){
+    public int getMaxHealth(){
         return maxHealth;
     }
 
@@ -210,24 +189,24 @@ public abstract class Entity implements DataElement{
      * Letzter Nahkampf-Getter
      * @return long
      */
-    public long getLastMeele(){
-        return lastMeele;
+    public long getLastMelee(){
+        return lastMelee;
     }
 
     /** 
-     * Gibt Meele-Countdown
+     * Gibt Melee-Countdown
      * @return long
      */
-    public long getMeeleCooldown(){
-        return meeleCooldown;
+    public long getMeleeCooldown(){
+        return meleeCooldown;
     }
 
     /** 
-     * Gibt Meele-Damage
+     * Gibt Melee-Damage
      * @return double
      */
-    public int getMeeleDamage(){
-        return meeleDamage;
+    public int getMeleeDamage(){
+        return meleeDamage;
     }
 
     /** 
@@ -297,27 +276,27 @@ public abstract class Entity implements DataElement{
     }
 
     /** 
-     * Meele-Cooldown setzer
+     * Melee-Cooldown setzer
      * @param coolDown
      */
-    public void setMeeleCooldown(long coolDown){
-        this.meeleCooldown = coolDown;
+    public void setMeleeCooldown(long coolDown){
+        this.meleeCooldown = coolDown;
     }
 
     /** 
      * Setzt den letzten Nahkampf
      * @param time
      */
-    public void setLastMeele(long time){
-        this.lastMeele = time;
+    public void setLastMelee(long time){
+        this.lastMelee = time;
     }
 
     /** 
      * Setzt Nahkampf-Schaden
      * @param damage
      */
-    public void setMeeleDamage(int damage){
-        this.meeleDamage = damage;
+    public void setMeleeDamage(int damage){
+        this.meleeDamage = damage;
     }
 
     public void setAngle(int angle) {
