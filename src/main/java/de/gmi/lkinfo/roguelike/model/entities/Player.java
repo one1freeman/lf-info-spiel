@@ -29,6 +29,7 @@ public class Player extends Character {
         dodgeDirection = new double[]{0,0};
         dodgeMultiplier = 30;
         maxHealth = 100;
+        maxSpeed = 14;
 
 
         items = new List();

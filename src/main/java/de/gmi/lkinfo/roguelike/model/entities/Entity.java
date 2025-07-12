@@ -14,6 +14,7 @@ public abstract class Entity implements DataElement{
     protected int health;
     protected int maxHealth;
     protected int speed;
+    protected int maxSpeed;
     protected double width;
     protected boolean enabled;
     protected Room room;
@@ -166,6 +167,16 @@ public abstract class Entity implements DataElement{
         return maxHealth;
     }
 
+    public int getSpeed()
+    {
+        return speed;
+    }
+
+    public int getmaxSpeed()
+    {
+        return maxSpeed;
+    }
+
     /** 
      * Breiten-Getter
      * @return double
@@ -231,6 +242,11 @@ public abstract class Entity implements DataElement{
      */
     public void setSpeed(int speed) {
         this.speed = speed;
+    }
+
+    public void setmaxSpeed(int maxSpeed)
+    {
+        this.maxSpeed = maxSpeed;
     }
 
     /** 

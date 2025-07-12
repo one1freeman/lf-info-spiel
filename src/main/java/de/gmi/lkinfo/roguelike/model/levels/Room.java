@@ -6,6 +6,7 @@ import de.gmi.lkinfo.roguelike.model.entities.Hitbox;
 import de.gmi.lkinfo.roguelike.model.entities.Player;
 import de.gmi.lkinfo.roguelike.model.entities.Projectile;
 import de.gmi.lkinfo.roguelike.model.entities.Weapon;
+import de.gmi.lkinfo.roguelike.model.entities.SpeedPotion;
 import de.gmi.lkinfo.roguelike.model.entities.Item;
 import de.gmi.lkinfo.roguelike.util.list.List;
 import de.gmi.lkinfo.roguelike.view.SoundManager;
@@ -22,6 +23,7 @@ public class Room {
     private List projectiles;
     private List characters;
     private List items;
+    private List allItems;
     private List meleeAttacks;
 
     private Player player;
@@ -32,6 +34,7 @@ public class Room {
         projectiles = new List();
         characters = new List();
         items = new List();
+        allItems = new List ();
         meleeAttacks = new List();
         this.player = buildStandardPlayer(600, 400);
     }
@@ -57,6 +60,7 @@ public class Room {
     public void insertItem(Item item)
     {
         items.addEnd(item);
+        allItems.addEnd(item);
     }
 
     public void insertMeleeAttack(Entity meleeAttack) {
@@ -128,6 +132,7 @@ public class Room {
     public void clearItems()
     {
         items.clear();
+        allItems.clear();
     }
 
     /** 
@@ -233,6 +238,7 @@ public class Room {
     public void updateItems()
     {
         ArrayList<Integer> removables = new ArrayList<Integer>();
+        ArrayList<Integer> removables2 = new ArrayList<Integer>();
 
         for (int i = 0; i < items.getLength(); i++)             // Kollision mit Spieler: Item wird genutzt
         {
@@ -251,10 +257,26 @@ public class Room {
             }
         }
 
+        for (int i = 0; i < allItems.getLength(); i++)
+        {
+            Item item = (Item) allItems.get(i);
+
+            if (!item.updateTimer(player))
+            {
+                removables2.add(i);
+            }
+        }
+
         for (int i = 0; i < removables.size(); i++)           //Items werden entfernt
         {
             int index = removables.get(i);
             items.remove(index);
+        }
+
+        for (int i = 0; i < removables2.size(); i++) // Items werden entfernt
+        {
+            int index = removables2.get(i);
+            allItems.remove(index);
         }
     }
 
@@ -272,6 +294,10 @@ public class Room {
                 if(Mathematics.chance(0.5)){
                     insertItem(new AlpacaTear(enemy.getX(), enemy.getY()));
                 }
+                /*else if (Mathematics.chance(0.2))
+                {
+                    insertItem(new SpeedPotion(enemy.getX(), enemy.getY()));
+                }*/
             }
 
             if (Mathematics.getVectorLength(enemy.getX(), enemy.getY(), player.getX(), player.getY()) < enemy.getWidth()) {
