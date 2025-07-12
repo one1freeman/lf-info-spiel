@@ -19,7 +19,7 @@ public class AlpacaTear extends Item {
             player.setHealth(health);
         }
          else {
-            player.givePotion();;
+            player.givePotion();
         }
         super.use(player);
     }
