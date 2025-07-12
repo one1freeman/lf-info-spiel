@@ -16,8 +16,9 @@ public class SoundManager
     ArrayList<URL> soundURL = new ArrayList<>();    //Arraylist zum veralten der Sounds
     private final BlockingQueue<Integer> soundQueue = new LinkedBlockingQueue<>();      //Deklarieren einer Warteschlange zum verwalten der Soundeffekte
     private final Thread soundThread;       //Deklarieren eines eigenen Threads für soundeffekte 
+    private boolean musicStarted = false;      
 
-    public SoundManager()
+    private SoundManager()
     {
         soundURL.add(getClass().getResource("/Kratzen.wav"));     //intitialisieren der einzelnen Sounds in der Array List
         soundURL.add(getClass().getResource("/Fluffing-a-Duck(chosic.com).wav"));
@@ -51,12 +52,17 @@ public class SoundManager
             System.out.println(e);
         }
     }
+    
     /** 
      * Musik in extra Thread verlagern
      * @param i
      */
     public void playMusic(int i)        //abspielen von Musik in einem eigenen Thread
     {
+        if(musicStarted == true) {      //sicherstellen das Musik nicht überlagert
+            return;
+        }        
+        musicStarted = true;        
         new Thread(() -> prePlayMusic(i)).start();
     }
 

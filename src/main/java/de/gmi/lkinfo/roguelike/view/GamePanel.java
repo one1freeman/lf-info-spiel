@@ -5,8 +5,6 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.FontMetrics;
 import java.awt.Graphics;
-import java.awt.GraphicsDevice;
-import java.awt.GraphicsEnvironment;
 import java.awt.MouseInfo;
 import java.awt.Point;
 import java.awt.event.ActionEvent;
@@ -105,7 +103,7 @@ public class GamePanel extends AbstractPanel {
         potionIcon.setImage("potion.png");
         potionIcon.setVisible(true);
         potionIcon.setScale(0.2);
-        SoundManager sound = new SoundManager();
+        SoundManager sound = SoundManager.getInstance();
 
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
 
@@ -119,7 +117,7 @@ public class GamePanel extends AbstractPanel {
         this.setFocusable(true);
         this.requestFocusInWindow();
 
-        //sound.playMusic(1);      //testweise abspielen einer temporären game Musik
+        sound.playMusic(1);      //testweise abspielen einer temporären game Musik 
         setupKeys();
         MouseListener();
         setCursor(java.awt.Toolkit.getDefaultToolkit().createCustomCursor(new BufferedImage(1,1,BufferedImage.TYPE_4BYTE_ABGR),new java.awt.Point(0,0),"NOCURSOR"));
