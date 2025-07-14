@@ -61,7 +61,6 @@ public class GameWindow extends JFrame
      */
     private void initializePanels() {
         startPanel = new StartPanel(this);
-        scoreboardPanel = new ScoreboardPanel(this);
         gamePanel = new GamePanel(this.player, this.room);
         menuPanel = new MenuPanel(this);
         storylinePanel = new StorylinePanel(this);
