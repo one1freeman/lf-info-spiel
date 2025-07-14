@@ -80,6 +80,7 @@ public class StartPanel extends AbstractPanel
         startButton.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
             public void mousePressed(MouseEvent e) {
+                super.mousePressed(e);
                 Game.getInstance().setGame();
             }
         });
@@ -99,7 +100,8 @@ public class StartPanel extends AbstractPanel
         scoreboardButton.setBorderThickness(MenuLayout.getButtonBorderThickness());
         scoreboardButton.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
-            public void mouseClicked(MouseEvent e) {
+            public void mousePressed(MouseEvent e) {
+                super.mousePressed(e);
                 window.showScoreboardPanel();
             }
         });
@@ -121,6 +123,7 @@ public class StartPanel extends AbstractPanel
         exitButton.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
             public void mousePressed(MouseEvent e) {
+                super.mousePressed(e);
                 System.exit(0);
             }
         });
@@ -135,6 +138,7 @@ public class StartPanel extends AbstractPanel
         this.requestFocusInWindow();
     }
     
+    @Override
     public void update(){
         this.repaint();
     }

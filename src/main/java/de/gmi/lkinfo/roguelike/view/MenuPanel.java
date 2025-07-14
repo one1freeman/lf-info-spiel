@@ -49,7 +49,9 @@ public class MenuPanel extends AbstractPanel {
         this.setBackground(MenuColors.BACKGROUND);
         this.setForeground(MenuColors.FOREGROUND);
         this.addFocusListener(new FocusAdapter() {
+            @Override
             public void focusGained(FocusEvent e) {
+                super.focusGained(e);
                 backButton.requestFocusInWindow();
             }
         });
@@ -76,6 +78,7 @@ public class MenuPanel extends AbstractPanel {
         backButton.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
             public void mousePressed(MouseEvent e) {
+                super.mousePressed(e);
                 window.showGamePanel();
             }
         });
@@ -95,7 +98,8 @@ public class MenuPanel extends AbstractPanel {
         restartButton.setBorderThickness(MenuLayout.getButtonBorderThickness());
         restartButton.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
-            public void mouseClicked(MouseEvent e) {
+            public void mousePressed(MouseEvent e) {
+                super.mousePressed(e);
                 Game.getInstance().setGame();
             }
         });
@@ -116,6 +120,7 @@ public class MenuPanel extends AbstractPanel {
         menuButton.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
             public void mousePressed(MouseEvent e) {
+                super.mousePressed(e);
                 window.showStartPanel();
             }
         });
@@ -131,6 +136,7 @@ public class MenuPanel extends AbstractPanel {
         this.requestFocusInWindow();
     }
     
+    @Override
     public void update(){
         this.repaint();
     }

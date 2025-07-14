@@ -33,6 +33,7 @@ public class StorylinePanel extends AbstractPanel {
         this.addKeyListener(new KeyAdapter() {
             @Override
             public void keyPressed(KeyEvent e) {
+                super.keyPressed(e);
                 if (showStoryline) {
                     showStoryline = false;
                     window.showStartPanel();

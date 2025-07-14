@@ -98,6 +98,7 @@ public class ScoreboardPanel extends AbstractPanel
         backButton.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
             public void mousePressed(MouseEvent e) {
+                super.mousePressed(e);
                 window.showStartPanel();
             }
         });
@@ -112,6 +113,7 @@ public class ScoreboardPanel extends AbstractPanel
         this.requestFocusInWindow();
     }
     
+    @Override
     public void update(){
         this.repaint();
     }

@@ -58,7 +58,9 @@ public class EndPanel extends AbstractPanel {
         this.setBackground(MenuColors.BACKGROUND);
         this.setForeground(MenuColors.FOREGROUND);
         this.addFocusListener(new FocusAdapter() {
+            @Override
             public void focusGained(FocusEvent e) {
+                super.focusGained(e);
                 highscoreTextBox.requestFocusInWindow();
             }
         });
@@ -108,6 +110,7 @@ public class EndPanel extends AbstractPanel {
         highscoreTextBox.addKeyListener(new KeyAdapter() {
             @Override
             public void keyPressed(KeyEvent e) {
+                super.keyPressed(e);                
                 // Wenn Enter gedrückt und Textbox nicht leer, Highscore an Datenbank senden
                 if (e.getKeyCode() == KeyEvent.VK_ENTER)
                 {
@@ -165,7 +168,8 @@ public class EndPanel extends AbstractPanel {
         restartButton.setBorderThickness(MenuLayout.getButtonBorderThickness());
         restartButton.addMouseListener(new MouseAdapter() {
             @Override
-            public void mouseClicked(MouseEvent e) {
+            public void mousePressed(MouseEvent e) {
+                super.mousePressed(e);
                 Game.getInstance().setGame();
             }
         });
@@ -185,7 +189,8 @@ public class EndPanel extends AbstractPanel {
         menuButton.setBorderThickness(MenuLayout.getButtonBorderThickness());
         menuButton.addMouseListener(new MouseAdapter() {
             @Override
-            public void mouseClicked(MouseEvent e) {
+            public void mousePressed(MouseEvent e) {
+                super.mousePressed(e);
                 window.showStartPanel();
             }
         });
@@ -202,6 +207,7 @@ public class EndPanel extends AbstractPanel {
         this.requestFocusInWindow();
     }
     
+    @Override
     public void update(){
         this.repaint();
     }
