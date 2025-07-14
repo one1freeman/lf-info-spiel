@@ -23,6 +23,7 @@ public class SoundManager
         soundURL.add(getClass().getResource("/Kratzen.wav"));     //intitialisieren der einzelnen Sounds in der Array List
         soundURL.add(getClass().getResource("/Fluffing-a-Duck(chosic.com).wav"));
         soundURL.add(getClass().getResource("/plug.wav"));
+        soundURL.add(getClass().getResource("/Spucken.wav"));
 
         soundThread = new Thread(() -> {        //eigener Thread für Soundeffekte der dauerhaft Loopt und sounds aus soundqueue abspielt
             while (true) {

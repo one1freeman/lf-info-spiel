@@ -39,7 +39,7 @@ public class Pistol extends Weapon {
             Projectile p = new Projectile(x, y, direction, damage, speed, friendly, player);
             p.setLifetime(2);
             room.insertProjectile(p);
-            SoundManager.getInstance().playSoundeffect(2);
+            SoundManager.getInstance().playSoundeffect(3);
             return new Projectile[]{p};
         }
         return new Projectile[]{};
