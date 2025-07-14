@@ -60,11 +60,11 @@ public class GameWindow extends JFrame
      * Init Panels und zeigt Spiel-Panel an
      */
     private void initializePanels() {
-        startPanel = new StartPanel(this);
+        startPanel = new StartPanel(this);        
         gamePanel = new GamePanel(this.player, this.room);
         menuPanel = new MenuPanel(this);
         storylinePanel = new StorylinePanel(this);
-        // showGamePanel();
+        showGamePanel();
     }
 
     /** 
