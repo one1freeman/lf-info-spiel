@@ -54,7 +54,7 @@ public class Shotgun extends Weapon {
             room.insertProjectile(p1);
             room.insertProjectile(p2);
             room.insertProjectile(p3);
-            SoundManager.getInstance().playSoundeffect(2);
+            SoundManager.getInstance().playSoundeffect(3);
             return new Projectile[]{p1, p2, p3};
         }
         return new Projectile[]{};

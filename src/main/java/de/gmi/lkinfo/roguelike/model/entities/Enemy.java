@@ -4,6 +4,7 @@ import java.awt.Graphics;
 
 import de.gmi.lkinfo.roguelike.util.Mathematics;
 import de.gmi.lkinfo.roguelike.view.GraphicsEntity;
+import de.gmi.lkinfo.roguelike.view.SoundManager;
 
 public class Enemy extends Character
 {
@@ -136,6 +137,7 @@ public class Enemy extends Character
     public void setMelee(boolean melee){
         if(melee){
             setWidth(graphics.setImage("kratzer.png"));
+            SoundManager.getInstance().playSoundeffect(0);
         } else{
             setWidth(graphics.setImage("1.png"));
         }
