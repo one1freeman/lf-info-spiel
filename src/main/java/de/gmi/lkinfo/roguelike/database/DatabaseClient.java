@@ -63,7 +63,7 @@ public class DatabaseClient {
             } else {
                 line = in.readUTF();
                 while (!line.equals("$endusernames")) {
-                    allUsernames.add(line);
+                    allUsernames.add(line.trim());
     
                     line = in.readUTF();
                 }
