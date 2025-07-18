@@ -294,10 +294,10 @@ public class Room {
                 if(Mathematics.chance(0.5)){
                     insertItem(new AlpacaTear(enemy.getX(), enemy.getY()));
                 }
-                /*else if (Mathematics.chance(0.2))
+                else if (Mathematics.chance(0.2))
                 {
                     insertItem(new SpeedPotion(enemy.getX(), enemy.getY()));
-                }*/
+                }
             }
 
             if (Mathematics.getVectorLength(enemy.getX(), enemy.getY(), player.getX(), player.getY()) < enemy.getWidth()) {
