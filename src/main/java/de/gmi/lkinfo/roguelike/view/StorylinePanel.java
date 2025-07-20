@@ -1,14 +1,16 @@
 
 package de.gmi.lkinfo.roguelike.view;
 
-import de.gmi.lkinfo.roguelike.GameWindow;
-import de.gmi.lkinfo.roguelike.util.DisplaySpecs;
 import java.awt.Dimension;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.image.BufferedImage;
-import javax.imageio.ImageIO;
 import java.io.File;
+
+import javax.imageio.ImageIO;
+
+import de.gmi.lkinfo.roguelike.GameWindow;
+import de.gmi.lkinfo.roguelike.util.DisplaySpecs;
 
 public class StorylinePanel extends AbstractPanel {
     private BufferedImage storylineImage;
@@ -36,7 +38,7 @@ public class StorylinePanel extends AbstractPanel {
                 super.keyPressed(e);
                 if (showStoryline) {
                     showStoryline = false;
-                    window.showStartPanel();
+                    window.showTutorialPanel();
                 }
             }
         });
