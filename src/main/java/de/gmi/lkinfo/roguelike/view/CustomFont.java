@@ -41,7 +41,7 @@ public class CustomFont
         try {
             GraphicsEnvironment ge = 
                 GraphicsEnvironment.getLocalGraphicsEnvironment();
-            System.out.println(getClass().getResource(path));
+            System.out.println("Schrift wird geladen: " + getClass().getResource(path));
             Font font = Font.createFont(Font.TRUETYPE_FONT, getClass().getResourceAsStream(path));
             ge.registerFont(font);
         }

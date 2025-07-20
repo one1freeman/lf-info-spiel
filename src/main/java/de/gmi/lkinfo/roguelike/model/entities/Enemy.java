@@ -25,7 +25,7 @@ public class Enemy extends Character
         graphics.setVisible(true);
 
         enemyHealth = new GraphicsEntity();                             // initialisiert Healthbar
-        enemyHealth.setImage("Rot.png");
+        enemyHealth.setImage("rooot.png");
         enemyHealth.setVisible(true);
         enemyHealth.setHeight(3);
         enemyHealth.setWidth(widthHealth);

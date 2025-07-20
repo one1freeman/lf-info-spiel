@@ -2,7 +2,6 @@ package de.gmi.lkinfo.roguelike.view;
 
 import java.awt.Graphics;
 import java.awt.image.BufferedImage;
-import java.io.File;
 import java.awt.Graphics2D;
 import java.awt.AlphaComposite;
 import java.awt.Composite;
@@ -128,8 +127,10 @@ public class GraphicsEntity {
      * @return Breite des Bilds
      */
     public int setImage(String fileName) {
+        System.out.println("Set Image: " + fileName);
+        System.out.println(getClass().getResource("/" + fileName));
         try {
-            this.image = ImageIO.read(new File("src/main/java/de/gmi/lkinfo/roguelike/graphics/" + fileName));
+            this.image = ImageIO.read(getClass().getResourceAsStream("/" + fileName));
             setDimensions();
         } catch (Exception e) {
             e.printStackTrace();

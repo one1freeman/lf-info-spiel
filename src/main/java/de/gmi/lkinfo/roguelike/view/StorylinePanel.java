@@ -24,7 +24,7 @@ public class StorylinePanel extends AbstractPanel {
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
         this.setBackground(MenuColors.BACKGROUND);
         try {
-            storylineImage = ImageIO.read(new File("src/main/java/de/gmi/lkinfo/roguelike/graphics/start.png"));
+            storylineImage = ImageIO.read(getClass().getResourceAsStream("/start.png"));
         } catch (Exception e) {
             storylineImage = null;
         }

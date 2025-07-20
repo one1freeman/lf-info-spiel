@@ -29,6 +29,7 @@ import de.gmi.lkinfo.roguelike.model.entities.Shotgun;
 import de.gmi.lkinfo.roguelike.model.levels.Room;
 import de.gmi.lkinfo.roguelike.util.DisplaySpecs;
 import de.gmi.lkinfo.roguelike.util.Mathematics;
+import java.awt.Image;
 
 public class GamePanel extends AbstractPanel {
     private BufferedImage background;
@@ -78,7 +79,7 @@ public class GamePanel extends AbstractPanel {
         healthBar.setScale(HEALTH_BAR_SCALE);
         health = new GraphicsEntity();
         cooldown = new GraphicsEntity();
-        health.setImage("rot.png");
+        health.setImage("rooot.png");
         cooldown.setImage("cooldown.png");
         health.setVisible(true);
         health.setScale(HEALTH_BAR_SCALE);
@@ -108,8 +109,8 @@ public class GamePanel extends AbstractPanel {
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
 
         try {
-            this.background = ImageIO.read(new File("src/main/java/de/gmi/lkinfo/roguelike/graphics/Arena_rechte_Tür_zu.png"));
-        } catch(IOException e) {
+            this.background = ImageIO.read(getClass().getResourceAsStream("/Arena_rechte_Tür_zu.png"));
+        } catch(Exception e) {
             e.printStackTrace();
         }
 
@@ -365,10 +366,10 @@ public class GamePanel extends AbstractPanel {
 
     public void setTransit(boolean transit){
         String imagePath = transit ?
-                "src/main/java/de/gmi/lkinfo/roguelike/graphics/Arena_mit_2_offenen_Türen.png" :
-                "src/main/java/de/gmi/lkinfo/roguelike/graphics/Arena_rechte_Tür_zu.png";
+                "/Arena_mit_2_offenen_Türen.png" :
+                "/Arena_rechte_Tür_zu.png";
         try {
-            this.background = ImageIO.read(new File(imagePath));
+            this.background = ImageIO.read(getClass().getResourceAsStream(imagePath));
         } catch(IOException e) {
             e.printStackTrace();
         }

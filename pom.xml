@@ -16,6 +16,17 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
             </plugin>
+            <plugin>
+                <artifactId>maven-jar-plugin</artifactId>
+                <configuration>
+                    <archive>
+                        <manifest>
+                            <addClasspath>true</addClasspath>
+                            <mainClass>de.gmi.lkinfo.roguelike.Main</mainClass>
+                        </manifest>
+                    </archive>
+                </configuration>
+            </plugin>
         </plugins>
         <resources>
             <resource>
@@ -23,6 +34,9 @@
             </resource>
             <resource>
                 <directory>src/main/java/de/gmi/lkinfo/roguelike/view/Sound</directory>
+            </resource>
+            <resource>
+                <directory>src/main/java/de/gmi/lkinfo/roguelike/graphics</directory>
             </resource>
         </resources>
     </build>
