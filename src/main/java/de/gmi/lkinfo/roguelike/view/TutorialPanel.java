@@ -25,7 +25,7 @@ public class TutorialPanel extends AbstractPanel {
         this.setPreferredSize(new Dimension(screenWidth, screenHeight));
         this.setBackground(MenuColors.BACKGROUND);
         try {
-            tutorialImg = ImageIO.read(new File("src/main/java/de/gmi/lkinfo/roguelike/graphics/tutorial.png"));
+            tutorialImg = ImageIO.read(getClass().getResource("/tutorial.png"));
         } catch (Exception e) {
             tutorialImg = null;
         }
