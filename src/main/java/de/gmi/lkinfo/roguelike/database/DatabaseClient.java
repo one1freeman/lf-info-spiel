@@ -11,7 +11,7 @@ import java.util.ArrayList;
 /**
  * @author Gerry
  */
-public class DatabaseClient {
+public class DatabaseClient extends Database{
 
     private ArrayList<String> allUsernames;
     private ArrayList<Integer> allHighscores;
@@ -102,11 +102,13 @@ public class DatabaseClient {
      *                   | 1 - Verbindung nicht möglich
      *                   | 2 - Fehler auf dem Server
      *                   | 3 - Fehler im Client
-     *                   | 4 - Nickname ist bereits höherer Highscore zugeordnet
+     *                   | 4 - Nickname ist bereits höherer oder gleicher Highscore zugeordnet
      *                   | 5 - invalider Nutzername)
      */
     public int setHighscore(String username, int newHighscore) {// Fehler falls verbindung nicht möglich
         int error = 0;
+
+        username = username.trim();
 
         // maximale Länge der Nicknames in der Datenbank
         // Überprüfung hier um Verbindungen zu sparen
@@ -177,7 +179,7 @@ public class DatabaseClient {
                 return allHighscores.get(i);
             }
         }
-        return 0;
+        return -1;
     }
 
     /**

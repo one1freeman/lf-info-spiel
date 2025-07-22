@@ -2,7 +2,9 @@ package de.gmi.lkinfo.roguelike.view;
 
 import de.gmi.lkinfo.roguelike.Game;
 import de.gmi.lkinfo.roguelike.GameWindow;
+import de.gmi.lkinfo.roguelike.database.Database;
 import de.gmi.lkinfo.roguelike.database.DatabaseClient;
+import de.gmi.lkinfo.roguelike.database.DatabaseLocal;
 import de.gmi.lkinfo.roguelike.util.DisplaySpecs;
 import java.awt.Dimension;
 import java.awt.event.FocusAdapter;
@@ -115,7 +117,7 @@ public class EndPanel extends AbstractPanel {
                 if (e.getKeyCode() == KeyEvent.VK_ENTER)
                 {
                     highscoreDesc.setText("Uploading...");
-                    DatabaseClient dbClient = new DatabaseClient();
+                    Database dbClient = new DatabaseLocal();
                     if (highscoreTextBox.getText() != null)
                     {
                         int statusCode = dbClient.setHighscore(highscoreTextBox.getText(), window.getWave());

@@ -3,3 +3,4 @@ target
 .idea
 nb-configuration.xml
 *.jar
+highscores.txt

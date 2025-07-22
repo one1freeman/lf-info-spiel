@@ -8,7 +8,9 @@ import java.util.ArrayList;
 import javax.swing.BoxLayout;
 
 import de.gmi.lkinfo.roguelike.GameWindow;
+import de.gmi.lkinfo.roguelike.database.Database;
 import de.gmi.lkinfo.roguelike.database.DatabaseClient;
+import de.gmi.lkinfo.roguelike.database.DatabaseLocal;
 import de.gmi.lkinfo.roguelike.util.DisplaySpecs;
 
 /**
@@ -56,7 +58,7 @@ public class ScoreboardPanel extends AbstractPanel
         this.add(title);
         
         ArrayList<SimpleEntry<String, Integer>> scores = new ArrayList<SimpleEntry<String, Integer>>();
-        DatabaseClient db = new DatabaseClient();
+        Database db = new DatabaseLocal();
         int exitCode = db.updateData();
         
         if (exitCode == 0)
